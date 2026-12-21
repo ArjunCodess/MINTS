@@ -1,8 +1,11 @@
 name: cpu checks
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   synthetic:
     strategy:
+      fail-fast: true
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -14,14 +17,7 @@ jobs:
         with:
           python-version: '3.14'
           cache: pip
-      - run: python -m pip install -r requirements-cpu.txt
-      - run: python -m pip check
-      - run: python tools/preflight.py
-      - run: python -m compileall -q src tools
-      - run: python tools/audit_variant_study.py
-      - run: python tools/audit_adastra_feasibility.py
-      - run: python tools/audit_mapped_variant.py
-      - run: python -m pytest -q -m "not artifact" --basetemp .test-tmp
-      - run: python tools/check_query_correspondence.py
-      - run: python tools/build_paper_artifacts.py
-      - run: python -m pytest -q -m artifact --basetemp .test-tmp/artifact
+          cache-dependency-path: |
+            requirements*.txt
+      - run: python -m pip install -r requirements-cpu.txt -r requirements-quality.txt
+      - run: python tools/reproduce_cpu.py
