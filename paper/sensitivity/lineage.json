@@ -1,0 +1,28 @@
+{
+  "commands": [
+    "python tools/build_sensitivity.py",
+    "python tools/build_sensitivity.py --check",
+    "python tools/build_sensitivity.py --check --strict"
+  ],
+  "generators": {
+    "src/mapped_robustness.py": "38ae248dbf3f4d7ab4ef6e9deef3027a9c8d70b3c6216266b34e923963f42fe4",
+    "src/selection_bounds.py": "9af8958ffe33e7d5bb023b8ee858f12e7ec484575f5c0877409607a5fb4598be",
+    "tools/build_sensitivity.py": "2ca9412453d67cf25b661cfad81df9838b52acc924e345de8096280c9df160d5"
+  },
+  "inputs": {
+    "results/mapped_variant/case_scores.csv": "56313e68490c7ef9b5f13b3d52bb7a25c76b1ef74c9a5c123f78803406676f90",
+    "results/mapped_variant/cluster_scores.csv": "c4aff10e62faca31c7a2c0e1bf3cfd1c1b4bd2d9a8ebee176708c243ddfa3b42",
+    "results/mapped_variant/eligibility.csv": "09920fdf790af3179ee6e06b7d72db7bc80afccbf261c89313668136dcca908b",
+    "results/mapped_variant/execution.json": "4ab682ae1d32397fb0cd1cfd77cc86ae8e1d8d422c81323e6fb34a1115900766",
+    "results/mapped_variant/membership.csv": "6bee4e540594ff050fcd503c0d9a63fae3955d217c7362a0685a109fb2fb61ba",
+    "results/mapped_variant/summary.json": "049854922237560db61546826c9612f4e5cfac4e880a8623d3e85654a3da2801"
+  },
+  "outputs": {
+    "paper/sensitivity/sensitivity.json": "333f3ed358c08da9e03ab6c34dc0aa3d95b217bfe7ada2304d2a11cab75c85af",
+    "paper/sensitivity/sensitivity.pdf": "a6363ff4edb3b633cde746a0e7ac6a80ef8dfd0d66e636a8b3a79295d52455c3",
+    "paper/sensitivity/sensitivity.tex": "fbecc66b165f935884ccc4b18822334714465cd1f3e6dc52512a8d318d92b070"
+  },
+  "repetitions": 10000,
+  "scope": "Exploratory retrospective sensitivity diagnostics of the archived mapped contrast. They do not change the frozen hypothesis, selection gates or stopping decision, are not corrected p-values, and cannot establish transport beyond selected cases, independent donors, causation or replication.",
+  "seed": 20261221
+}

@@ -1,0 +1,374 @@
+{
+  "archived_primary": {
+    "ci_high": -0.00914593525477031,
+    "ci_low": -0.02445395218106008,
+    "clusters": 60,
+    "definition": "equal-cluster mean of case contrasts (variant minus sham JS, nats)",
+    "mean": -0.01596574414762035
+  },
+  "case_weighted": {
+    "definition": "unweighted mean over matched-control cases; the estimand bounded below",
+    "mean": -0.015918901714947448,
+    "minus_archived_primary": 4.684243267290278e-05
+  },
+  "commands": [
+    "python tools/build_sensitivity.py",
+    "python tools/build_sensitivity.py --check",
+    "python tools/build_sensitivity.py --check --strict"
+  ],
+  "js_limit_nats": 0.6931471805599453,
+  "repetitions": 10000,
+  "robustness": {
+    "cases": 61,
+    "clusters": 60,
+    "confidence_level": 0.95,
+    "estimators": {
+      "case_mean": {
+        "bootstrap_ci_high": -0.009144323594042358,
+        "bootstrap_ci_low": -0.024289293601233875,
+        "estimate": -0.015918901714947448,
+        "leave_one_cluster_out_max": -0.013039781694560094,
+        "leave_one_cluster_out_min": -0.016529146228806982,
+        "minimum_clusters_to_erase_sign": 29,
+        "sign": -1,
+        "sign_erasing_clusters": [
+          56,
+          7,
+          24,
+          0,
+          17,
+          45,
+          9,
+          59,
+          37,
+          21,
+          5,
+          1,
+          41,
+          19,
+          11,
+          47,
+          29,
+          12,
+          15,
+          18,
+          38,
+          8,
+          13,
+          44,
+          3,
+          4,
+          26,
+          40,
+          51
+        ],
+        "sign_flip_p": 9.999000099990002e-05
+      },
+      "equal_cluster_mean": {
+        "bootstrap_ci_high": -0.00911349854137111,
+        "bootstrap_ci_low": -0.024412216172263586,
+        "estimate": -0.01596574414762035,
+        "leave_one_cluster_out_max": -0.013038619422356483,
+        "leave_one_cluster_out_min": -0.016587125728370268,
+        "minimum_clusters_to_erase_sign": 29,
+        "sign": -1,
+        "sign_erasing_clusters": [
+          56,
+          7,
+          24,
+          0,
+          17,
+          45,
+          9,
+          59,
+          37,
+          21,
+          1,
+          41,
+          19,
+          11,
+          47,
+          29,
+          12,
+          15,
+          18,
+          38,
+          8,
+          13,
+          44,
+          5,
+          3,
+          4,
+          26,
+          40,
+          51
+        ],
+        "sign_flip_p": 9.999000099990002e-05
+      },
+      "median_cluster_mean": {
+        "bootstrap_ci_high": -0.005822972682577202,
+        "bootstrap_ci_low": -0.014096406857219074,
+        "estimate": -0.008569379107958693,
+        "leave_one_cluster_out_max": -0.00824033249148673,
+        "leave_one_cluster_out_min": -0.008898425724430658,
+        "minimum_clusters_to_erase_sign": 39,
+        "sign": -1,
+        "sign_erasing_clusters": [
+          56,
+          7,
+          24,
+          0,
+          17,
+          45,
+          9,
+          59,
+          37,
+          21,
+          1,
+          41,
+          19,
+          11,
+          47,
+          29,
+          12,
+          15,
+          18,
+          38,
+          8,
+          13,
+          44,
+          5,
+          3,
+          4,
+          26,
+          40,
+          51,
+          32,
+          23,
+          53,
+          27,
+          34,
+          28,
+          50,
+          10,
+          6,
+          25
+        ],
+        "sign_flip_p": 9.999000099990002e-05
+      }
+    },
+    "largest_cluster_cases": 2,
+    "repetitions": 10000,
+    "scope": "retrospective descriptive stress test of observed cases; sign-flip p-values assume independent sign-symmetric clusters and are not corrected for multiplicity or selection",
+    "seed": 20261221
+  },
+  "scope": "Exploratory retrospective sensitivity diagnostics of the archived mapped contrast. They do not change the frozen hypothesis, selection gates or stopping decision, are not corrected p-values, and cannot establish transport beyond selected cases, independent donors, causation or replication.",
+  "seed": 20261221,
+  "selection_bounds": {
+    "correspondence_eligible": {
+      "coverage": 0.14087759815242495,
+      "hypothetical_extension": true,
+      "hypothetical_extension_label": "hypothetical case-weighted extension; endpoints undefined outside the observed matched-control scenarios under the frozen protocol",
+      "lower": -0.5977408872353613,
+      "missing": 372,
+      "observed": 61,
+      "observed_mean": -0.015918901714947448,
+      "sensitivity": [
+        {
+          "lower": -0.0022426166388263146,
+          "missing_mean_limit": 0.0,
+          "upper": -0.0022426166388263146
+        },
+        {
+          "lower": -0.06179244369847981,
+          "missing_mean_limit": 0.06931471805599453,
+          "upper": 0.05730721042082718
+        },
+        {
+          "lower": -0.12134227075813331,
+          "missing_mean_limit": 0.13862943611198905,
+          "upper": 0.11685703748048068
+        },
+        {
+          "lower": -0.1808920978177868,
+          "missing_mean_limit": 0.2079441541679836,
+          "upper": 0.17640686454013418
+        },
+        {
+          "lower": -0.2404419248774403,
+          "missing_mean_limit": 0.2772588722239781,
+          "upper": 0.23595669159978766
+        },
+        {
+          "lower": -0.2999917519370938,
+          "missing_mean_limit": 0.34657359027997264,
+          "upper": 0.29550651865944116
+        },
+        {
+          "lower": -0.3595415789967473,
+          "missing_mean_limit": 0.4158883083359672,
+          "upper": 0.35505634571909467
+        },
+        {
+          "lower": -0.4190914060564008,
+          "missing_mean_limit": 0.48520302639196167,
+          "upper": 0.4146061727787481
+        },
+        {
+          "lower": -0.4786412331160543,
+          "missing_mean_limit": 0.5545177444479562,
+          "upper": 0.4741559998384017
+        },
+        {
+          "lower": -0.5381910601757078,
+          "missing_mean_limit": 0.6238324625039507,
+          "upper": 0.5337058268980551
+        },
+        {
+          "lower": -0.5977408872353613,
+          "missing_mean_limit": 0.6931471805599453,
+          "upper": 0.5932556539577086
+        }
+      ],
+      "tipping_feasible": true,
+      "tipping_missing_mean": 0.0026103575392790166,
+      "total": 433,
+      "undefined_endpoint_scenarios": 372,
+      "upper": 0.5932556539577086
+    },
+    "full_screen": {
+      "coverage": 0.004964192708333333,
+      "hypothetical_extension": true,
+      "hypothetical_extension_label": "hypothetical case-weighted extension; endpoints undefined outside the observed matched-control scenarios under the frozen protocol",
+      "lower": -0.6897852888762258,
+      "missing": 12227,
+      "observed": 61,
+      "observed_mean": -0.015918901714947448,
+      "sensitivity": [
+        {
+          "lower": -7.90244958180171e-05,
+          "missing_mean_limit": 0.0,
+          "upper": -7.90244958180171e-05
+        },
+        {
+          "lower": -0.0690496509338588,
+          "missing_mean_limit": 0.06931471805599453,
+          "upper": 0.06889160194222275
+        },
+        {
+          "lower": -0.13802027737189956,
+          "missing_mean_limit": 0.13862943611198905,
+          "upper": 0.13786222838026355
+        },
+        {
+          "lower": -0.20699090380994037,
+          "missing_mean_limit": 0.2079441541679836,
+          "upper": 0.20683285481830432
+        },
+        {
+          "lower": -0.27596153024798115,
+          "missing_mean_limit": 0.2772588722239781,
+          "upper": 0.2758034812563451
+        },
+        {
+          "lower": -0.3449321566860219,
+          "missing_mean_limit": 0.34657359027997264,
+          "upper": 0.3447741076943859
+        },
+        {
+          "lower": -0.4139027831240627,
+          "missing_mean_limit": 0.4158883083359672,
+          "upper": 0.4137447341324267
+        },
+        {
+          "lower": -0.48287340956210345,
+          "missing_mean_limit": 0.48520302639196167,
+          "upper": 0.48271536057046743
+        },
+        {
+          "lower": -0.5518440360001442,
+          "missing_mean_limit": 0.5545177444479562,
+          "upper": 0.5516859870085082
+        },
+        {
+          "lower": -0.6208146624381851,
+          "missing_mean_limit": 0.6238324625039507,
+          "upper": 0.620656613446549
+        },
+        {
+          "lower": -0.6897852888762258,
+          "missing_mean_limit": 0.6931471805599453,
+          "upper": 0.6896272398845897
+        }
+      ],
+      "tipping_feasible": true,
+      "tipping_missing_mean": 7.941874577670682e-05,
+      "total": 12288,
+      "undefined_endpoint_scenarios": 12227,
+      "upper": 0.6896272398845897
+    }
+  },
+  "sign_flip": {
+    "add_one_p": "(1 + exceedances) / (draws + 1)",
+    "draws": 10000,
+    "estimators": {
+      "case_mean": {
+        "add_one_p": 9.999000099990002e-05,
+        "at_monte_carlo_floor": true,
+        "draws": 10000,
+        "exceedances": 0
+      },
+      "equal_cluster_mean": {
+        "add_one_p": 9.999000099990002e-05,
+        "at_monte_carlo_floor": true,
+        "draws": 10000,
+        "exceedances": 0
+      },
+      "median_cluster_mean": {
+        "add_one_p": 9.999000099990002e-05,
+        "at_monte_carlo_floor": true,
+        "draws": 10000,
+        "exceedances": 0
+      }
+    },
+    "floor_meaning": "p cannot fall below the floor; a value at the floor means no exceedance in the draws, not p = 0",
+    "monte_carlo_floor": 9.999000099990002e-05,
+    "statistic": "two-sided: whole-cluster sign flips whose absolute statistic is at least the observed absolute estimate (src/mapped_robustness.py decides comparisons within its binary64 error bound in exact arithmetic)",
+    "symmetry_caveat": "valid only if clusters are independent and jointly sign-symmetric about zero, which these data cannot establish; not corrected for multiplicity or selection"
+  },
+  "source": {
+    "directory": "results/mapped_variant",
+    "execution_git_commit": "78e783c05c673d918ceede0f83cd28c4eafa3706",
+    "execution_status": "completed",
+    "input_sha256": {
+      "results/mapped_variant/case_scores.csv": "56313e68490c7ef9b5f13b3d52bb7a25c76b1ef74c9a5c123f78803406676f90",
+      "results/mapped_variant/cluster_scores.csv": "c4aff10e62faca31c7a2c0e1bf3cfd1c1b4bd2d9a8ebee176708c243ddfa3b42",
+      "results/mapped_variant/eligibility.csv": "09920fdf790af3179ee6e06b7d72db7bc80afccbf261c89313668136dcca908b",
+      "results/mapped_variant/execution.json": "4ab682ae1d32397fb0cd1cfd77cc86ae8e1d8d422c81323e6fb34a1115900766",
+      "results/mapped_variant/membership.csv": "6bee4e540594ff050fcd503c0d9a63fae3955d217c7362a0685a109fb2fb61ba",
+      "results/mapped_variant/summary.json": "049854922237560db61546826c9612f4e5cfac4e880a8623d3e85654a3da2801"
+    },
+    "protocol_sha256": "c4030e1773b7fcc934782c221e1f3f09c2c3130b391326482ffb6b1bf47b90f1"
+  },
+  "status": "exploratory retrospective sensitivity; no gate or stopping-decision change",
+  "verification": {
+    "case_ids_equal_matched_controls": true,
+    "cases": 61,
+    "cluster_means_match_cluster_scores": true,
+    "clusters": 60,
+    "contrast_equals_variant_minus_sham": true,
+    "correspondence_eligible": 433,
+    "equal_cluster_mean_matches_archived_primary": true,
+    "execution_digests_checked": 11,
+    "ineligible_reasons": {
+      "absent reference motif": 11855,
+      "matched sequence control": 61,
+      "no matched sham": 372
+    },
+    "largest_cluster_cases": 2,
+    "matched_controls": 61,
+    "motif_eligible": 433,
+    "reference_verified": 12288,
+    "selected": 12288
+  }
+}

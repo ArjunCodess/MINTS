@@ -43,3 +43,6 @@ paper/venues/** -text
 paper/venues/vendor/** -whitespace
 paper/venues/*.bst -whitespace
 docs/submission-calendar.ics -text
+
+# Sensitivity outputs and their recorded SHA-256 hashes must survive checkout.
+paper/sensitivity/** -text
