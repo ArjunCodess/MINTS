@@ -1,0 +1,4 @@
+# Pinned static checks for the new analysis modules (Python 3.14).
+# Install after requirements-cpu.txt; tools/reproduce_cpu.py runs both.
+ruff==0.17.8
+mypy==2.5.0
