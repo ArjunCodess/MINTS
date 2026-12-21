@@ -1,0 +1,19 @@
+﻿# MINTS improvement plan
+
+Keep the frozen studies, selection gates and historical lineage intact. The mapped endpoint is observed only after stringent selection. Cluster size, influential observations and dependence can affect uncertainty, while even precise conditional estimates cannot identify effects outside eligibility. All additions are retrospective computational diagnostics. They cannot establish biological causation, independent donors or replication.
+
+## A. Cluster influence and robustness
+
+Own src/mapped_robustness.py and tests/test_mapped_robustness.py. Compare the archived case mean with equal-cluster weighting and a median cluster baseline. Compute a seeded cluster bootstrap interval, a two-sided cluster sign-flip sensitivity test under symmetry, leave-one-cluster-out range and the minimum whole clusters whose removal erases the observed sign. Prove minimality by sorting signed sums and testing prefixes with at least one remaining cluster. Verify against exhaustive small examples, ties and unequal sizes with pytest. Report influence as a descriptive stress test, never a corrected p-value.
+
+## B. Selection sensitivity
+
+Own src/selection_bounds.py and tests/test_selection_bounds.py. Derive sharp finite-population bounds for a hypothetical extension of paired JS differences to unobserved scenarios using the natural-log JS range. Include a tipping mean and a sensitivity curve restricting the missing mean. Check the unit and denominator against tracked receipts. If a common endpoint is undefined, label the extension explicitly hypothetical. Verify extreme completions, full coverage, invalid inputs and the observed data via pytest. No imputation or claim of transport.
+
+## C. Offline reproducibility
+
+Own tools/reproduce_cpu.py, requirements-quality.txt, .github/workflows/cpu.yml and docs/offline_cpu.md. Provide one fail-fast command for the tracked CPU audit, build and test sequence in CI with pinned quality checks for new modules. Document environment, sources, hashes, seeds, full-history requirement and scientific rerun limits. Verify CLI help, pip check, compilation, lint, typing and the workflow locally. Avoid ignored submission resources.
+
+## Integration and publication
+
+Lead owns this plan, README.md, paper/supplement.tex, tools/build_sensitivity.py, tests/test_sensitivity_report.py and paper/sensitivity/. Connect A and B to archived case scores with identity and arithmetic checks, record seed, commands and source/input hashes, generate a compact figure and numeric insert. Verify deterministic regeneration, run the tracked CPU workflow, compile both papers and inspect the figure and logs. Keep the main hypothesis and stopping decision unchanged. A new cohort or checkpoint would require separate prospective evidence.
