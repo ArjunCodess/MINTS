@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "base_sha": "cdfc58455c98e2bc9332c06746244f93d4e07727",
+  "plan_path": "docs/IMPROVEMENT_PLAN_R2.md",
+  "round1_baseline_sha": "7158f8cc712fec00e7fb0c106c9d5e1c64e1f204",
+  "python_interface": {
+    "entry_points": {
+      "support": "src.round2_support.audit_support(rows: Sequence[SupportRow], design: SupportDesign) -> SupportResult",
+      "benchmark": "src.round2_benchmark.run_benchmark(cluster_sizes: Sequence[int], design: BenchmarkDesign) -> BenchmarkResult"
+    },
+    "input_convention": "Each module exports its own frozen, keyword-only typed dataclasses for inputs. C validates JSON once at the boundary and passes typed values inward. JSON keys map to identically named fields in the corresponding design section. Recursively construct nested dataclasses by keyword and convert JSON arrays to tuples. Fixed protocol metadata outside a module's section is owned by C.",
+    "design_construction": {
+      "support": "SupportDesign(**converted_support_fields)",
+      "benchmark": "BenchmarkDesign(**converted_benchmark_fields, profile=profile_id)",
+      "profile_type": "Literal['full', 'smoke']",
+      "validation": "Reject unknown or missing keys, invalid primitive types, unsupported schema versions, and any changed frozen contract or profile when checking a bundle. Treat bool and int as distinct. Pass the same benchmark design fields for both profiles."
+    },
+    "result_convention": "Each module exports its result as a TypedDict with nested TypedDict rows. Return only JSON primitives, string-keyed dictionaries and lists. Use explicit None for nullable fields and finite built-in floats. C adds schema_version and design_sha256 at the top level of each serialized report. Design SHA-256 hashes the exact tracked UTF-8 LF bytes."
+  },
+  "support": {
+    "covariates": ["cohort", "opportunity", "chrom", "substitution_class"],
+    "cohort_order": ["original4096", "expansion"],
+    "opportunity_bins": [
+      {"id": "0", "minimum": 0, "maximum": 0},
+      {"id": "1", "minimum": 1, "maximum": 1},
+      {"id": "2+", "minimum": 2, "maximum": null}
+    ],
+    "stratum_axes": ["cohort", "opportunity"],
+    "marginal_axes": ["chrom", "substitution_class"],
+    "transition_pairs": ["AG", "GA", "CT", "TC"],
+    "substitution_class_order": ["transition", "transversion"],
+    "expected_counts": {"eligible": 433, "matched": 61, "unmatched": 372, "distinct_matched_clusters": 60},
+    "stratum_gate": {"minimum_distinct_matched_clusters": 5, "minimum_unmatched": 5},
+    "publication_gate": {"minimum_eligible_fraction": 0.5, "minimum_matched_fraction": 0.5, "minimum_cluster_ess": 20, "maximum_cluster_weight": 0.10},
+    "stratum_failure_order": ["insufficient_matched_clusters", "insufficient_unmatched"],
+    "publication_failure_order": ["no_retained_strata", "insufficient_eligible_fraction", "insufficient_matched_fraction", "insufficient_cluster_ess", "excessive_cluster_weight"]
+  },
+  "support_adapter": {
+    "row_type": {
+      "variant_id": "str",
+      "cohort": "Literal['original4096', 'expansion']",
+      "chrom": "str",
+      "reference": "str",
+      "alternate": "str",
+      "reference_verified": "bool",
+      "motif_eligible": "bool",
+      "correspondence_eligible": "bool",
+      "matched_control": "bool",
+      "reason": "str",
+      "trinucleotide_candidates": "int",
+      "cluster": "int | None",
+      "variant_divergence": "float | None",
+      "sham_divergence": "float | None",
+      "contrast": "float | None"
+    },
+    "inputs": {
+      "membership": {"path": "results/mapped_variant/membership.csv", "columns": ["variant_id", "cohort", "chrom", "reference", "alternate"]},
+      "eligibility": {"path": "results/mapped_variant/eligibility.csv", "columns": ["variant_id", "reference_verified", "motif_eligible", "correspondence_eligible", "matched_control", "reason"]},
+      "diagnostic_membership": {"path": "results/control_diagnostics/membership.csv", "check": "byte equality against mapped membership"},
+      "diagnostic_cases": {"path": "results/control_diagnostics/cases.csv", "columns": ["variant_id", "cohort", "reference_verified", "reference_motif", "query_correspondence", "trinucleotide_candidates"]},
+      "case_scores": {"path": "results/mapped_variant/case_scores.csv", "columns": ["variant_id", "chrom", "cluster", "variant_divergence", "sham_divergence", "contrast", "implementation_valid"]},
+      "cluster_scores": {"path": "results/mapped_variant/cluster_scores.csv", "columns": ["cluster", "variant", "sham", "contrast", "cases"]},
+      "summary": {"path": "results/mapped_variant/summary.json", "gate_count_keys": ["reference_verified", "motif_eligible", "correspondence_eligible", "matched_controls"], "other_keys": ["implementation_valid", "genomic_proxy_clusters"]},
+      "execution": {"path": "results/mapped_variant/execution.json"},
+      "protocol": {"path": "results/mapped_variant/protocol.json"}
+    },
+    "nested_gate_order": ["reference_verified", "motif_eligible", "correspondence_eligible", "matched_control"],
+    "diagnostic_gate_map": {"reference_verified": "reference_verified", "reference_motif": "motif_eligible", "query_correspondence": "correspondence_eligible"},
+    "contrast_abs_tol": 1e-12,
+    "cluster_mean_abs_tol": 1e-12,
+    "checks": [
+      "Require unique nonempty IDs, nonempty chrom, saved cohort and distinct single-character alleles from A/C/G/T. Require exact ordered membership and eligibility IDs, strict CSV Boolean parsing using the existing sensitivity convention, and nested gate totals equal to the audited summary.",
+      "Project correspondence-eligible IDs. Require exactly one diagnostic case per included ID, matching cohort and mapped gates, and a nonnegative pre-predicate integer trinucleotide_candidates.",
+      "Require unique case-score IDs exactly equal to matched IDs, matching chromosome, true implementation_valid, finite components in [0, ln(2)] and inclusive arithmetic tolerance for contrast = variant_divergence - sham_divergence. Populate all four nullable score fields only for matched rows.",
+      "Require unique cluster-score IDs matching the case-score cluster roster, exact sizes and arithmetic means of the two component scores and contrast within the inclusive cluster mean tolerance.",
+      "Reuse the mapped and sensitivity checks for frozen archive execution, protocol hashes and numerical invariants. Benchmark adapter passes only ascending cluster sizes."
+    ]
+  },
+  "support_result": {
+    "top_level_keys": ["scope", "counts", "strata", "marginals", "audit_gates", "estimands", "weights"],
+    "count_keys": ["eligible", "matched", "unmatched", "distinct_matched_clusters"],
+    "stratum_value_keys": ["eligible", "matched", "unmatched", "distinct_matched_clusters", "match_rate", "status", "reasons"],
+    "statuses": ["retained", "unsupported"],
+    "audit_gate_keys": ["retained_eligible", "retained_matched", "eligible_fraction", "matched_fraction", "cluster_ess", "largest_cluster_weight", "publish", "reasons"],
+    "estimand_keys": ["standardized_mean", "retained_matched_case_mean", "all_matched_case_mean"],
+    "weight_row_keys": ["variant_id", "cluster", "weight"],
+    "rules": [
+      "Emit six strata keyed by cohort and opportunity in declared order, including empty, zero-match and all-match strata. A zero denominator gives null match_rate. Include all applicable stratum failure codes in declared order.",
+      "Emit full-risk-set marginal tables by chrom and substitution_class with counts and match_rate. Sort chrom lexicographically and use the declared substitution order.",
+      "Retained coverage is retained eligible / 433 and retained matched / 61. For each matched case in retained stratum h, weight = N_h / (sum_retained N_h * m_h). Sort weight rows by variant_id. Sum weights by cluster across strata, then compute maximum and ESS = 1 / sum of squared cluster weights.",
+      "Use inclusive gates. If no strata are retained, emit empty weights, null ESS and maximum weight, and include the no-retained-strata and failed coverage reasons. Include all applicable publication failure codes in declared order, evaluating weight gates only when weights exist.",
+      "When published, standardized_mean is the weighted mean of retained matched contrasts and retained_matched_case_mean is their unweighted mean. Set both to null when the publication gate fails. Always emit all_matched_case_mean over the archived matched rows.",
+      "Scope is a finite-archive descriptive comparison of matched contrasts under different composition. Emit no inferential interval or p-value."
+    ],
+    "acceptance_checks": ["reconcile_archive_counts", "no_support", "all_match_strata", "zero_match_strata", "repeated_clusters_across_strata", "hand_weighted_means", "input_order_invariance", "reject_invalid_joins", "contrast_changes_leave_support_weights_and_publication_unchanged"]
+  },
+  "benchmark": {
+    "layouts": [
+      {"id": 0, "name": "archive", "stress": false, "size_counts": [{"size": 1, "count": 59}, {"size": 2, "count": 1}]},
+      {"id": 1, "name": "synthetic_equal_size_stress", "stress": true, "size_counts": [{"size": 3, "count": 20}]}
+    ],
+    "regimes": [
+      {"id": 0, "name": "normal_independent", "rho": 0.0, "cluster_effect": "normal", "residual_effect": "normal", "shock_sd": 0.0, "stress": false},
+      {"id": 1, "name": "normal_clustered", "rho": 0.7, "cluster_effect": "normal", "residual_effect": "normal", "shock_sd": 0.0, "stress": false},
+      {"id": 2, "name": "centered_exponential_clustered", "rho": 0.7, "cluster_effect": "centered_exponential", "residual_effect": "normal", "shock_sd": 0.0, "stress": true},
+      {"id": 3, "name": "normal_clustered_shared_shock", "rho": 0.7, "cluster_effect": "normal", "residual_effect": "normal", "shock_sd": 0.5, "stress": true}
+    ],
+    "effects": [
+      {"id": 0, "delta": 0.0},
+      {"id": 1, "delta": 0.25},
+      {"id": 2, "delta": -0.25},
+      {"id": 3, "delta": 0.5},
+      {"id": 4, "delta": -0.5}
+    ],
+    "cell_order": ["layout_id", "regime_id", "effect_id"],
+    "alpha": 0.05,
+    "interval_level": 0.95,
+    "monte_carlo_interval": "wilson",
+    "monte_carlo_level": 0.95,
+    "methods": [
+      {"id": "cluster_percentile_bootstrap", "estimate": "equal_cluster_mean", "interval": "linear_percentile", "rejection": "interval_excludes_zero"},
+      {"id": "cluster_sign_flip", "estimate": "equal_cluster_mean", "interval": null, "rejection": "two_sided_add_one_inclusive_sign_flip"},
+      {"id": "cluster_t", "estimate": "equal_cluster_mean", "interval": "student_t", "rejection": "two_sided_student_t"},
+      {"id": "paired_case_t", "estimate": "case_mean", "interval": "student_t", "rejection": "two_sided_student_t"}
+    ],
+    "profiles": {
+      "full": {"replicates_per_cell": 2000, "bootstrap_draws": 999, "sign_flip_draws": 999},
+      "smoke": {"replicates_per_cell": 12, "bootstrap_draws": 99, "sign_flip_draws": 99}
+    },
+    "rng": {
+      "library": "numpy",
+      "bit_generator": "PCG64",
+      "base_seed": 2026122202,
+      "seed_sequence_order": ["base_seed", "layout_id", "regime_id", "effect_id", "replicate_index", "stream_id"],
+      "stream_ids": {"simulation": 0, "bootstrap": 1, "sign_flip": 2},
+      "index_origin": 0,
+      "draw_batch_rows": 64,
+      "draw_order": {
+        "simulation": [
+          "Sort the input multiset ascending, require agreement with archive size_counts, and index cases by cluster then within cluster.",
+          "Draw U for all G clusters with Generator.standard_normal(G), or Generator.standard_exponential(G) - 1 for the centered exponential regime. Draw U even when rho is zero.",
+          "Draw E with Generator.standard_normal(N) in case order.",
+          "Draw L with Generator.standard_normal(N) in case order.",
+          "Only if shock_sd is positive, draw one scalar with Generator.standard_normal() and multiply it by shock_sd."
+        ],
+        "bootstrap": "Use Generator.integers(0, G, size=(b, G), dtype=np.int64, endpoint=False) per consecutive batch, b = min(draw_batch_rows, remaining draws). Each row samples G cluster means with replacement. Traverse rows in generation order.",
+        "sign_flip": "Use Generator.integers(0, 2, size=(b, G), dtype=np.int64, endpoint=False) with the same batch rule on its own stream. Map 0 to -1 and 1 to +1. Traverse rows in generation order."
+      }
+    },
+    "calibration": {
+      "profile": "full",
+      "layout_id": 1,
+      "regime_id": 0,
+      "effect_id": 0,
+      "method": "cluster_t",
+      "rejection_rate_inclusive": [0.03, 0.07],
+      "coverage_inclusive": [0.93, 0.97]
+    }
+  },
+  "benchmark_result": {
+    "top_level_keys": ["profile", "layouts", "rows", "diagnostics"],
+    "layout_keys": ["id", "name", "stress", "sizes"],
+    "row_keys": ["layout_id", "regime_id", "effect_id", "regime", "method", "target", "rejection_kind", "replicates", "bootstrap_draws", "sign_flip_draws", "mean_estimate", "bias", "rmse", "mean_interval_width", "coverage", "rejection"],
+    "rate_keys": ["successes", "denominator", "rate", "mc_interval"],
+    "diagnostic_keys": ["normal_t_calibration"],
+    "calibration_keys": ["status", "rejection_pass", "coverage_pass"],
+    "shape_rules": [
+      "Return layout rows in declared order. Regime is the declared regime object. Target is delta. Rejection kind is type_i_error when delta is zero and power otherwise.",
+      "Keep all 40 cells and all four method rows per cell in declared order for either profile. Record requested replicate and draw counts per row, using zero for draws unused by a method. Rate object counts are integers and mc_interval is a two-element list. Set mean_interval_width and coverage to null for cluster_sign_flip.",
+      "The calibration diagnostic has status pass or fail in full, with separate Boolean pass flags, and status not_run with null flags in smoke. Keep the grid if calibration fails."
+    ],
+    "numerical_rules": [
+      "In contiguous case order form D = delta + sqrt(rho) * U[cluster] + sqrt(1 - rho) * E, in that order, and add the shared shock when specified. Form X = L + D/2 and Y = L - D/2. Use X - Y as the common paired input to all methods.",
+      "Compute cluster means over their cases. Cluster methods estimate their unweighted mean, and paired_case_t estimates the unweighted mean of all paired differences.",
+      "Bootstrap the mean of sampled cluster means; use linear quantiles at 0.025 and 0.975. Reject if the closed interval excludes zero.",
+      "For the sign flip statistic take the absolute mean of the signed cluster means. Count simulated statistics greater than or equal to the absolute observed mean and use (1 + count) / (1 + draw_count). Reject for p <= alpha.",
+      "Use sample variance with ddof=1 for t procedures. With k observations the standard error is sample SD / sqrt(k) and degrees of freedom are k - 1. Center the interval on the estimate with half-width t_(1-alpha/2,k-1) times standard error. Use a two-sided p-value and reject for p <= alpha. At zero standard error use a point interval and p=1 if the estimate is zero, otherwise p=0.",
+      "Coverage counts closed intervals containing delta. Summarize mean estimates, mean error relative to delta, root mean squared error relative to delta, and mean interval width across replicates. For applicable coverage and rejection, the denominator is the replicate count and the Wilson interval uses the two-sided standard normal critical value at 0.975.",
+      "Independent Gaussian equal-size cluster t is an exact reference; mixed-size cluster t is an approximation. The centered exponential violates sign symmetry and the shared shock violates cluster independence."
+    ],
+    "acceptance_checks": ["hand_checked_contrasts", "hand_checked_kernel_results", "normal_t_calibration", "exact_pinned_environment_reproducibility", "input_size_permutation_invariance", "consistent_rate_counts", "explicit_stress_labels"]
+  },
+  "bundle_checks": {
+    "encoding": "UTF-8",
+    "line_endings": "LF",
+    "canonical_order": "Stable JSON ordering and declared table and series orders.",
+    "canonical_nulls": "Explicit nulls; disallow NaN and Infinity.",
+    "cross_platform_float_tolerances": {"rel_tol": 1e-9, "abs_tol": 1e-12},
+    "cross_platform_exact": ["keys", "integers", "booleans", "strings", "nulls", "list_order"],
+    "modes": {
+      "check": {"recompute_support": true, "benchmark_profile": "smoke", "pdf_check": "hash_only"},
+      "check_full": {"recompute_support": true, "benchmark_profile": "full", "pdf_check": "hash_only"},
+      "check_full_strict": {"recompute_support": true, "benchmark_profile": "full", "pdf_check": "regenerated_bytes"}
+    },
+    "check_smoke_fixture_independently": true,
+    "artifacts": ["support.json", "benchmark.json", "benchmark_smoke.json", "figure_data.csv", "round2.pdf", "round2.tex", "lineage.json"],
+    "figure_panels": ["stratum_match_fractions_with_unsupported_strata", "synthetic_rejection_and_coverage_with_wilson_intervals"],
+    "figure_nominal_levels": {"rejection": 0.05, "coverage": 0.95},
+    "figure_checks": ["label_stress_layout_and_regimes", "keep_archive_and_simulation_separate_in_figure_and_caption"],
+    "build_destination": "Fresh directory with temporary staging and publication only on success.",
+    "full_run_policy": "Execute the full grid once on the designated publication platform, apart from verification. If resources constrain the run, record runtime and amend the design before opening simulation results. Each amendment has a new design hash.",
+    "preserve_against_base_sha": ["results/", "paper/sensitivity/"],
+    "receipt_hash_algorithm": "sha256",
+    "receipt_fields": ["inputs", "design", "generator", "artifacts", "canonical_commands", "source_revision", "package_versions", "platform", "numerical_tolerance", "pdf_check"],
+    "separate_run_metadata": ["timestamps", "durations"],
+    "checks": ["frozen_execution_and_protocol", "declared_input_hashes", "design_hash_and_profile", "regenerated_table_and_series", "artist_coordinates_and_axes", "mutated_inputs_and_outputs_with_refreshed_hashes", "denied_overwrite", "staging_cleanup_on_failure", "platform_neutral_smoke"],
+    "cpu_matrix": ["ubuntu", "windows"],
+    "cpu_gates": ["lint", "typing", "frozen_audit", "smoke", "ordinary_tests", "artifact_tests"]
+  }
+}
