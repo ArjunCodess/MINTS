@@ -1,6 +1,6 @@
 # Offline CPU reproduction
 
-This page covers the tracked CPU route: saved-evidence audits, deterministic rebuilds, synthetic and artifact tests, the retrospective sensitivity report check and pinned static checks for the new analysis modules. It reruns no model, tokenizer, genome or classifier and makes no new scientific claim. The retrospective cluster-influence and selection-sensitivity diagnostics are computational stress tests on archived scores; they cannot establish biological causation, independent donors or replication.
+This page covers the tracked CPU route: saved-evidence audits, deterministic rebuilds, synthetic and artifact tests, the retrospective sensitivity report check and pinned static checks for the new analysis modules. It reruns no model, tokenizer, genome or classifier and makes no new scientific claim. The retrospective cluster-influence and selection-sensitivity diagnostics are computational stress tests on archived scores; they cannot establish biological causation, independent donors or replication. The [claim-to-evidence map](sensitivity_evidence.md) lists each saved value, its JSON path and its status.
 
 ## One command
 

@@ -245,9 +245,10 @@ python tools/audit_variant_study.py
 python tools/audit_adastra_feasibility.py
 python tools/audit_mapped_variant.py
 python tools/check_query_correspondence.py
+python tools/build_sensitivity.py --check
 ```
 
-The checker includes a dependency-light example with hand-constructed maps; this is a contract test, not model calibration. Retokenizing saved cases with `--saved-cases --output NEW_PATH.json` requires the pinned tokenizer and JASPAR cache, but no model weights. Numerical reproduction uses saved cluster assignments. Independent sequence reconstruction and fresh inference require upstream resources and a separately frozen protocol.
+For the one-command version of this route (with pinned lint and type checks for the new analysis modules), see [offline CPU reproduction](docs/offline_cpu.md). The checker includes a dependency-light example with hand-constructed maps; this is a contract test, not model calibration. Retokenizing saved cases with `--saved-cases --output NEW_PATH.json` requires the pinned tokenizer and JASPAR cache, but no model weights. Numerical reproduction uses saved cluster assignments. Independent sequence reconstruction and fresh inference require upstream resources and a separately frozen protocol.
 
 ### Build the paper
 
@@ -361,3 +362,33 @@ and source hashes are under `paper/sensitivity/` with a lineage separate from
 read-only and tolerant of platform floating-point noise. The cluster and
 selection-bound modules are `src/mapped_robustness.py` and
 `src/selection_bounds.py`.
+
+Saved values (`paper/sensitivity/sensitivity.json`; 61 cases, 60 genomic proxy
+clusters, largest cluster 2 cases; resampling seed 20261221 with 10,000 draws,
+whereas the archived primary interval used seed 1731 and remains the reported
+primary result):
+
+| Estimator | Estimate (nats) | 95% cluster-bootstrap interval | Clusters to erase sign |
+|---|---:|---:|---:|
+| Case-weighted mean | -0.015919 | [-0.024289, -0.009144] | 29 |
+| Equal-cluster mean | -0.015966 | [-0.024412, -0.009113] | 29 |
+| Median cluster mean | -0.008569 | [-0.014096, -0.005823] | 39 |
+
+All three sign-flip tests have 0 exceedances in 10,000 flips, so the add-one
+p-value is at its Monte Carlo floor 1/10,001 = 0.0001 (not zero) and assumes
+independent, sign-symmetric clusters; it is not corrected for multiplicity or
+selection. Hypothetical case-weighted bounds, assuming only that each unobserved
+paired difference lies in [-ln 2, ln 2] nats, are [-0.5977, 0.5933] over the 433
+correspondence-eligible scenarios (61/433 observed) and [-0.6898, 0.6896] over
+the 12,288 screened scenarios (61/12,288 observed). The bootstrap and sign-flip
+are standard resampling statistics; leave-one-cluster-out, minimum sign-erasing
+removal and the selection bounds are descriptive diagnostics specific to this
+study. The mapped gate remains failed and head search remains stopped.
+
+Not run: no model, tokenizer, genome or classifier execution, no new experiment
+or biological measurement, no `--check --strict` run on Linux or any platform other
+than the Windows machine that generated the outputs, and no recorded remote run
+of the CPU workflow. [Claim-to-evidence map](docs/sensitivity_evidence.md);
+[one-command offline reproduction](docs/offline_cpu.md): `python -m pip install
+-r requirements-cpu.txt -r requirements-quality.txt`, then
+`python tools/reproduce_cpu.py`.
