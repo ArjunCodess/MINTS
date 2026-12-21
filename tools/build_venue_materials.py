@@ -117,7 +117,7 @@ def build(compile_pdfs=False):
                 r"Overfull \vbox (3.0pt too high) has occurred while \output is active []",
             }
             unexpected = [line for line in overflow if name != "glbio" or line not in vendor_head_warnings]
-            if unexpected or "There were undefined references" in log:
+            if unexpected or "There were undefined" in log:
                 raise RuntimeError(f"{name} has unresolved layout or references")
             shutil.copyfile(build_dir / (name + ".pdf"), OUT / (name + ".pdf"))
     inputs = [ROOT / "paper/main.tex", ROOT / "paper/references.bib", Path(__file__)]
@@ -133,17 +133,36 @@ def build(compile_pdfs=False):
     (OUT / "manifest.json").write_text(json.dumps({"inputs": hashes, "input_hash_normalization": {"paper/references.bib": "UTF-8 with LF newlines; original worktree file is unchanged"}, "files": files, "word_counts": counts, "science": "Unchanged saved evidence and scientific outcomes; wording and presentation adaptations only", "state": "Local candidates, not submitted; route checks in docs/submission_routes.md"}, indent=2) + "\n", encoding="utf-8", newline="\n")
     # Keep the editable journal upload ZIP local. Preserve relative TeX paths,
     # include only referenced images, and exclude scientific input datasets.
-    sources = [OUT / "cbm.tex", OUT / "references.bib", OUT / "cbm_highlights.tex",
-               ROOT / "paper/supplement.tex", ROOT / "paper/references.bib"]
-    sources += sorted((ROOT / "paper/generated").glob("*.tex"))
-    for source in list(sources):
-        base = OUT if source.name == "cbm.tex" else ROOT / "paper"
-        for image in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", source.read_text(encoding="utf-8")):
-            path = (base / image).resolve()
-            if not path.is_relative_to(ROOT) or not path.is_file():
-                raise ValueError(f"Missing or external journal figure: {image}")
-            sources.append(path)
-    sources = sorted(set(sources))
+    sources = {OUT / "references.bib", ROOT / "paper/references.bib"}
+    papers = (OUT / "cbm.tex", OUT / "cbm_highlights.tex", ROOT / "paper/supplement.tex")
+    dependency = re.compile(
+        r"\\(input|include|includegraphics\*?)\s*(?:\[[^\]]*\]\s*)?\{\s*([^{}]+?)\s*\}"
+    )
+    for paper in papers:
+        pending = [paper]
+        visited = set()
+        while pending:
+            source = pending.pop()
+            if source in visited:
+                continue
+            visited.add(source)
+            sources.add(source)
+            latex = re.sub(r"(\\.)|%[^\n]*", r"\1", source.read_text(encoding="utf-8"))
+            for command, name in dependency.findall(latex):
+                graphic = command.startswith("includegraphics")
+                # Plain TeX inputs inherit the entry document's working directory.
+                path = paper.parent / name
+                extensions = (".pdf", ".png", ".jpg", ".jpeg", ".mps", ".jbig2", ".jb2") if graphic else (".tex", "")
+                candidates = [path] if path.suffix else [path.with_suffix(ext) for ext in extensions]
+                match = next((p for p in candidates if p.resolve().is_relative_to(ROOT) and p.is_file()), None)
+                if match is None:
+                    raise ValueError(f"Missing or external journal input in {source.relative_to(ROOT)}: {name}")
+                match = match.resolve()
+                if graphic:
+                    sources.add(match)
+                else:
+                    pending.append(match)
+    sources = sorted(sources)
     source_manifest = {p.relative_to(ROOT).as_posix(): hashlib.sha256(input_bytes(p)).hexdigest() for p in sources}
     archive = ROOT / "submission/glbio-selected/cbm-source.zip"
     archive.parent.mkdir(parents=True, exist_ok=True)
