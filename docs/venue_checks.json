@@ -176,5 +176,50 @@
     "current_code_url": "https://github.com/ArjunCodess/MINTS",
     "template": "Unmodified OUP class and styles",
     "review_state": "Writing review complete; portal and attendance actions remain external"
+  },
+  "sensitivity_editorial_rebuild": {
+    "checked_at_utc": "2026-12-21T14:54:40+00:00",
+    "base_revision": "97dc7d8c21356a776db4e4e06f11e26f1b7cb67b",
+    "scope": "Retrospective sensitivity reporting and presentation, verified from archived evidence",
+    "pdfs": {
+      "paper/main.pdf": {
+        "pages": 9,
+        "sha256": "7578025be61ecdbe4353a975b8f983d070c174fca4e430a80c80ce3f39a563a4"
+      },
+      "paper/supplement.pdf": {
+        "pages": 16,
+        "sha256": "d0f192f3fc669839886452d145eff5e5e26827e98644cd4ed161f1336385c0e2"
+      },
+      "paper/venues/glbio.pdf": {
+        "pages": 6,
+        "sha256": "d4cf5c570891b18cfd5f4848bce91baf36d72dfaa32501533d0ea9e587a8e80c"
+      },
+      "paper/venues/glbio_abstract.pdf": {
+        "pages": 1,
+        "sha256": "33b1ed0c235333db686e0b5cc092081de3360eae9dcb7c69bd3ca639b1947d85"
+      },
+      "paper/venues/cbm.pdf": {
+        "pages": 9,
+        "sha256": "33d3555444c93c9fb395a6e5f035d4bc4bd03bd1bbef626434eafd5f6bb48c0e"
+      }
+    },
+    "pages_visually_reviewed": 41,
+    "abstract_word_counts": {
+      "glbio_full_abstract": 162,
+      "glbio_community_abstract": 228,
+      "cbm_abstract": 241,
+      "ismb_portable_abstract": 228
+    },
+    "ordinary_tests_passed": 314,
+    "artifact_tests_passed": 22,
+    "saved_logit_cases_verified": 61,
+    "sensitivity_strict_check": "Byte-identical on Windows",
+    "venue_manifest_hashes_verified": 37,
+    "paper_lineage_hashes_verified": 53,
+    "editable_source_zip": {
+      "sha256": "4d2c1f99ffa85eb07ec52d9e9aa896f69cf005bb73ce7468e481d066a69b46bd",
+      "source_files_verified": 27,
+      "rebuild": "Article and supplement match the tracked PDF text and rendered pixels at 72 dpi. Highlights compile and match the supplied text."
+    }
   }
 }

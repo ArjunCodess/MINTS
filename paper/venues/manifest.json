@@ -1,8 +1,8 @@
 {
   "inputs": {
-    "paper/main.tex": "ac6e65bd7a99ac657b18382042d964d0df1fc75d79f5bd25b4e8717127189f5f",
+    "paper/main.tex": "5a838bd6885fd039cf2c1122a07e0cfc709c7bed0414d690d647cf683e735aa1",
     "paper/references.bib": "10957b1fdb0eb93bd120186e88a6148d5531d17f20896243b518d8afd5d98ccb",
-    "tools/build_venue_materials.py": "e8bcba6adefcb9f07da433a2d163079831b0053645b7f69deaf25cddf9695efc",
+    "tools/build_venue_materials.py": "e19c06a827a9c57072f08055f77734ec44b930a563649d931a512a31bf68ed53",
     "paper/generated/geometry.tex": "3800d7641be91894ed9983f55422880e436d7e6f9752756d4b0b4fd926c21ade",
     "paper/generated/interventions.tex": "d70bb5eb4c7260c10598d50f07067443ee3a4159827c079bf825554e97923298",
     "paper/generated/numbers.tex": "d357b9c4425a41c3c797b8628bf2d7bab7d0f327da6e6100d825169eca0de9e0",
@@ -21,21 +21,21 @@
     "paper/references.bib": "UTF-8 with LF newlines; original worktree file is unchanged"
   },
   "files": {
-    "cbm.pdf": "4208f3e2c26d70abcabc3472c3b3787daff7c466763c9fd9a355781fac79656f",
-    "cbm.tex": "367bb91f09bf2d0f3a8e4b8017526e0d6aac831299100c3fd71391623eb1b9c7",
-    "cbm_abstract.txt": "18a5c61c9469a59e02b8a8ec2426709c72c6fd6e1d87deb8bbd6ddc37f65cf4e",
+    "cbm.pdf": "33d3555444c93c9fb395a6e5f035d4bc4bd03bd1bbef626434eafd5f6bb48c0e",
+    "cbm.tex": "5a273b8577e85bdb0527340d0ffb7e847d933126f1039944b4d1bf47f1958b71",
+    "cbm_abstract.txt": "f9d080b821ad06a6e5426ee1f92870ee5c5dd36819c11d117c3f0a91142b14a6",
     "cbm_author_fields.md": "7ce7b3818359daae0dc6a72d389595083ed0f57a77f999c042b2cf7ccd496b5d",
     "cbm_cover_letter.txt": "af4192bcdb40ea8e0684fb192548b3a395ef6f7eaad4026ac8c4e2b2074207b4",
     "cbm_highlights.tex": "0ed28719d876cad455964549a2f2a3b0f8a83bc31d0ba5060c280ff659031aa6",
     "cbm_highlights.txt": "a29e7c8aed91b20780826fefa88d9f52c2a9254b1145611bc864d845a05f8e73",
     "figure_alt_text.txt": "dc552f3a817a87225609f5db0959999b15fad527657009b1edf49196b05cb057",
-    "glbio.pdf": "8a81fb733869d165d1add6214ff74855f22620448d12c0f171d8081bc53dc322",
-    "glbio.tex": "013b9e3c0857de35e3146e79bc44107e54a1a01d0f142b005d6b4a346dbce665",
-    "glbio_abstract.pdf": "750abb9022de3932ba393d7cf9524a6d665d0651cf651a8d90c8c839a8ee8ef8",
-    "glbio_abstract.tex": "d6f5806eca6c261088dd14540be07a685a00fed56d3ef2eb4cb10e1cf935b374",
-    "glbio_abstract.txt": "6d321aedea66b9b57c85427f395295c6b478c9ac3e12bfc73aa0b4d0bbc7b124",
-    "glbio_full_abstract.txt": "5d078f8bd5ec73099f622d4b62b718cd84a60bbbb987d9422cbd99a1d6146e45",
-    "ismb_abstract.txt": "6d321aedea66b9b57c85427f395295c6b478c9ac3e12bfc73aa0b4d0bbc7b124",
+    "glbio.pdf": "d4cf5c570891b18cfd5f4848bce91baf36d72dfaa32501533d0ea9e587a8e80c",
+    "glbio.tex": "004b718f676c1ab785962b684b325ebf9f3ccc0a2e4cc09bea1689bc0dd7fc36",
+    "glbio_abstract.pdf": "33b1ed0c235333db686e0b5cc092081de3360eae9dcb7c69bd3ca639b1947d85",
+    "glbio_abstract.tex": "d979859fb5bba8f3f5c4e624811affcf8eedc72539a6b0fa6e754eb88a6bc50d",
+    "glbio_abstract.txt": "c820a62870abc566dbd69528e370afb434a9f0854d4c472280c23e335c6d4a64",
+    "glbio_full_abstract.txt": "ec39eb3d85167bdc955bb59747a323eba4dbf6d45119ae4832d012c25500ac70",
+    "ismb_abstract.txt": "c820a62870abc566dbd69528e370afb434a9f0854d4c472280c23e335c6d4a64",
     "oup-abbrvnat.bst": "8004033e134786884125d7312a65f042d453c18f5970a54ecc193042904e00f9",
     "oup-authoring-template.cls": "d821dccff84d040d68c4c3d0edb97a866f0778d51b5ab265a83d589b7ea7096a",
     "oup-plain.bst": "c32b0fff1ae22c72afc2357db634fa3a4366e8f2eef84b1bb90e6423aac18f51",
@@ -44,10 +44,10 @@
     "references.bib": "10957b1fdb0eb93bd120186e88a6148d5531d17f20896243b518d8afd5d98ccb"
   },
   "word_counts": {
-    "glbio_full_abstract": 138,
-    "glbio_community_abstract": 202,
-    "cbm_abstract": 196,
-    "ismb_portable_abstract": 202
+    "glbio_full_abstract": 162,
+    "glbio_community_abstract": 228,
+    "cbm_abstract": 241,
+    "ismb_portable_abstract": 228
   },
   "science": "Unchanged saved evidence and scientific outcomes; wording and presentation adaptations only",
   "state": "Local candidates, not submitted; route checks in docs/submission_routes.md"
