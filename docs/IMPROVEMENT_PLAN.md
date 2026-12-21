@@ -4,7 +4,7 @@ Keep the frozen studies, selection gates and historical lineage intact. The mapp
 
 ## A. Cluster influence and robustness
 
-Own src/mapped_robustness.py and tests/test_mapped_robustness.py. Compare the archived case mean with equal-cluster weighting and a median cluster baseline. Compute a seeded cluster bootstrap interval, a two-sided cluster sign-flip sensitivity test under symmetry, leave-one-cluster-out range and the minimum whole clusters whose removal erases the observed sign. Prove minimality by sorting signed sums and testing prefixes with at least one remaining cluster. Verify against exhaustive small examples, ties and unequal sizes with pytest. Report influence as a descriptive stress test, never a corrected p-value.
+Own src/mapped_robustness.py and tests/test_mapped_robustness.py. Use the archived equal-cluster mean as the primary estimate, with the case mean and median cluster mean as sensitivity estimates. Compute a seeded cluster bootstrap interval, a two-sided cluster sign-flip sensitivity test under symmetry, leave-one-cluster-out range and the minimum whole clusters whose removal erases the observed sign. Prove minimality by sorting signed sums and testing prefixes with at least one remaining cluster. Verify against exhaustive small examples, ties and unequal sizes with pytest. Report influence as a descriptive stress test, never a corrected p-value.
 
 ## B. Selection sensitivity
 
@@ -12,7 +12,7 @@ Own src/selection_bounds.py and tests/test_selection_bounds.py. Derive sharp fin
 
 ## C. Offline reproducibility
 
-Own tools/reproduce_cpu.py, requirements-quality.txt, .github/workflows/cpu.yml and docs/offline_cpu.md. Provide one fail-fast command for the tracked CPU audit, build and test sequence in CI with pinned quality checks for new modules. Document environment, sources, hashes, seeds, full-history requirement and scientific rerun limits. Verify CLI help, pip check, compilation, lint, typing and the workflow locally. Avoid ignored submission resources.
+Own tools/reproduce_cpu.py, tests/test_reproduce_cpu.py, requirements-quality.txt, .github/workflows/cpu.yml and docs/offline_cpu.md. Provide one fail-fast command for the tracked CPU audit, build and test sequence in CI with pinned quality checks for new modules. Isolate pytest scratch by invocation and verify that inspection and failure preserve unrelated files. Document environment, sources, hashes, seeds, full-history requirement and scientific rerun limits. Verify CLI help, pip check, compilation, lint, typing and the workflow locally. Avoid ignored submission resources.
 
 ## Integration and publication
 

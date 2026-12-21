@@ -343,3 +343,21 @@ Run `python tools/audit_mapped_variant.py` without scientific caches, or add
 `python tools/build_mapped_report.py` to regenerate tables, figures and the
 manuscript insert from audited evidence. This study does not reopen earlier
 stopped protocols or establish a causal CTCF circuit.
+
+### Exploratory sensitivity diagnostics
+
+`python tools/build_sensitivity.py` adds retrospective, exploratory stress tests
+of the archived mapped contrast; it changes no gate, hypothesis or stopping
+decision. After verifying the `execution.json` digests, case/eligibility IDs and
+arithmetic, it computes (seed 20261221, 10,000 resamples) whole-cluster
+bootstrap, sign-flip, leave-one-cluster-out and sign-erasure summaries for
+case-weighted, equal-cluster and median-cluster estimates, plus hypothetical
+case-weighted selection bounds for both the 433 correspondence-eligible and the
+12,288 screened scenarios. Endpoints are undefined outside eligibility, so the
+bounds describe an extension under the stated range assumption, not
+imputation, transport, donors, causation or replication. Outputs, commands, seed
+and source hashes are under `paper/sensitivity/` with a lineage separate from
+`paper/figures/lineage.json`. `python tools/build_sensitivity.py --check` is
+read-only and tolerant of platform floating-point noise. The cluster and
+selection-bound modules are `src/mapped_robustness.py` and
+`src/selection_bounds.py`.
