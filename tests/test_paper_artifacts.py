@@ -1,6 +1,8 @@
 import hashlib
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 import pytest
 
@@ -49,5 +51,25 @@ def test_public_supplement_has_no_private_build_dependency():
     assert ROOT / 'paper/generated/supp_diagnostics.tex' in seen
     lineage = json.loads((ROOT / 'paper/figures/lineage.json').read_text())
     assert 'paper/diagnostic_scope.tex' in lineage['inputs']
+    sensitivity = json.loads((ROOT / 'paper/sensitivity/lineage.json').read_text())
+    assert ROOT / 'paper/sensitivity/sensitivity.tex' in seen
     for path in seen - {ROOT / 'paper/supplement.tex'}:
-        assert path.relative_to(ROOT).as_posix() in lineage['outputs']
+        name = path.relative_to(ROOT).as_posix()
+        assert name in lineage['outputs'] or name in sensitivity['outputs'], name
+
+
+@pytest.mark.artifact
+def test_sensitivity_lineage_is_separate_hashed_and_cross_platform_checked():
+    """The sensitivity lineage is independent of the frozen paper lineage and is verified read-only."""
+    lineage = json.loads((ROOT / 'paper/sensitivity/lineage.json').read_text())
+    for category in ('inputs', 'generators', 'outputs'):
+        assert lineage[category], category
+        for name, expected in lineage[category].items():
+            assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+    assert all(name.startswith('paper/sensitivity/') for name in lineage['outputs'])
+    assert all(name.startswith('results/mapped_variant/') for name in lineage['inputs'])
+    assert set(lineage['outputs']).isdisjoint(json.loads((ROOT / 'paper/figures/lineage.json').read_text())['outputs'])
+    assert 'python tools/build_sensitivity.py --check' in lineage['commands']
+    result = subprocess.run([sys.executable, 'tools/build_sensitivity.py', '--check'], check=False, cwd=ROOT,
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
