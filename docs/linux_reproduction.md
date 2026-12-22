@@ -1,4 +1,4 @@
-# Linux strict regeneration
+﻿# Linux strict regeneration
 
 This page covers the strict regeneration check of the two generated report bundles, `paper/sensitivity/` (`tools/build_sensitivity.py`) and `paper/round2/` (`tools/build_round2.py`), on Linux. It reruns no model and makes no new scientific claim. For the rest of the CPU route see [offline CPU reproduction](offline_cpu.md); for the Round 2 evidence see [Round 2 evidence](round2_evidence.md).
 
@@ -6,7 +6,7 @@ This page covers the strict regeneration check of the two generated report bundl
 
 | Platform | Result | Evidence |
 | --- | --- | --- |
-| Windows 10 AMD64, CPython 3.14.0 (zlib-ng 1.3.1 / 2.2.4), numpy 2.4.4, scipy 1.17.1, matplotlib 3.10.8 | Rebuild and builder checks **PASS** on scratch commits; `verify_linux_reports.py` **not yet rerun** with the new rules | 2026-12-22, in a scratch clone replaying the commit order below: the rebuilt bundle matched every report byte for byte, `check --full --strict` and `build_sensitivity.py --check --strict` passed, and the unit and artifact tests passed. The end-to-end verifier run was cut short when the scratch disk went offline. It must be run at the integration commit. |
+| Windows 10 AMD64, CPython 3.14.0 (zlib-ng 1.3.1 / 2.2.4), numpy 2.4.4, scipy 1.17.1, matplotlib 3.10.8 | Rebuild and builder checks **PASS** | 2026-12-22, at the integration commit `1cb123c` (bundle rebuilt from commit `1292521`, whose generator is that of `ae2cf29`): `python tools/verify_linux_reports.py` exited 0 with every comparison and builder check passing (two-seed builds identical apart from the `run_metadata.json` receipt, committed vs regenerated identical for both bundles, `check --full --strict` and `build_sensitivity.py --check --strict` passed). `tools/reproduce_cpu.py` also passed. |
 | Linux | **Not yet run** | The hosted `linux-strict-regen` job (below) would be the first Linux run. No local Linux run was possible. The job is non-blocking (`continue-on-error: true`) until a hosted run is observed green. |
 
 A Linux failure is a statement about that platform's output. It is not evidence that the numbers are wrong: the log classifies each difference, and the tolerant checks (`--check`, `check --full`) decide numerical agreement.
