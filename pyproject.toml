@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mints"
+version = "0.1.0"
+description = "MINTS: mechanistic interpretability of Nucleotide Transformer sequences, with a reusable clustered paired-difference calibration benchmark."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Arjun Vijay Prakash" }]
+# The benchmark needs only numpy and scipy (tested with numpy 2.4.4 and scipy 1.17.1).
+dependencies = [
+    "numpy>=2.4,<3",
+    "scipy>=1.17,<2",
+]
+
+[project.optional-dependencies]
+# Same pins as requirements.txt. For the CPU-only torch wheel use requirements-cpu.txt instead:
+# its "+cpu" local version and extra index URL cannot be expressed here.
+pipeline = [
+    "torch==2.11.0",
+    "transformers==5.5.3",
+    "datasets==4.8.4",
+    "scikit-learn==1.8.0",
+    "pandas==3.0.2",
+    "matplotlib==3.10.8",
+    "seaborn==0.13.2",
+    "tqdm==4.67.3",
+    "requests==2.33.1",
+    "biopython==1.87",
+    "pyfaidx==0.9.0.4",
+    "accelerate==1.13.0",
+    "einops==0.8.2",
+    "threadpoolctl==3.6.0",
+]
+# Same pins as requirements-quality.txt (plus pytest from requirements.txt).
+quality = [
+    "pytest==9.0.3",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+]
+
+[project.scripts]
+mints-benchmark = "src.benchmark_cli:main"
+
+[project.urls]
+Repository = "https://github.com/ArjunCodess/MINTS"
+
+# The repository uses a flat layout whose package is literally named "src" (imports are
+# `from src.cli import main`), so it is packaged as-is. Prefer an editable install
+# (`pip install -e .`) so that `paper/round2/design.json` stays beside the code.
+[tool.setuptools]
+packages = ["src"]
