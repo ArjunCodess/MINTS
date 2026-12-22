@@ -57,6 +57,8 @@ cover/
 
 # Django stuff:
 *.log
+# The recorded Linux container run is cited by docs and tests, so it stays tracked despite the *.log rule above.
+!docs/linux_container_run_*.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
