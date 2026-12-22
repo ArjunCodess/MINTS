@@ -309,8 +309,12 @@ def test_strict_accepts_another_os_and_compressor_but_not_other_packages(
     monkeypatch.setattr(report, "make_benchmark_report", benchmark)
     monkeypatch.setattr(report.platform, "system", lambda: "Linux")
     monkeypatch.setattr(report.platform, "machine", lambda: "x86_64")
+    # This test is about another OS and compressor, not the interpreter patch release of whichever runner executes it
+    # (the hosted ubuntu-latest image moves past the recorded CPython), so the recorded pins stand in for the installed ones.
+    lineage_path = bundle / report.LINEAGE_NAME
+    pinned = report.parse_json(lineage_path.read_bytes(), lineage_path.name)["package_versions"]
+    monkeypatch.setattr(report, "package_versions", lambda: dict(pinned))
     assert report.check_bundle(bundle, mode="strict") == []
-    pinned = report.package_versions()
     monkeypatch.setattr(report, "package_versions", lambda: {**pinned, "numpy": "0.0.0"})
     assert any("pinned package versions" in p for p in report.check_bundle(bundle, mode="strict"))
 
