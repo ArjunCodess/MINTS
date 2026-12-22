@@ -221,5 +221,69 @@
       "source_files_verified": 27,
       "rebuild": "Article and supplement match the tracked PDF text and rendered pixels at 72 dpi. Highlights compile and match the supplied text."
     }
+  },
+  "round2_editorial_rebuild": {
+    "pdfs": {
+      "paper/main.pdf": {
+        "pages": 11,
+        "sha256": "72a2de0e6c1afcfd411628f3cc63b17398843364640f3b59ffc36812cd556055"
+      },
+      "paper/supplement.pdf": {
+        "pages": 20,
+        "sha256": "8fc7acee67e549b1a84a4fa955cccfc5acc45a2ff9419d8ca135ff589c0101b8"
+      },
+      "paper/venues/glbio.pdf": {
+        "pages": 8,
+        "sha256": "bbb877815e016ad96ff0865805f606e57ee35d141be6f3767b0d9f3e27af0ca2"
+      },
+      "paper/venues/glbio_abstract.pdf": {
+        "pages": 1,
+        "sha256": "0b91813bce4a5f363f5ee1f9eb4ba5247324d9920235abd4b27081e601ee3916"
+      },
+      "paper/venues/cbm.pdf": {
+        "pages": 11,
+        "sha256": "1a79bf3c8bfac3b84ac4d00afd997eba1183a38a2a967f2a45f313b5aa655d59"
+      }
+    },
+    "abstract_word_counts": {
+      "glbio_full_abstract": 241,
+      "glbio_community_abstract": 249,
+      "cbm_abstract": 249,
+      "ismb_portable_abstract": 249
+    },
+    "venue_manifest_hashes_verified": 37,
+    "paper_lineage_hashes_verified": 47,
+    "editable_source_zip": {
+      "sha256": "4355b5d86c8c5b88582397db3a77a4ce6f5a9201c46d7c57657f7901de26c750",
+      "source_files_verified": 29,
+      "rebuild": "Clean extraction includes the Round 2 TeX insert and figure. Article and supplement match the tracked PDFs in extracted text and rendered pixels at 72 dpi. Highlights compile and match the supplied text."
+    },
+    "checked_at_utc": "2026-12-22T08:06:01.451555+00:00",
+    "generator_revision": "123d41214ee7620a92935b2095d549538cbe72dc",
+    "benchmark_seed": 2026122202,
+    "scope": "Local Windows integration of the saved support audit and synthetic benchmark",
+    "toolchain": {
+      "python": "CPython 3.14.0 (.venv-cpu-check/Scripts/python.exe)",
+      "latexmk": "4.87",
+      "pdflatex": "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
+      "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)",
+      "poppler": "24.04.0"
+    },
+    "build_commands": [
+      "python tools/build_paper_artifacts.py",
+      "latexmk -pdf -cd -interaction=nonstopmode -halt-on-error \"-outdir=$scratch\" main.tex supplement.tex (from paper/)",
+      "python tools/build_venue_materials.py --compile (in a scratch copy of the build inputs)",
+      "latexmk -pdf -interaction=nonstopmode -halt-on-error ENTRY.tex (in the extracted source directory for cbm, cbm_highlights and supplement)"
+    ],
+    "pages_visually_reviewed": 51,
+    "layout_and_citations": "Final logs have no unresolved citations or cross-references and no body overflow. GLBIO emits the existing OUP running-head, font and bookmark warnings. The supplement adjusts four float placement specifiers.",
+    "ordinary_tests_passed": 443,
+    "artifact_tests_passed": 40,
+    "saved_logit_cases_verified": 61,
+    "deposited_files_verified": 125,
+    "deposit_software_files_verified": 116,
+    "round2_strict_check": "Support and full grid recomputed, including byte-identical figure regeneration on Windows",
+    "sensitivity_strict_check": "Byte-identical regeneration on Windows",
+    "hosted_ci": "Ubuntu and Windows runs pending after push of the integration commit"
   }
 }

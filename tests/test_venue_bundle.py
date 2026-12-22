@@ -14,6 +14,7 @@ def test_cbm_bundle_contains_transitive_tex_and_graphics(tmp_path):
     builder = "tools/build_venue_materials.py"
     figures = {
         "paper/figures/mapped_effect.pdf",
+        "paper/round2/round2.pdf",
         "paper/sensitivity/sensitivity.pdf",
         "results/hardened/figures/calibration.png",
         "results/hardened/figures/controlled_interventions.png",
@@ -26,7 +27,12 @@ def test_cbm_bundle_contains_transitive_tex_and_graphics(tmp_path):
     generated = {
         path.relative_to(ROOT).as_posix() for path in (ROOT / "paper/generated").glob("*.tex")
     }
-    supplement_inputs = {"paper/supplement.tex", "paper/references.bib", "paper/sensitivity/sensitivity.tex"}
+    supplement_inputs = {
+        "paper/supplement.tex",
+        "paper/references.bib",
+        "paper/round2/round2.tex",
+        "paper/sensitivity/sensitivity.tex",
+    }
     for name in figures | generated | supplement_inputs | {builder, "paper/main.tex"}:
         target = checkout / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -50,3 +56,5 @@ def test_cbm_bundle_contains_transitive_tex_and_graphics(tmp_path):
         assert set(bundle.namelist()) == manifest.keys() | {"source-manifest.json"}
         for name, digest in manifest.items():
             assert hashlib.sha256(bundle.read(name)).hexdigest() == digest, name
+        for name in ("paper/round2/round2.tex", "paper/round2/round2.pdf"):
+            assert bundle.read(name) == (checkout / name).read_bytes(), name

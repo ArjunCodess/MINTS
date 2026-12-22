@@ -1,8 +1,8 @@
 {
   "inputs": {
-    "paper/main.tex": "5a838bd6885fd039cf2c1122a07e0cfc709c7bed0414d690d647cf683e735aa1",
+    "paper/main.tex": "51f94afbe01742cfb9ef6ff61d6f0728712f2a0acc7e2a54c1d444bf258fcad8",
     "paper/references.bib": "10957b1fdb0eb93bd120186e88a6148d5531d17f20896243b518d8afd5d98ccb",
-    "tools/build_venue_materials.py": "e19c06a827a9c57072f08055f77734ec44b930a563649d931a512a31bf68ed53",
+    "tools/build_venue_materials.py": "c6e1ee79c30372279e37a8bd555cc564030c6d904c275ad064951e82a90f28af",
     "paper/generated/geometry.tex": "3800d7641be91894ed9983f55422880e436d7e6f9752756d4b0b4fd926c21ade",
     "paper/generated/interventions.tex": "d70bb5eb4c7260c10598d50f07067443ee3a4159827c079bf825554e97923298",
     "paper/generated/numbers.tex": "d357b9c4425a41c3c797b8628bf2d7bab7d0f327da6e6100d825169eca0de9e0",
@@ -21,21 +21,21 @@
     "paper/references.bib": "UTF-8 with LF newlines; original worktree file is unchanged"
   },
   "files": {
-    "cbm.pdf": "33d3555444c93c9fb395a6e5f035d4bc4bd03bd1bbef626434eafd5f6bb48c0e",
-    "cbm.tex": "5a273b8577e85bdb0527340d0ffb7e847d933126f1039944b4d1bf47f1958b71",
-    "cbm_abstract.txt": "f9d080b821ad06a6e5426ee1f92870ee5c5dd36819c11d117c3f0a91142b14a6",
+    "cbm.pdf": "1a79bf3c8bfac3b84ac4d00afd997eba1183a38a2a967f2a45f313b5aa655d59",
+    "cbm.tex": "e0044c24b723bce7a4625545a03ee47f36089e4d22b287976231ce9e546a70ff",
+    "cbm_abstract.txt": "d9906b576eebcc3fd072b284d7c226d4eaf3f2b156f03c39b9db3134340569a2",
     "cbm_author_fields.md": "7ce7b3818359daae0dc6a72d389595083ed0f57a77f999c042b2cf7ccd496b5d",
     "cbm_cover_letter.txt": "af4192bcdb40ea8e0684fb192548b3a395ef6f7eaad4026ac8c4e2b2074207b4",
-    "cbm_highlights.tex": "0ed28719d876cad455964549a2f2a3b0f8a83bc31d0ba5060c280ff659031aa6",
-    "cbm_highlights.txt": "a29e7c8aed91b20780826fefa88d9f52c2a9254b1145611bc864d845a05f8e73",
+    "cbm_highlights.tex": "fddf1ea0ee08624308d70af19ba9d32dd8ca841055a95bd50d4718a3a73930a9",
+    "cbm_highlights.txt": "b1975857fd335cea526cda122c5f21734e287383b3a433c4776391946c02c5cf",
     "figure_alt_text.txt": "dc552f3a817a87225609f5db0959999b15fad527657009b1edf49196b05cb057",
-    "glbio.pdf": "d4cf5c570891b18cfd5f4848bce91baf36d72dfaa32501533d0ea9e587a8e80c",
-    "glbio.tex": "004b718f676c1ab785962b684b325ebf9f3ccc0a2e4cc09bea1689bc0dd7fc36",
-    "glbio_abstract.pdf": "33b1ed0c235333db686e0b5cc092081de3360eae9dcb7c69bd3ca639b1947d85",
-    "glbio_abstract.tex": "d979859fb5bba8f3f5c4e624811affcf8eedc72539a6b0fa6e754eb88a6bc50d",
-    "glbio_abstract.txt": "c820a62870abc566dbd69528e370afb434a9f0854d4c472280c23e335c6d4a64",
-    "glbio_full_abstract.txt": "ec39eb3d85167bdc955bb59747a323eba4dbf6d45119ae4832d012c25500ac70",
-    "ismb_abstract.txt": "c820a62870abc566dbd69528e370afb434a9f0854d4c472280c23e335c6d4a64",
+    "glbio.pdf": "bbb877815e016ad96ff0865805f606e57ee35d141be6f3767b0d9f3e27af0ca2",
+    "glbio.tex": "ed22be6aabcd79a197acfcfe4498bc3cdfabfa69c41f8f91d136c6820f1def4d",
+    "glbio_abstract.pdf": "0b91813bce4a5f363f5ee1f9eb4ba5247324d9920235abd4b27081e601ee3916",
+    "glbio_abstract.tex": "dfc55be84302f7ce9368285582cd648cab36e792b1f09d20bf657f6da4689bc7",
+    "glbio_abstract.txt": "13cf762c21f4a462479a9e4553ee67ad10a04dae11102f735ded4961d6d6b1f4",
+    "glbio_full_abstract.txt": "755a96248384bea9ed09e9f0bb62c0977be53943c2115188048b75fdb572ae9d",
+    "ismb_abstract.txt": "13cf762c21f4a462479a9e4553ee67ad10a04dae11102f735ded4961d6d6b1f4",
     "oup-abbrvnat.bst": "8004033e134786884125d7312a65f042d453c18f5970a54ecc193042904e00f9",
     "oup-authoring-template.cls": "d821dccff84d040d68c4c3d0edb97a866f0778d51b5ab265a83d589b7ea7096a",
     "oup-plain.bst": "c32b0fff1ae22c72afc2357db634fa3a4366e8f2eef84b1bb90e6423aac18f51",
@@ -44,10 +44,10 @@
     "references.bib": "10957b1fdb0eb93bd120186e88a6148d5531d17f20896243b518d8afd5d98ccb"
   },
   "word_counts": {
-    "glbio_full_abstract": 162,
-    "glbio_community_abstract": 228,
-    "cbm_abstract": 241,
-    "ismb_portable_abstract": 228
+    "glbio_full_abstract": 241,
+    "glbio_community_abstract": 249,
+    "cbm_abstract": 249,
+    "ismb_portable_abstract": 249
   },
   "science": "Unchanged saved evidence and scientific outcomes; wording and presentation adaptations only",
   "state": "Local candidates, not submitted; route checks in docs/submission_routes.md"
