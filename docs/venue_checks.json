@@ -285,5 +285,59 @@
     "round2_strict_check": "Support and full grid recomputed, including byte-identical figure regeneration on Windows",
     "sensitivity_strict_check": "Byte-identical regeneration on Windows",
     "hosted_ci": "Ubuntu and Windows runs pending after push of the integration commit"
+  },
+  "redteam_fix_pass_rebuild": {
+    "pdfs": {
+      "paper/main.pdf": {
+        "pages": 13,
+        "sha256": "53cc6fb32ae1712eaa6f620b474cbaa3841088108ec659c38c4b9d79df8cd190"
+      },
+      "paper/supplement.pdf": {
+        "pages": 23,
+        "sha256": "2dc0885910fd47f288e1d073f603e56eae491a7bec651a95d4df3a2d4e6679a1"
+      },
+      "paper/venues/glbio.pdf": {
+        "pages": 9,
+        "sha256": "e6e1888f18ad55a1d08369f1c9a471ac4cb0566a10f6ac8eebe6dd734127cd88"
+      },
+      "paper/venues/glbio_abstract.pdf": {
+        "pages": 1,
+        "sha256": "e538986c0e6d3e971fcb41e29afdfe1b662a8121f30f04cb2475c18110357669"
+      },
+      "paper/venues/cbm.pdf": {
+        "pages": 13,
+        "sha256": "2d69a55c2877b4006d15630439e2da20c24797ed9ed513311d00a8bdd0b6767a"
+      }
+    },
+    "abstract_word_counts": {
+      "glbio_full_abstract": 202,
+      "glbio_community_abstract": 249,
+      "cbm_abstract": 248,
+      "ismb_portable_abstract": 249
+    },
+    "editable_source_zip": {
+      "sha256": "122717ec18bf4b3400beb6259a3f44cdc463abd3199bbb600ae3afbb58fda088",
+      "source_files_verified": 29,
+      "note": "Git-ignored; rewritten by tools/build_venue_materials.py --compile in the working tree; the extracted sources were not re-compiled by hand in this pass."
+    },
+    "checked_at_utc": "2026-12-22 (local, Windows); exact time not recorded",
+    "scope": "Text, presentation and post hoc diagnostics only: saved evidence, results/, paper/round2/ and paper/sensitivity/ unchanged",
+    "toolchain": {
+      "python": "CPython 3.14.0 (.venv-cpu-check/Scripts/python.exe)",
+      "latex": "MiKTeX latexmk with BIBINPUTS set to the paper directory; PDFs built in a scratch directory and copied"
+    },
+    "build_commands": [
+      "python tools/build_paper_artifacts.py",
+      "latexmk -pdf -cd -interaction=nonstopmode -halt-on-error \"-outdir=$scratch\" main.tex supplement.tex (from paper/, BIBINPUTS set)",
+      "python tools/build_venue_materials.py --compile (in a scratch copy of the build inputs, BIBINPUTS set to its paper/venues)"
+    ],
+    "glbio_page_limit": "nine pages (GLBIO proceedings); the build is nine pages, at the limit",
+    "layout_and_citations": "Main and supplement logs show no undefined citations or references and no overfull box in the supplement: the 5 pt overfull box (the post hoc subsets table in generated/supp_reviewer.tex) was removed by a 4 pt tabcolsep in src/reviewer_diagnostics.py, and \\belowcaptionskip is now 4 pt in supplement.tex so a table caption no longer touches the toprule beneath it (the supplement grew from 22 to 23 pages). Main has five mild underfull-box warnings in a table. Known and left unchanged: in the supplement the legend of the frozen calibration figure (results/hardened/figures/calibration.png, hash-bound in several manifests) overlaps the top of one bar, and two float pages are about half empty. Venue PDFs were not changed by this pass (same SHA-256 as above); GLBIO is nine pages and its OUP vendor warnings were not re-inspected.",
+    "pages_visually_reviewed": 51,
+    "visual_review": "Rendered with pdftoppm at 70 dpi and inspected: main 13 of 13 pages, supplement 22 of 22 pages of the build before the caption-spacing change (the 23-page final build was checked by log and per-page word counts, and pages 16 and 17 were zoomed on the earlier build), GLBIO 9 of 9, GLBIO abstract 1 of 1, CBM 6 of 13 (pages 1-3 and 7-9). Fixed layout defects are listed under layout_and_citations; no clipped tables, missing figures or bad breaks were seen otherwise.",
+    "ordinary_tests_passed": 502,
+    "artifact_tests_passed": 43,
+    "gates": "python tools/reproduce_cpu.py exited 0 on Windows and, separately, on Linux (ruff, mypy over ten files, audits, round 2 bundle check, sensitivity check, 502 unit and 43 artifact tests on Windows; 499 and 43 on Linux in the saved CPU-route log, 502 and 43 in a later re-run without a log); tools/verify_linux_reports.py passed on Windows (its checks include build_round2.py check --full --strict and build_sensitivity.py --check --strict on the committed bundles) and tools/count_historical_correspondence.py --check passed on Windows; tools/verify_linux_reports.py also passed twice in a local Linux Docker container (Debian 12, CPython 3.14.0) on committed HEAD ef8e3d1 (docs/linux_container_run_2026-12-22.log; the second run used the committed Dockerfile.repro unchanged, docs/linux_container_run_2026-12-22_committed_dockerfile.log); the full synthetic benchmark comparison against paper/round2/benchmark.json was last run on Windows by an earlier pass (160 rows, 0 mismatches) and was not repeated here outside the verifier",
+    "hosted_ci": "Run 51007500786 at a5d8700 passed on Ubuntu and Windows (default checks); no hosted run on the current local revision; hosted strict Linux job not yet observed (a local container run passed, see above)"
   }
 }
