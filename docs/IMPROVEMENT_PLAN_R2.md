@@ -58,3 +58,17 @@ Run `python tools/build_paper_artifacts.py`, build `paper/main.tex` and `paper/s
 ## Order and completion
 
 Freeze A and B's interfaces and design first. Complete A and B's unit checks, then C's smoke and full runs, then D's document builds. The release check ties actual observed counts, any suppression, synthetic failures and the hosted run to the same integration SHA and bundle. Keep earlier plans and receipts as historical records. The only deliverable of this planning pass is this file.
+
+## Fix pass (appended after the red-team review)
+
+Nothing above this heading was changed; this section was only appended. It records what the later red-team fix pass did ([review and resolution status](redteam_review.md#resolution-status)).
+
+Done: the manuscript, supplement, venue abstracts, README and evidence pages were reworded to the scope the saved evidence supports (single checkpoint, two motifs, exploratory status, 14% matched coverage, no "contradict"/"pre-specified"); the abstracts no longer quote the support audit, bounds or synthetic rates; two post hoc computations were added to existing builders and recorded (`tools/count_historical_correspondence.py`, seed-free; `src/reviewer_diagnostics.py` through `tools/build_paper_artifacts.py`, seed 20261222); the Linux and hosted-CI statements were corrected (hosted run 51007500786 at `a5d8700` passed the default checks on Ubuntu and Windows; the hosted strict Linux job is new, non-blocking and not yet observed; `tools/verify_linux_reports.py` passed once in a local Linux container on 2026-12-22, see [Linux reproduction](linux_reproduction.md)); PDFs, venue candidates and the CBM source ZIP were rebuilt locally.
+
+Unchanged by design: `paper/round2/`, `paper/sensitivity/` and `results/` (hash-frozen by `bundle_checks.preserve_against_base_sha`), the Round 2 design and this plan above the heading.
+
+Could not be fixed here: anything that needs new model inference or data (native positive control or noise floor, other-head and shuffled-readout nulls for the CTCF effect, a second checkpoint or tokenizer, a second regularisation of the prediction comparison); an observed hosted strict Linux run (the local container run is not a hosted run) and a Linux run of the pytest suite (the container run recorded in the Linux page covers the strict-regeneration verifier only; the in-container pytest attempts failed for host disk reasons); verification of additional related work and of the 2026 preprints; `paper/native_followup.tex` itself, whose hash is frozen in `results/native_followup/report_manifest.json` (the supplement copy was corrected at generation time instead).
+
+## Linux execution update (2026-12-23)
+
+The first bullet of the plan said local Linux execution was unverified. That is no longer true: the Docker engine and the WSL2 kernel were repaired and the Linux checks ran in a local container on 2026-12-22. `python tools/verify_linux_reports.py` passed twice (the second time with the committed `Dockerfile.repro` unchanged), and `python tools/reproduce_cpu.py` exited 0 there on a mirror of the working tree, with 499 non-artifact and 43 artifact tests passing. The runs found and fixed a line-ending dependence in the historical-correspondence input hashes and an ignore rule that hid the recorded Linux log. No hosted run exists, no LaTeX was run on Linux, and the details and caveats are in [Linux reproduction](linux_reproduction.md).
