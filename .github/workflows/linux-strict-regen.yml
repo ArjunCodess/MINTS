@@ -1,0 +1,78 @@
+name: linux strict regeneration
+# Regenerates paper/sensitivity and paper/round2 on Linux and requires byte identity with the committed bundles for
+# every JSON, CSV and TeX file, and identical decoded content for each PDF (compressed bytes depend on zlib). The
+# timestamp and environment receipt paper/round2/run_metadata.json is checked for presence only, and the frozen
+# paper/sensitivity/lineage.json may differ only in the file hash it records for a content-identical PDF. On failure
+# tools/verify_linux_reports.py prints a per-file classification. See docs/linux_reproduction.md. Kept separate from
+# cpu.yml so the existing jobs are unaffected.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-strict-regen:
+    name: linux-strict-regen (zlib ${{ matrix.zlib }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # system: the runner's stock zlib, as any Linux user gets it.
+        # zlib-ng-2.2.4: diagnostic pin of the PDF compressor bundled with the Windows CPython 3.14.0 that
+        # produced the committed bundles (zlib.ZLIB_RUNTIME_VERSION == '1.3.1.zlib-ng').
+        zlib: [system, zlib-ng-2.2.4]
+    runs-on: ubuntu-24.04
+    # Non-blocking until a hosted Linux run of this job has been observed green: no Linux run of either bundle exists
+    # yet, so a failure here is a finding to diagnose from the per-file classification in the log, not a gate.
+    # Remove continue-on-error once a run on the committed bundles passes.
+    continue-on-error: true
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the Round 2 bundle is rebuilt at its recorded source revision
+      - uses: actions/setup-python@v5
+        with:
+          # Exact interpreter recorded in paper/round2/lineage.json; numpy, scipy and matplotlib are pinned there
+          # and in requirements.txt.
+          python-version: '3.14.0'
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+      - run: python -m pip install -r requirements-cpu.txt
+      - run: python -m pip check
+      - name: Build zlib-ng 2.2.4 (zlib-compatible API)
+        if: matrix.zlib == 'zlib-ng-2.2.4'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o zlib-ng.tar.gz https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.2.4.tar.gz
+          echo "a73343c3093e5cdc50d9377997c3815b878fd110bf6511c2c7759f2afb90f5a3  zlib-ng.tar.gz" | sha256sum -c -
+          tar xzf zlib-ng.tar.gz
+          cmake -S zlib-ng-2.2.4 -B zlib-ng-build -DZLIB_COMPAT=ON -DZLIB_ENABLE_TESTS=OFF -DWITH_GTEST=OFF \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/zlib-ng" -DCMAKE_INSTALL_LIBDIR=lib
+          cmake --build zlib-ng-build -j "$(nproc)"
+          cmake --install zlib-ng-build
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/zlib-ng/lib" >> "$GITHUB_ENV"
+      - name: Confirm the zlib in use
+        run: |
+          python - <<'EOF'
+          import zlib
+          print("zlib compile", zlib.ZLIB_VERSION, "runtime", zlib.ZLIB_RUNTIME_VERSION)
+          if "${{ matrix.zlib }}" != "system":
+              assert zlib.ZLIB_RUNTIME_VERSION == "1.3.1.zlib-ng", zlib.ZLIB_RUNTIME_VERSION
+          EOF
+      - name: Regenerate bundles and require byte identity
+        run: python tools/verify_linux_reports.py --keep "$RUNNER_TEMP/strict-regen"
+      - name: Upload regenerated bundles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-strict-regen-${{ matrix.zlib }}
+          path: |
+            ${{ runner.temp }}/strict-regen/build-seed*/
+          if-no-files-found: warn
+          retention-days: 14
