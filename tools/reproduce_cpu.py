@@ -12,11 +12,12 @@ PY = sys.executable
 TEST_TEMP_ROOT = Path(".test-tmp")
 TEST_RUN_PLACEHOLDER = TEST_TEMP_ROOT / "<run>"
 NEW_MODULES = ["src/mapped_robustness.py", "src/selection_bounds.py",
-               "tools/build_sensitivity.py", "tools/reproduce_cpu.py"]
+               "src/round2_support.py", "src/round2_benchmark.py",
+               "tools/build_sensitivity.py", "tools/build_round2.py", "tools/reproduce_cpu.py"]
 QUALITY = [
     ("ruff", [PY, "-m", "ruff", "check", "--isolated", "--no-cache", *NEW_MODULES]),
     ("mypy", [PY, "-m", "mypy", "--follow-imports=silent", "--ignore-missing-imports",
-              "--cache-dir", os.devnull, *NEW_MODULES]),
+              "--explicit-package-bases", "--no-sqlite-cache", "--cache-dir", os.devnull, *NEW_MODULES]),
 ]
 STEPS = [
     ("git history is complete", ["git", "rev-parse", "--is-shallow-repository"]),
@@ -27,6 +28,8 @@ STEPS = [
     ("audit variant study", [PY, "tools/audit_variant_study.py"]),
     ("audit ADASTRA feasibility", [PY, "tools/audit_adastra_feasibility.py"]),
     ("audit mapped variant", [PY, "tools/audit_mapped_variant.py"]),
+    # Read-only frozen-design audit plus smoke benchmark; the full grid and --strict stay off CI.
+    ("round 2 bundle check", [PY, "tools/build_round2.py", "check", "--bundle", "paper/round2"]),
     ("tests (not artifact)", [PY, "-m", "pytest", "-q", "-m", "not artifact",
                              "--basetemp", (TEST_RUN_PLACEHOLDER / "unit").as_posix()]),
     ("query correspondence", [PY, "tools/check_query_correspondence.py"]),

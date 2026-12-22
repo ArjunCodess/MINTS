@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -76,3 +77,100 @@ def test_pytest_failure_stops_runner_and_preserves_unrelated_scratch(
     assert (unit_base.name, artifact_base.name) == ("unit", "artifact")
     assert list(scratch.iterdir()) == [unrelated.parent]
     assert unrelated.read_text(encoding="utf-8") == "existing work"
+
+
+ROUND2_CHECK = ["tools/build_round2.py", "check", "--bundle", "paper/round2"]
+
+
+def _names() -> list[str]:
+    return [name for name, _ in reproduce_cpu.STEPS]
+
+
+def _args(name: str) -> list[str]:
+    return [str(arg) for step, command in reproduce_cpu.STEPS if step == name for arg in command[1:]]
+
+
+def test_round2_modules_are_in_quality_checks() -> None:
+    required = {"src/round2_support.py", "src/round2_benchmark.py", "tools/build_round2.py"}
+    assert required <= set(reproduce_cpu.NEW_MODULES)
+    for tool in ("ruff", "mypy"):
+        assert required <= set(_args(tool))
+    for path in reproduce_cpu.NEW_MODULES:
+        assert (reproduce_cpu.ROOT / path).is_file()
+
+
+def test_mypy_uses_package_bases_and_disables_disk_cache() -> None:
+    args = _args("mypy")
+    assert "--explicit-package-bases" in args
+    assert "--no-sqlite-cache" in args
+    assert args[args.index("--cache-dir") + 1] == os.devnull
+
+
+def test_round2_check_is_smoke_only_and_ordered() -> None:
+    names = _names()
+    assert _args("round 2 bundle check") == ROUND2_CHECK
+    assert not {"--full", "--strict", "build"} & set(_args("round 2 bundle check"))
+    check = names.index("round 2 bundle check")
+    # Quality and frozen audits gate the check, which gates every pytest phase.
+    assert max(names.index("ruff"), names.index("mypy"), names.index("audit mapped variant")) < check
+    assert check < names.index("tests (not artifact)") < names.index("tests (artifact)")
+    # Pre-existing steps are preserved, in their original relative order.
+    for kept in ("pip check", "preflight", "compile", "audit variant study", "audit ADASTRA feasibility",
+                 "query correspondence", "sensitivity report check", "paper artifacts"):
+        assert kept in names
+    assert names.index("sensitivity report check") < names.index("paper artifacts")
+    assert len(names) == len(set(names))
+
+
+def test_workflow_runs_the_shared_runner_on_both_platforms() -> None:
+    text = (reproduce_cpu.ROOT / ".github/workflows/cpu.yml").read_text(encoding="utf-8")
+    assert "ubuntu-latest" in text and "windows-latest" in text
+    assert "fetch-depth: 0" in text
+    assert "python tools/reproduce_cpu.py" in text
+    assert "--full" not in text and "--strict" not in text
+
+
+def test_quality_only_excludes_round2_check_and_pytest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    started: list[list[str]] = []
+
+    def run(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        started.append(command)
+        return subprocess.CompletedProcess(command, 0, stdout="false\n")
+
+    monkeypatch.setattr(reproduce_cpu, "ROOT", tmp_path)
+    monkeypatch.setattr(reproduce_cpu.subprocess, "run", run)
+    monkeypatch.setattr(sys, "argv", ["reproduce_cpu.py", "--quality-only"])
+    assert reproduce_cpu.main() == 0
+    assert [command[2] for command in started] == ["ruff", "mypy"]
+    assert not (tmp_path / ".test-tmp").exists()
+
+
+def test_round2_check_failure_stops_before_any_test_phase(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    started: list[list[str]] = []
+
+    def run(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        started.append(command)
+        if command[1:3] == ["tools/build_round2.py", "check"]:
+            raise subprocess.CalledProcessError(1, command)
+        return subprocess.CompletedProcess(command, 0, stdout="false\n")
+
+    monkeypatch.setattr(reproduce_cpu, "ROOT", tmp_path)
+    monkeypatch.setattr(reproduce_cpu.subprocess, "run", run)
+    monkeypatch.setattr(sys, "argv", ["reproduce_cpu.py"])
+    with pytest.raises(subprocess.CalledProcessError):
+        reproduce_cpu.main()
+    assert started[-1][1:] == ROUND2_CHECK
+    assert not any("--basetemp" in command for command in started)
+    assert not (tmp_path / ".test-tmp").exists()
+
+
+def test_round2_bundle_bytes_are_not_normalised() -> None:
+    attrs = (reproduce_cpu.ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
+    rules = {line.split()[0]: line.split()[1:] for line in attrs if line.strip() and not line.startswith("#")}
+    assert "-text" in rules["paper/round2/**"]
+    assert "paper/round2/**" not in {rule for rule in rules if "eol=" in " ".join(rules[rule])}
+    assert rules["paper/sensitivity/**"] == ["-text"]
