@@ -198,7 +198,7 @@ All of these match unless marked.
 - **Severity.** Low-medium.
 - **Fix.**
   - FIXABLE-BY-TEXT: correct the three README / supplement statements.
-  - NOT-FIXABLE-HERE: a hosted Ubuntu and Windows run on the integration SHA and a Linux strict run need a push or hosted CI, which this review may not do. Until then the abstract and Discussion should say "reproduced on one Windows machine".
+  - NOT-FIXABLE-HERE: a hosted Ubuntu and Windows run on the integration SHA and a Linux strict run need a push or hosted CI, which this review may not do (update 2026-12-22: a local Linux container run of the strict verifier and of the CPU route now exists, see [Linux reproduction](linux_reproduction.md); a hosted run still does not). Until then the abstract and Discussion should say "reproduced on one Windows machine".
 
 ### Minor issues worth fixing (not ranked)
 - **Abstract density.** About 265 words, with eleven numerical results, 4-6 decimals and four seeds or tallies. The abstract of a 4-page workshop paper should have three or four numbers.
@@ -292,3 +292,61 @@ All text is quoted from `paper/main.tex`.
 3. **Report the native negative result.** Include the confound table (token-change asymmetry, width-matched interval, boundary-stable subset).
 4. **Move sensitivity bounds, the support audit and the synthetic benchmark to the supplement** in one paragraph each. Remove them from the abstract and the contribution list.
 5. **Replace "frozen/pre-specified" with a prespecified / exploratory / post hoc table.**
+
+---
+
+## Resolution status
+
+This section was appended in the fix pass that followed the review (uncommitted working tree at the time of writing). The review text above is unchanged. "Fixed" means that the manuscript, supplement, README or docs now say what the review asks for, with every new number computed from saved files. "Open" means the fix needs new inference or data that were not authorized or do not exist; those limits are stated in the paper instead. Nothing under `results/` or `paper/sensitivity/` changed (both are hash-frozen by the Round 2 preservation check), and `paper/round2/` is unchanged.
+
+New computations (recorded commands, no model scoring):
+
+| What | Command | Seed | Output |
+| --- | --- | --- | --- |
+| Tokenizer-only prevalence of equal-shape/unequal-interval pairs over all saved historical pairs | `python tools/count_historical_correspondence.py` (`--check` recomputes and compares; needs the pinned DNABERT-2 tokenizer cache, no weights) | none (deterministic) | `paper/figures/historical_correspondence.json` |
+| Post hoc diagnostics on saved CTCF and mapped-query scores (gap-normalised CTCF effect, discovery-head multiplicity, native confound subsets, concentration, cluster-robust regression, variance-inflation bound, data-anchored selection bounds, support-interval bootstrap) | `python tools/build_paper_artifacts.py` (uses `src/reviewer_diagnostics.py`) | 20261222 (10,000 draws, PCG64); the archived primary seed 1731 is reused for subset intervals so the saved primary and width-matched summaries reproduce exactly | `paper/figures/reviewer_diagnostics.json`, `paper/generated/supp_reviewer.tex` |
+
+### The ten weakest points
+
+| # | Point | Status | What was done / why open |
+| --- | --- | --- | --- |
+| 1 | Native negative result confounded by endpoint insensitivity, token asymmetry, selection | **Partly fixed** | Reframed as an exploratory, post hoc-qualified native result; the width-matched interval (n = 11, -0.006758 [-0.014121, 0.000623]), the sham-more-tokens subset, boundary-stable and index-shift subsets, concentration (top 5 of 61 cases carry 49.2% of the summed contrast), regression and variance-inflation bound (1.033) are reported (supplement section "Post hoc diagnostics"). **Open:** a positive control or noise floor for the native endpoint needs new model inference. |
+| 2 | CTCF effect small, weakly anchored, not head-specific | **Partly fixed** | Scale (the motif patch recovers about 5.2% of the mean motif clean-minus-corrupted gap: 0.0164 / 0.3134 = 0.0524, block CI [0.0302, 0.0776]), sign test, median/trimmed mean, gap-normalised regression, AUROC and the discovery null (head 5/8: raw p 0.0933, Holm 1.0, max-statistic 1.0; 0 of 144 heads survive) are reported. **Open:** held-out effects of the other 143 heads, random-head and shuffled-readout nulls, and a second readout or model need new inference. |
+| 3 | Contribution unclear, standard practice, no prevalence, thin related work | **Partly fixed** | Prevalence added over every saved pair (TATA 253/327 = 77.4% interval-mismatch with equal token counts; splice donor 3,513/13,303 = 26.4%; held-out TATA 6/10). Novelty statement distinguishes new empirical content, applications of standard methods and standard practice; related-work paragraph uses only existing verified citations. **Open:** a demonstration that the check changes a conclusion in another model or tokenizer; extra related work (list below) was not added because it is unverified. |
+| 4 | Synthetic benchmark textbook, tautological shock regime, in abstract | **Fixed (text)** | Removed from abstracts; described as a calibration check specified in advance by the author, a design-effect illustration and a violated-null sanity regime; the archive's variance-inflation bound is stated. Not moved wholesale to the supplement (a condensed body paragraph remains because the claim tests and lineage depend on it). |
+| 5 | Support audit nearly uninformative | **Fixed (text)** | Standardized mean reported with a cluster-bootstrap interval ([-0.0359, -0.0087]) and the weighted-minus-unweighted difference (-0.0030 [-0.0149, 0.0033], includes zero); demoted from the abstract. |
+| 6 | Sensitivity bounds vacuous, in abstract | **Fixed (text, data-anchored computation added)** | Stated as uninformative by construction at 14% coverage; data-anchored bounds ([-0.1643, 0.1598]; p95 cap [-0.0596, 0.0551]) added; removed from abstract. |
+| 7 | Epistemic status blurred | **Fixed** | Paper adds an epistemic-status paragraph and a status table with git evidence (mapped protocol frozen in `78e783c`, outcomes in `6ec8431`; CTCF selection and outcomes in the single commit `6f9e4a0`, so no independent ordering exists; Round 2 design `bbbae8b` before the full grid). No external registration. "Pre-frozen/pre-specified" removed. |
+| 8 | One model, one tokenizer, two motifs vs title | **Fixed (scope text); open (evidence)** | Title and abstract scoped to DNABERT-2, CTCF and TATA, "case study". **Open:** a second checkpoint or tokenizer needs new inference. |
+| 9 | "Limited proofs" trivial | **Fixed (relabelled)** | Relabelled "observations" and described as consequences of the stated constraint sets; kept in the body (moving them changes numbering that tests check). |
+| 10 | Reproducibility and consistency gaps | **Mostly fixed; two items open** | README and docs corrected (see mismatches). **Open:** the hosted strict Linux job has not been observed to run (the verifier passed once in a local Linux container, [log](linux_container_run_2026-12-22.log)); typed numeric literals in prose are guarded by claim tests rather than generated. |
+
+### Numeric and wording mismatches (items 1-7 of "Numeric verification")
+
+| # | Item | Status |
+| --- | --- | --- |
+| 1 | Leave-one-cluster-out range vs pilot mean | **Fixed in the supplement copy** (`tools/build_paper_artifacts.py` rewrites the sentence when it generates `paper/generated/supp_native_followup.tex`: "range from -0.0922 to +0.0163 nats around the pilot mean of -0.0568 nats"). **`paper/native_followup.tex` itself was not edited**: its hash is recorded in `results/native_followup/report_manifest.json` and asserted by `tests/test_native_followup.py`, and `results/` is preservation-checked. The archived source keeps the old sentence; the owner may choose to re-freeze the receipts. |
+| 2 | README line 28 Linux CI claim | **Fixed** (hosted run 51007500786 at `a5d8700` passed tests on Ubuntu and Windows with default tolerant checks; hosted strict Linux job new, non-blocking, not yet observed; a local-container Linux run of the same verifier passed on 2026-12-22). |
+| 3 | README "PDFs must be rebuilt" | **Fixed**; PDFs and venue files were rebuilt in the fix pass. |
+| 4 | Methods wording vs saved endpoint name | **Fixed**: `absolute` means unnormalised and signed. |
+| 5 | "this eligible population" | **Fixed**: 61 of 433 (14%) matched scenarios. |
+| 6 | "frozen" vs exploratory protocol role | **Fixed** (see point 7). |
+| 7 | Head 5/8 discovery null omitted | **Fixed**: reported in the paper and README. |
+
+### Minor items
+
+| Item | Status |
+| --- | --- |
+| Abstract density, attention-density in abstract | Fixed (abstract rewritten, 248 words, one seed). |
+| Prediction paragraph "Thus" | Fixed. A second-regularisation analysis is **open** (new fitting). |
+| Engineered fixtures | Fixed ("by construction"). |
+| "Independent checker" | Fixed ("separately implemented"). |
+| 2026 preprint dependence | **Open for the owner**: the preprint identifiers (arXiv 2607.19618, 2609.28386) could not be verified. |
+
+### Overclaim table (A1-A8, I1-I7, M1-M4, C1-C6)
+
+Replacement wording was applied where it is accurate for the saved evidence: A1-A7, I1-I7, M1-M4 and C1-C6 are reworded in `paper/main.tex` and `tools/build_venue_materials.py`; A8 is unchanged as the review recommends. Two replacements were adapted rather than copied, because the review's wording would have stated something not computed: C2 says "about 5% of the clean-minus-corrupted gap" using the computed motif ratio 0.0524 (mean motif effect over mean motif gap) rather than the review's 0.0147/0.2956 figure, and A4/C3 use "not met" for the failed gate instead of "contradict".
+
+### Suggested additional related work: TODO for the owner, UNVERIFIED
+
+None of the following is cited in `paper/references.bib`; each was proposed from the reviewer's memory, no title, venue, year or identifier has been checked, and none must be cited before it is verified (see [citation audit](citation_audit.md)): interchange interventions (Geiger and colleagues); path patching on indirect-object identification (Wang and colleagues); automated circuit discovery (Conmy and colleagues); attribution patching (Syed and colleagues); causal tracing (Meng and colleagues); probing of DNA language models (Tang and Koo); the BEND benchmark; interpretability or sparse-autoencoder work on Nucleotide Transformer and Evo 2; attention-as-explanation critiques (Jain and Wallace).
