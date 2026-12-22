@@ -46,3 +46,6 @@ docs/submission-calendar.ics -text
 
 # Sensitivity outputs and their recorded SHA-256 hashes must survive checkout.
 paper/sensitivity/** -text
+
+# Round 2 bundle bytes and their recorded SHA-256 hashes must survive checkout.
+paper/round2/** -text whitespace=cr-at-eol
