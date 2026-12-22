@@ -74,10 +74,14 @@ def test_readme_and_evidence_page_values_match_saved_report():
 
 
 def test_venue_generator_abstract_bounds_match_saved_report():
+    """The bounds are no longer in the abstracts (red-team: abstract density); they must be
+    correct in the body table, and no stale or different bound may remain in the abstracts."""
     generator = text("tools/build_venue_materials.py")
     lower = REPORT["selection_bounds"]["correspondence_eligible"]["lower"]
     upper = REPORT["selection_bounds"]["correspondence_eligible"]["upper"]
-    assert f"[-{four(lower)}, {four(upper)}]" in generator
-    abstract = text("paper/main.tex").split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
-    assert f"[-{four(lower)}, {four(upper)}]" in abstract
+    wanted = f"[-{four(lower)},{four(upper)}]"
+    main = text("paper/main.tex")
+    assert wanted in main.replace(" ", "")
+    abstract = main.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+    assert wanted not in abstract.replace(" ", "") and wanted not in generator.replace(" ", "")
     assert "20261221" in abstract

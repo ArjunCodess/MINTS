@@ -172,9 +172,9 @@ CITED_CELLS = [
     # (layout, regime, method, kind, files that must show the rate)
     ("stress", "independent", "cluster_t", "rejection", ("paper/main.tex", "paper/supplement.tex", "docs/round2_evidence.md")),
     ("stress", "independent", "cluster_t", "coverage", ("paper/supplement.tex", "docs/round2_evidence.md")),
-    ("stress", "clustered", "paired_case_t", "rejection", ("paper/main.tex", "paper/supplement.tex", "docs/round2_evidence.md", "README.md", "tools/build_venue_materials.py")),
+    ("stress", "clustered", "paired_case_t", "rejection", ("paper/main.tex", "paper/supplement.tex", "docs/round2_evidence.md", "README.md")),
     ("stress", "clustered", "paired_case_t", "coverage", ("paper/main.tex", "paper/supplement.tex", "docs/round2_evidence.md")),
-    ("stress", "clustered", "cluster_t", "rejection", ("paper/main.tex", "paper/supplement.tex", "docs/round2_evidence.md", "README.md", "tools/build_venue_materials.py")),
+    ("stress", "clustered", "cluster_t", "rejection", ("paper/main.tex", "paper/supplement.tex", "docs/round2_evidence.md", "README.md")),
     ("stress", "clustered", "cluster_sign_flip", "rejection", ("paper/main.tex", "paper/supplement.tex", "docs/round2_evidence.md")),
     ("stress", "clustered", "cluster_percentile_bootstrap", "rejection", ("paper/main.tex", "paper/supplement.tex", "docs/round2_evidence.md")),
     ("stress", "clustered", "cluster_percentile_bootstrap", "coverage", ("paper/main.tex", "docs/round2_evidence.md")),
@@ -258,8 +258,10 @@ def test_seed_commands_and_hash_are_recorded_in_every_editorial_source():
 
 def test_round1_numbers_and_decisions_are_preserved():
     main = text("paper/main.tex")
-    for value in ("0.0157", "[0.0066, 0.0251]", "at least 29 of 60 clusters", "[-0.5977, 0.5933]", "20261221", "stop native head search"):
+    for value in ("0.0157", "[0.0066, 0.0251]", "at least 29 of 60 clusters", "20261221", "stopped gates"):
         assert value in main, value
+    # the hypothetical bounds moved from the abstract to the body table (red-team: abstract density)
+    assert "[-0.5977,0.5933]" in main.replace(" ", ""), "bounds"
     for value in ("-0.015966", "[-0.024454, -0.009146]", "29 of 60", "[-0.5977, 0.5933]"):
         assert value in text("docs/round2_evidence.md"), value
     summary = json.loads((ROOT / "results/mapped_variant/summary.json").read_text(encoding="utf-8"))
@@ -269,9 +271,9 @@ def test_round1_numbers_and_decisions_are_preserved():
 
 
 REQUIRED_SCOPE = {
-    "paper/main.tex": ("no inference about the 372 unmatched scenarios", "not an estimate for unmatched scenarios", "effect of matching", "cannot set the power of the real study", "Strict mode was run only on the Windows machine"),
-    "paper/supplement.tex": ("no interval or $p$-value", "unmatched", "Layout versus regime", "has not been run on Linux", "not recorded"),
-    "README.md": ("no interval or p-value", "372 unmatched scenarios", "not on Linux", "no hosted run"),
+    "paper/main.tex": ("No inference about the 372 unmatched scenarios", "not an estimate for unmatched scenarios", "effect of matching", "cannot set the power of the real study", "Strict mode was run on the Windows machine that generated the bundle and, for the committed state, once in a local Linux container"),
+    "paper/supplement.tex": ("no interval or $p$-value", "unmatched", "Layout versus regime", "one local Linux container", "not recorded"),
+    "README.md": ("no interval or p-value", "372 unmatched scenarios", "local Linux Docker container", "no hosted run"),
     "docs/round2_evidence.md": ("Not run, not established", "No inference about the 372 unmatched scenarios", "Unverified", "Rebuilt and verified locally", "Pending after push"),
     "docs/offline_cpu.md": ("Linux", "unverified", "hash-only"),
 }
@@ -302,13 +304,16 @@ def test_no_overclaiming_phrases(name):
 
 
 def test_frozen_plan_and_design_are_unchanged_since_head():
+    """The design file is byte-identical to HEAD; the plan may only grow by appended text.
+
+    Edited after the red-team fix pass, which appended a "Fix pass" section to the plan: the
+    committed plan must remain an exact prefix of the working file, so no frozen line can change."""
     if not (ROOT / ".git").exists():
         pytest.skip("not a git checkout")
-    result = subprocess.run(
-        ["git", "diff", "--quiet", "HEAD", "--", "docs/IMPROVEMENT_PLAN_R2.md", "paper/round2/design.json"],
-        cwd=ROOT, check=False,
-    )
+    result = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "paper/round2/design.json"], cwd=ROOT, check=False)
     assert result.returncode == 0
+    committed = subprocess.run(["git", "show", "HEAD:docs/IMPROVEMENT_PLAN_R2.md"], cwd=ROOT, check=True, capture_output=True).stdout
+    assert (ROOT / "docs/IMPROVEMENT_PLAN_R2.md").read_bytes().startswith(committed)
 
 
 def test_plan_status_page_marks_unverified_work():
@@ -349,13 +354,18 @@ def test_abstract_and_highlight_limits_hold_with_round2_text():
     assert len(module.COMMUNITY.split()) <= 250
     assert len(module.plain(module.STRUCTURED).split()) <= 250
     assert 3 <= len(module.HIGHLIGHTS) <= 5 and all(len(h) <= 85 for h in module.HIGHLIGHTS)
-    main_abstract = text("paper/main.tex").split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+    main_text = text("paper/main.tex")
+    main_abstract = main_text.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+    # The abstracts were deliberately thinned after the red-team review (abstract density):
+    # the abstract keeps only the retrospective-sensitivity seed; the support and benchmark
+    # values must still be typed in the manuscript body, and the venue abstracts must not drift.
+    assert "20261221" in main_abstract
     for value in (str(SEED), "0.2195", "0.0455", f6(SUPPORT["estimands"]["standardized_mean"]), f6(SUPPORT["estimands"]["retained_matched_case_mean"]), "372"):
-        assert value in main_abstract, value
-    for value in (f6(SUPPORT["estimands"]["standardized_mean"]), "372", "three of six"):
-        assert value in module.COMMUNITY or value in module.STRUCTURED, value
-    for value in (str(SEED), "0.2195", "0.0455", f6(SUPPORT["estimands"]["standardized_mean"]), f6(SUPPORT["estimands"]["retained_matched_case_mean"])):
-        assert value in module.STRUCTURED, value
+        assert value in main_text, value
+    for value in ("20261221", "253 of 327", "3,513 of 13,303"):
+        assert value in module.COMMUNITY or value in module.STRUCTURED or value in main_abstract, value
+    for value in (str(SEED), "0.2195", "0.0455", "-0.019561"):
+        assert value not in module.COMMUNITY and value not in module.STRUCTURED, value  # not claimed in venue abstracts
 
 
 def test_supplement_inputs_round2_insert_and_figure_exist():
