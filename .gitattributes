@@ -49,3 +49,7 @@ paper/sensitivity/** -text
 
 # Round 2 bundle bytes and their recorded SHA-256 hashes must survive checkout.
 paper/round2/** -text whitespace=cr-at-eol
+
+# Recorded Linux run logs are cited by SHA-256 in docs and tests; the frozen Round 2 plan is compared byte for byte with its committed prefix.
+docs/linux_container_run_*.log -text
+docs/IMPROVEMENT_PLAN_R2.md text eol=lf
