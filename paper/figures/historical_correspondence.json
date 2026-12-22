@@ -1,0 +1,44 @@
+{
+  "command": "python tools/count_historical_correspondence.py",
+  "generator": "tools/count_historical_correspondence.py",
+  "generator_sha256": "01c2fb7afa74d9831262fc8f561ac9fc525577dd8a8ecf58c21bff46d4a0e733",
+  "input_hash_normalization": "SHA-256 of the file bytes with CRLF read as LF, so the digest does not depend on how a checkout converts line endings (a Windows checkout of the LF-indexed pair files is CRLF, a Linux checkout is LF).",
+  "inputs": {
+    "results/counterfactuals/promoter_tata_batch_activation_patching_pairs.tsv": "9c2fa97c5ab93af7fcac51ff0c327c791fbb22c8e9160770e5c61b9a4094dc81",
+    "results/counterfactuals/splice_sites_donors_batch_activation_patching_pairs.tsv": "5115aab145259701594f7f32007ec0b4a0a4f68b4d7f1ce038e6c8c94500d946",
+    "results/cross_model/review_tata_heldout/counterfactuals/promoter_tata_batch_activation_patching_pairs.tsv": "a974f0e10f6201475a195ffb6209a06c9cd7aa43c5635a6a71d11cfd29c974c1"
+  },
+  "results": {
+    "promoter_tata_all_pairs": {
+      "interval_mismatch_any_index": 253,
+      "interval_mismatch_at_edit_tokens": 253,
+      "pairs": 327,
+      "shape_compatible": 327,
+      "source": "results/counterfactuals/promoter_tata_batch_activation_patching_pairs.tsv",
+      "strict_equal_intervals": 74,
+      "unequal_token_count": 0
+    },
+    "promoter_tata_heldout_pairs": {
+      "interval_mismatch_any_index": 6,
+      "interval_mismatch_at_edit_tokens": 6,
+      "pairs": 10,
+      "shape_compatible": 10,
+      "source": "results/cross_model/review_tata_heldout/counterfactuals/promoter_tata_batch_activation_patching_pairs.tsv",
+      "strict_equal_intervals": 4,
+      "unequal_token_count": 0
+    },
+    "splice_donor_all_pairs": {
+      "interval_mismatch_any_index": 3513,
+      "interval_mismatch_at_edit_tokens": 3513,
+      "pairs": 13303,
+      "shape_compatible": 13303,
+      "source": "results/counterfactuals/splice_sites_donors_batch_activation_patching_pairs.tsv",
+      "strict_equal_intervals": 9790,
+      "unequal_token_count": 0
+    }
+  },
+  "rule": "A pair is shape-compatible when the clean and corrupted sequences have equal token counts. It violates equal-index correspondence when, at some token index, the half-open nucleotide interval differs; it violates it at the edit when that holds for a clean token that overlaps the edit span. Special tokens have zero-width intervals and are compared too.",
+  "scope": "Tokenizer-only equal-index correspondence count over saved historical pairs; no model inference, no random numbers",
+  "tokenizer_model": "zhihan1996/DNABERT-2-117M",
+  "tokenizer_revision": "7bce263b15377fc15361f52cfab88f8b586abda0"
+}

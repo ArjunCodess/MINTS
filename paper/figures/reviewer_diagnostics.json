@@ -1,0 +1,320 @@
+{
+  "archived_seed": 1731,
+  "command": "python tools/build_paper_artifacts.py",
+  "ctcf": {
+    "blocks": 45,
+    "contrast_median": 0.017474637703535113,
+    "contrast_over_gap_difference": 0.06455566184230922,
+    "contrast_over_gap_difference_interval": [
+      0.023189077666309642,
+      0.13230022337860184
+    ],
+    "contrast_trimmed_mean_10pct": 0.015943383334624386,
+    "correlation_contrast_with_gap_difference": 0.1150640823580978,
+    "correlation_motif_effect_with_motif_gap": 0.2694238795646515,
+    "discovery": {
+      "heads": 144,
+      "heads_holm_below_005": 0,
+      "heads_max_stat_below_005": 0,
+      "heads_raw_p_below_005": 11,
+      "selected_holm_p": 1.0,
+      "selected_max_stat_p": 1.0,
+      "selected_mean": 0.0284389195924631,
+      "selected_rank_by_mean": 1,
+      "selected_raw_p": 0.0933
+    },
+    "exact_sign_test_p": 0.0327657590988232,
+    "gap_difference_mean": 0.24373628677248144,
+    "gap_ratio_motif_to_sham": 4.498782212722742,
+    "mean_motif_effect": 0.016407968835462913,
+    "mean_motif_gap": 0.31339946440216493,
+    "mean_sham_effect": 0.0006734115278784923,
+    "mean_sham_gap": 0.06966317762968349,
+    "motif_effect_over_motif_gap": 0.05235480815757759,
+    "motif_effect_over_motif_gap_interval": [
+      0.030163654918432863,
+      0.07757817999137503
+    ],
+    "regression_on_gap_difference": {
+      "clusters": 45,
+      "coefficients": [
+        0.01321087849094031,
+        0.010354136637027993
+      ],
+      "names": [
+        "intercept",
+        "clean-minus-corrupted gap difference (motif minus sham)"
+      ],
+      "observations": 64,
+      "p": [
+        0.020317974702961632,
+        0.2968454705774593
+      ],
+      "standard_errors": [
+        0.005487160028596967,
+        0.00980738413925467
+      ],
+      "t": [
+        2.4075985431608142,
+        1.0557490651951638
+      ]
+    },
+    "resampling": {
+      "draws": 10000,
+      "seed": 20261222,
+      "unit": "saved genomic blocks (identity-aware clusters)"
+    },
+    "selected_head": "5/8",
+    "sequence_weighted_contrast": 0.01573455730758442,
+    "sequences": 64,
+    "sequences_with_positive_contrast": 41,
+    "sign_test_note": "Sequence-level exact binomial test; it ignores the 45 blocks and is descriptive only."
+  },
+  "draws": 10000,
+  "mapped": {
+    "case_weighted_mean": -0.015918901714947423,
+    "cluster_size_inflation": {
+      "cases": 61,
+      "cluster_sizes": {
+        "1": 59,
+        "2": 1
+      },
+      "maximum_se_inflation": 1.0162612288412374,
+      "maximum_variance_inflation": 1.0327868852459017,
+      "reading": "Largest factor by which treating the 61 cases as independent can understate the variance of their mean under any common within-cluster correlation (rho = 1) for equal-variance cases.",
+      "sum_squared_cluster_sizes": 63
+    },
+    "concentration": {
+      "case_mean": -0.015918901714947423,
+      "case_median": -0.0082403324914867,
+      "cases": 61,
+      "max_abs_contrast": 0.1886661029381886,
+      "most_negative_five_share": 0.4918155386807263,
+      "most_negative_five_sum": -0.4775789565506867,
+      "negative_cases": 50,
+      "p95_abs_contrast": 0.0667792015445873,
+      "sham_fewer_tokens_cases": 7,
+      "sham_more_tokens_cases": 15,
+      "total_sum": -0.9710530046117929
+    },
+    "data_anchored_bounds": {
+      "correspondence_eligible": {
+        "ln2": {
+          "cap": 0.6931471805599453,
+          "lower": -0.5977408872353613,
+          "tipping_inside_cap": true,
+          "tipping_missing_mean": 0.0026103575392790127,
+          "upper": 0.5932556539577087
+        },
+        "maximum_observed_abs_contrast": {
+          "cap": 0.1886661029381886,
+          "lower": -0.16432989214230476,
+          "tipping_inside_cap": true,
+          "tipping_missing_mean": 0.0026103575392790127,
+          "upper": 0.15984465886465216
+        },
+        "observed": 61,
+        "p95_observed_abs_contrast": {
+          "cap": 0.0667792015445873,
+          "lower": -0.059614124663275446,
+          "tipping_inside_cap": true,
+          "tipping_missing_mean": 0.0026103575392790127,
+          "upper": 0.055128891385622825
+        },
+        "total": 433
+      },
+      "full_screen": {
+        "ln2": {
+          "cap": 0.6931471805599453,
+          "lower": -0.6897852888762258,
+          "tipping_inside_cap": true,
+          "tipping_missing_mean": 7.94187457767067e-05,
+          "upper": 0.6896272398845897
+        },
+        "maximum_observed_abs_contrast": {
+          "cap": 0.1886661029381886,
+          "lower": -0.1878085525414912,
+          "tipping_inside_cap": true,
+          "tipping_missing_mean": 7.94187457767067e-05,
+          "upper": 0.18765050354985516
+        },
+        "observed": 61,
+        "p95_observed_abs_contrast": {
+          "cap": 0.0667792015445873,
+          "lower": -0.06652672121502935,
+          "tipping_inside_cap": true,
+          "tipping_missing_mean": 7.94187457767067e-05,
+          "upper": 0.06636867222339332
+        },
+        "total": 12288
+      }
+    },
+    "primary_check": {
+      "ci_high": -0.009145935254770282,
+      "ci_low": -0.02445395218106006,
+      "mean": -0.01596574414762033,
+      "seed": 1731
+    },
+    "regression": {
+      "clusters": 60,
+      "coefficients": [
+        -0.00988933118094786,
+        -0.005834986218048706,
+        -0.014764547321104389,
+        0.01460449147583661,
+        -0.0031844307022473473,
+        -0.0016486475514709935
+      ],
+      "names": [
+        "intercept",
+        "sham minus variant token change",
+        "query index shift",
+        "edit width matched",
+        "complete boundary stable",
+        "reference tokens (centered)"
+      ],
+      "observations": 61,
+      "p": [
+        0.02806507598167295,
+        0.45097836379179274,
+        0.10978597163209441,
+        0.058750669785203755,
+        0.5920321270272695,
+        0.1771368970468147
+      ],
+      "standard_errors": [
+        0.004391561852095874,
+        0.007689505014090612,
+        0.009093535021380281,
+        0.007577364012281211,
+        0.00590990771937437,
+        0.0012069542466339328
+      ],
+      "t": [
+        -2.2518938623688456,
+        -0.7588246847302137,
+        -1.623631215626343,
+        1.9273841737266413,
+        -0.5388291752522415,
+        -1.3659569582433604
+      ]
+    },
+    "subsets": [
+      {
+        "cases": 61,
+        "ci_high": -0.009145935254770282,
+        "ci_low": -0.02445395218106006,
+        "clusters": 60,
+        "equal_cluster_mean": -0.01596574414762033,
+        "label": "All matched cases",
+        "negative_cases": 50
+      },
+      {
+        "cases": 11,
+        "ci_high": 0.0006229864467612818,
+        "ci_low": -0.014121368656089244,
+        "clusters": 11,
+        "equal_cluster_mean": -0.006757874371235328,
+        "label": "Edit-token width matched",
+        "negative_cases": 10
+      },
+      {
+        "cases": 50,
+        "ci_high": -0.010047990284772474,
+        "ci_low": -0.027937184914543636,
+        "clusters": 50,
+        "equal_cluster_mean": -0.017934327730564085,
+        "label": "Edit-token width not matched",
+        "negative_cases": 40
+      },
+      {
+        "cases": 15,
+        "ci_high": -0.006247083699224969,
+        "ci_low": -0.021899579234235952,
+        "clusters": 15,
+        "equal_cluster_mean": -0.012716344924263026,
+        "label": "Complete boundary stable",
+        "negative_cases": 15
+      },
+      {
+        "cases": 46,
+        "ci_high": -0.00848863921161571,
+        "ci_low": -0.02800939573127959,
+        "clusters": 45,
+        "equal_cluster_mean": -0.017048877222072763,
+        "label": "Boundary not stable",
+        "negative_cases": 35
+      },
+      {
+        "cases": 29,
+        "ci_high": -0.009312296082297776,
+        "ci_low": -0.03915781250933888,
+        "clusters": 28,
+        "equal_cluster_mean": -0.022150666384274435,
+        "label": "Query index shift",
+        "negative_cases": 24
+      },
+      {
+        "cases": 32,
+        "ci_high": -0.005281695672744137,
+        "ci_low": -0.016388612904535308,
+        "clusters": 32,
+        "equal_cluster_mean": -0.010553937190547986,
+        "label": "No query index shift",
+        "negative_cases": 26
+      },
+      {
+        "cases": 15,
+        "ci_high": -0.0097053712804783,
+        "ci_low": -0.0582496010020182,
+        "clusters": 14,
+        "equal_cluster_mean": -0.02898992628277931,
+        "label": "Sham changes more tokens than variant",
+        "negative_cases": 14
+      },
+      {
+        "cases": 46,
+        "ci_high": -0.006207744209410055,
+        "ci_low": -0.018442106467202107,
+        "clusters": 46,
+        "equal_cluster_mean": -0.012001862628224115,
+        "label": "Sham changes no more tokens than variant",
+        "negative_cases": 36
+      },
+      {
+        "cases": 56,
+        "ci_high": -0.005136708234249142,
+        "ci_low": -0.012387574980775553,
+        "clusters": 55,
+        "equal_cluster_mean": -0.0087339216783006,
+        "label": "Five most negative cases removed",
+        "negative_cases": 45
+      }
+    ]
+  },
+  "rng": "numpy.random.default_rng (PCG64); subset intervals reuse the archived mapped seed, new bootstraps use seed",
+  "scope": "Post hoc, exploratory diagnostics computed from saved evidence; no model, tokenizer or genome run; no gate, hypothesis or stopping decision changed; not corrected for multiplicity.",
+  "seed": 20261222,
+  "support": {
+    "clusters": 59,
+    "difference": -0.0030316089650564357,
+    "difference_interval": [
+      -0.014912873732906083,
+      0.0033485174601784904
+    ],
+    "draws": 10000,
+    "draws_with_an_empty_stratum": 15,
+    "method": "Whole-cluster percentile bootstrap of the 59 clusters holding the 60 retained matched cases; strata sizes N_h are held fixed; a stratum with no resampled case is dropped and the remaining weights are renormalized.",
+    "seed": 20261222,
+    "standardized_interval": [
+      -0.03590142955619114,
+      -0.008664823852463803
+    ],
+    "standardized_mean": -0.019560755193863393,
+    "unweighted_interval": [
+      -0.024777747578913756,
+      -0.009681619901453595
+    ],
+    "unweighted_mean": -0.016529146228806958
+  }
+}
