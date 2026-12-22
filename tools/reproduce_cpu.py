@@ -14,7 +14,7 @@ TEST_RUN_PLACEHOLDER = TEST_TEMP_ROOT / "<run>"
 NEW_MODULES = ["src/mapped_robustness.py", "src/selection_bounds.py",
                "src/round2_support.py", "src/round2_benchmark.py",
                "tools/build_sensitivity.py", "tools/build_round2.py", "tools/verify_linux_reports.py",
-               "tools/reproduce_cpu.py"]
+               "tools/reproduce_cpu.py", "src/reviewer_diagnostics.py", "tools/count_historical_correspondence.py"]
 QUALITY = [
     ("ruff", [PY, "-m", "ruff", "check", "--isolated", "--no-cache", *NEW_MODULES]),
     ("mypy", [PY, "-m", "mypy", "--follow-imports=silent", "--ignore-missing-imports",

@@ -13,7 +13,9 @@ import matplotlib.pyplot as plt
 from src.utils import sha256_file, write_json
 from src.intervention_study import intervention_clusters, secondary_corrections
 from src.variant_statistics import cluster_summary
+from src import reviewer_diagnostics
 from tools.audit_mapped_variant import audit
+from tools.count_historical_correspondence import sha256_text_lf
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'paper/figures'
@@ -163,6 +165,14 @@ def build():
         inputs.add(source_path)
         source = source_path.read_text()
         source = source.replace(r'\footnotesize', r'\normalsize').replace(r'\small', r'\normalsize')
+        if name == 'native_followup':
+            # The archived source is hash-bound into frozen receipts, so the corrected wording is applied to this supplement copy only.
+            wrong = r'Removing one entire genomic cluster moves the original mean contrast from $-0.0922$ to $0.0163$ nats, including a sign change.'
+            right = (r'Omitting one entire genomic cluster at a time, the leave-one-cluster-out means range from $-0.0922$ to $+0.0163$ nats around '
+                     r'the pilot mean of $-0.0568$ nats, so the sign changes under some omissions.')
+            if wrong not in source:
+                raise ValueError('Expected archived leave-one-cluster-out sentence is missing')
+            source = source.replace(wrong, right)
         if name == 'hardened_results':
             source = source.replace('Secondary tests receive Holm correction.', 'The original secondary column used sequence Holm. Reporting revision v1 below supplies both dependence units; block Holm governs block-based interpretation.')
             source = source.replace('this trained output does not imply residual information beyond the direct motif baseline', 'this fitted concatenation underperforms the fitted direct baseline, without establishing absence of extra representational information')
@@ -176,11 +186,24 @@ def build():
         body = body.replace(r'\input{' + name + '}', r'\input{generated/supp_' + name + '}')
     body = body.replace(r'\footnotesize', r'\normalsize').replace(r'\small', r'\normalsize')
     (TEX / 'supp_diagnostics.tex').write_text(body, newline='\n')
-    outputs = [p for p in OUT.iterdir() if p.is_file() and p.name != 'lineage.json'] + list(TEX.glob('*.tex'))
+    # Post hoc diagnostics requested by the red-team review: saved evidence only, no model, tokenizer or genome.
+    historical_path = OUT / 'historical_correspondence.json'
+    historical = json.loads(historical_path.read_text())
+    inputs.add(historical_path)
+    for name, digest in historical['inputs'].items():
+        if sha256_text_lf(ROOT / name) != digest:
+            raise ValueError('Historical correspondence counts were computed from different pair files: ' + name)
+    for name in reviewer_diagnostics.INPUTS:
+        if name != 'paper/figures/intervention_sequence_clusters.csv':
+            inputs.add(ROOT / name)
+    diagnostics_report = reviewer_diagnostics.compute(ROOT, memberships=pd.DataFrame(memberships))
+    write_json(OUT / 'reviewer_diagnostics.json', diagnostics_report)
+    (TEX / 'supp_reviewer.tex').write_text(reviewer_diagnostics.render_supplement(diagnostics_report, historical), newline='\n')
+    outputs = [p for p in OUT.iterdir() if p.is_file() and p.name not in ('lineage.json', 'historical_correspondence.json')] + list(TEX.glob('*.tex'))
     write_json(OUT / 'lineage.json', dict(revision='public-paper-reporting-v2-journal-route', scientific_revision=REVISION,
         scope='Saved-evidence reporting revision; no model inference, membership, protocols or gates changed',
         inputs={p.relative_to(ROOT).as_posix(): sha256_file(p) for p in sorted(inputs)},
-        generators={p.relative_to(ROOT).as_posix(): sha256_file(p) for p in [Path(__file__), ROOT/'src/intervention_study.py', ROOT/'tools/audit_mapped_variant.py', ROOT/'src/inference.py', ROOT/'src/assay_stats.py', ROOT/'src/variant_statistics.py']},
+        generators={p.relative_to(ROOT).as_posix(): sha256_file(p) for p in [Path(__file__), ROOT/'src/intervention_study.py', ROOT/'tools/audit_mapped_variant.py', ROOT/'src/inference.py', ROOT/'src/assay_stats.py', ROOT/'src/variant_statistics.py', ROOT/'src/reviewer_diagnostics.py']},
         outputs={p.relative_to(ROOT).as_posix(): sha256_file(p) for p in outputs}))
     print('Public paper artifacts rebuilt; mapped headlines recomputed; original execution receipts retained.')
     return OUT
