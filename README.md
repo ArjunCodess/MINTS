@@ -4,11 +4,29 @@
 
 MINTS is a reproducible mechanistic-interpretability pipeline for genomic transformers. It extracts DNABERT-2 QK/OV circuit matrices, probes frozen residual streams, aligns JASPAR CTCF motif scores to nucleotide tokens, measures attention associations under genomic controls, and runs activation patching on held-out sequence pairs.
 
-MINTS asks a narrow question: what evidence is required before calling a genomic-transformer attention head a biological motif detector? The pipeline separates label decodability, motif-local association, and intervention effects on a specified output. These measurements support different claims, and the current results do not establish a native CTCF causal mechanism.
+MINTS asks a narrow question: what evidence is required before calling a genomic-transformer attention head a biological motif detector? The pipeline separates label decodability, motif-local association, and intervention effects on a specified output. These measurements support different claims, and the current results do not establish a native CTCF causal mechanism. Evidence is exploratory, single-author and limited to one checkpoint (DNABERT-2) and two motifs (CTCF, TATA); no external pre-registration exists (see [epistemic status](docs/redteam_review.md#resolution-status) and the status table in the paper).
+
+## Quickstart
+
+Python 3.14 is required (`pyproject.toml` says `>=3.14`). The calibration benchmark needs no GPU, model checkpoint or network access after installation:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # Linux/macOS: source .venv/bin/activate
+python -m pip install -e .
+mints-benchmark                         # smoke profile; supports no scientific statement
+mints-benchmark --profile full --quiet --out full.json   # frozen 2000-replicate protocol
+```
+
+[`docs/quickstart.md`](docs/quickstart.md) shows real output and the library API. The full pipeline and the saved-evidence audits are described under [Running](#running) and [Reproduce saved evidence without model downloads](#reproduce-saved-evidence-without-model-downloads). Related documents: [model and data card](docs/model_data_card.md), [Linux reproduction](docs/linux_reproduction.md), [citation audit](docs/citation_audit.md) and the [red-team review with its resolution status](docs/redteam_review.md).
+
+## How to cite
+
+Cite the software with [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it; version 0.1.0). The versioned sequence-free reproduction dataset is archived on Zenodo: [10.5281/zenodo.23267982](https://doi.org/10.5281/zenodo.23267982). That DOI refers to the dataset deposit, not to the manuscript. If the manuscript is cited, use the title and version of the PDF you read, because the text changed after review (see the [resolution status](docs/redteam_review.md#resolution-status)).
 
 ## Native masked-flank feasibility pilot
 
-The paper is now titled **MINTS: Nucleotide correspondence and control feasibility in genomic transformer interventions**. Its main findings are the gap between decodability, attention association and causal use, broken historical patch alignment, unstable restoration ratios and a negative fitted CTCF incremental comparison. The latter does not prove absence of additional information, and individual-head screen failures leave distributed mechanisms unresolved.
+The paper is titled **MINTS: Nucleotide correspondence and control feasibility in DNABERT-2 interventions**. It is a single-checkpoint, two-motif case study. Its findings are: (i) in the saved historical pairs, equal token counts did not imply equal nucleotide intervals (253 of 327 TATA pairs and 3,513 of 13,303 splice-donor pairs; counts from `tools/count_historical_correspondence.py`); (ii) a gap between decodability, attention association and causal use; (iii) unstable restoration ratios; (iv) a negative fitted CTCF incremental comparison (residual-only AUROC 0.67), which does not prove absence of additional information; and (v) a small, trained-readout CTCF motif-minus-sham effect (the motif patch recovers about 5.2% of the mean motif clean-minus-corrupted score gap, 0.0164 of 0.3134; the selected head, layer 5 head 8, had the largest mean of 144 heads on 12 discovery sequences, but no head survived multiplicity correction there). Individual-head screen failures leave distributed mechanisms unresolved. What is new and what is applied standard practice is stated in the paper's introduction; the calibration benchmark is a textbook calibration check, not a methodological advance.
 
 A separate discovery-only pilot loads the pinned pretrained MLM head with no missing prediction weights and measures recovery of one unchanged masked flank token across composition-preserving CTCF edits and matched shams. Exact token spans and target IDs must agree, and the motif difference must remain visible after masking. No trained probe or prior trained-readout head is reused.
 
@@ -25,7 +43,7 @@ The research paper lives in [`paper/main.pdf`](paper/main.pdf), with source in [
 
 The current assay workflow is separate from the archived results below. It validates nucleotide correspondence before patching, preserves composition, contrasts motif edits with matched shams, selects heads on discovery chromosomes, and evaluates their trained-readout effects on held-out chromosomes. Historical TATA PM rankings are diagnostic artifacts: six of ten archived pairs have incompatible nucleotide boundaries at patched positions.
 
-Use Python 3.14. The Windows CUDA and fresh Windows CPU environments are locally verified. Windows CPU checks and Linux CPU CI verify saved-evidence audits and reporting. No new Linux scientific model run is claimed. TransformerLens and Triton are optional: scientific interventions use native HF hooks and the validated PyTorch attention fallback.
+Use Python 3.14. The Windows CUDA and fresh Windows CPU environments are locally verified. Windows CPU checks pass locally. The hosted `cpu checks` workflow (run 51007500786 at `a5d8700`) passed the tests and saved-evidence audits on Ubuntu and Windows; that was the last hosted run, and later local commits have not been run hosted. The hosted strict Linux job (`linux-strict-regen`) is new, non-blocking and has not yet been observed to run. `tools/verify_linux_reports.py` passed twice in a local Linux Docker container on 2026-12-22 (Debian 12, CPython 3.14.0, committed state `ef8e3d1`; the second time with the committed `Dockerfile.repro` unchanged), and `tools/reproduce_cpu.py` (ruff, mypy, audits, 499 non-artifact and 43 artifact tests) passed there on a mirror of the working tree, uncommitted edits included ([details and caveats](docs/linux_reproduction.md)). The PDFs were compiled on Windows only; no LaTeX was run on Linux. No Linux scientific model run is claimed. TransformerLens and Triton are optional: scientific interventions use native HF hooks and the validated PyTorch attention fallback.
 
     python -m pip install -r requirements-cuda-windows.txt
     python -m pip check
@@ -46,7 +64,7 @@ Results go to [results/hardened](results/hardened), with stage commands, runtime
 
 Default caps are 12 discovery sequences, 64 confirmation sequences with up to three eligible edits each, and 256 randomly selected pairs per genomic configuration. Motif scoring scans all 51,249 peaks. The independent CTCF cohort caps each class at 512 training, 128 validation and 128 test examples. These caps, candidate searches, seeds and eligibility exclusions are recorded in the protocol and manifests. The TATA study retained 16 confirmation sequences, and donor matched-edit eligibility was insufficient. For a two-base GT-to-TG swap, a width- and transition-matched non-motif sham necessarily creates a new GT hit, so this exclusion reflects control feasibility. Increasing caps cannot resolve that constraint; donor intervention requires a wider-context control design. Increase the explicit CLI caps for larger studies without silently pooling discovery and confirmation.
 
-Prediction compares motif/position/composition baselines with baseline-plus-residual models on identical populations, tuning regularization on chromosomes 18/19 and evaluating on 20/21. Paired AUROC intervals use sequence and transitive genomic-block sampling. Patching reports absolute motif-minus-sham score effects, individual scores, leave-one-out estimates, six position schemes and reverse interventions. Native CTCF comparisons recompute PWM thresholds, token matching and alternate aggregation, with content-only and position-only controls and simultaneous inference over heads.
+Prediction compares motif/position/composition baselines with baseline-plus-residual models on identical populations, tuning regularization on chromosomes 18/19 and evaluating on 20/21. Paired AUROC intervals use sequence and transitive genomic-block sampling. Patching reports motif-minus-sham score effects on the unnormalised, signed score scale ("absolute" means unnormalised, not unsigned), individual scores, leave-one-out estimates, six position schemes and reverse interventions. Native CTCF comparisons recompute PWM thresholds, token matching and alternate aggregation, with content-only and position-only controls and simultaneous inference over heads.
 
 The added CTCF output is a trained frozen readout of peak overlap within independently measured accessible windows. It does not certify native pretrained binding causality, and non-overlap is not verified absence of binding. Oracle detector calibration measures power in engineered attention computations. Normalized CTCF BED-score balance and sequence-complexity diagnostics are reported in the descriptive cohort audit. Repeat annotations, quantitative CTCF occupancy, distant homology and cross-cell biological replication remain unavailable or outside the implemented inference scope.
 
@@ -61,7 +79,7 @@ The repaired interventions compare motif and sham effects on a fixed trained rea
 | CTCF | 64 | 45 | 0.0157 | [0.0066, 0.0251] | 0.0028 |
 | TATA | 16 | 15 | 0.0243 | [-0.0338, 0.1014] | 0.5772 |
 
-CTCF supports a component effect on this trained output; TATA remains inconclusive. The selected CTCF head's mean base density is 1.0016, near the background value of one. These results do not establish native biological binding causality.
+The CTCF motif-minus-sham effect on this trained readout is small and positive (41 of 64 sequences positive; median 0.0175); TATA is inconclusive. The motif patch recovers about 5.2% of the mean motif clean-minus-corrupted score gap (0.0164 / 0.3134 = 0.0524, block-bootstrap interval [0.0302, 0.0776]), the selected head (layer 5, head 8) had the largest mean of the 144 heads on the 12 discovery sequences (raw p 0.0933), and none of the 144 discovery heads survives Holm or max-statistic correction (`paper/figures/reviewer_diagnostics.json`). The selected head's mean base density is 1.0016, near the background value of one. These results do not establish native biological binding causality, and a second readout, model or motif has not been tried.
 
 Secondary reporting now labels sequence-Holm and block-Holm corrections separately; block claims use block Holm. The six within-configuration native sensitivity discovery counts are 0, 1, 7, 44, 12 and 55; all six become zero under the saved overall correction. Identity-aware clustering preserves 45 CTCF and 15 TATA blocks. The [supplement](paper/supplement.pdf) reports these corrections and their limitations without changing the original outcomes or reopening failed gates.
 
@@ -88,7 +106,7 @@ Genomic prediction accuracy can reflect distributed representations, sequence co
 
 ### What is novel here
 
-The project combines curated biological motif hypotheses with circuit measurements and interventions in one auditable workflow. Its contribution is a bounded validity audit of nucleotide correspondence and control feasibility in a fixed checkpoint, including negative screens and the limits of probe-based interventions. It does not establish a universal evidence standard or algorithmic priority.
+The project combines curated biological motif hypotheses with circuit measurements and interventions in one auditable workflow. Its contribution is a bounded validity audit of nucleotide correspondence and control feasibility in one checkpoint, including negative screens and the limits of probe-based interventions. New empirical content: the prevalence counts for equal-shape/unequal-interval pairs in the saved historical pairs, the failed-gate native studies and the post hoc diagnostics. Applications of standard methods: cluster bootstrap, sign-flip and leave-one-out summaries, overlap standardization and selection bounds. Standard practice: interval-based token alignment and matched controls. The calibration benchmark is a textbook calibration check, not a methodological advance. The project does not establish a universal evidence standard or algorithmic priority; related work that is not cited here is listed as an unverified TODO in the [red-team resolution status](docs/redteam_review.md#resolution-status).
 
 ### Biology and tokenization primer
 
@@ -386,9 +404,9 @@ removal and the selection bounds are descriptive diagnostics specific to this
 study. The mapped gate remains failed and head search remains stopped.
 
 Not run: no model, tokenizer, genome or classifier execution, no new experiment
-or biological measurement, no `--check --strict` run on Linux or any platform other
-than the Windows machine that generated the outputs, and no hosted run of the CPU workflow beyond the Round 1 baseline recorded in
-`docs/IMPROVEMENT_PLAN_R2.md` (run 50828121507 at `7158f8c`, not rechecked here). [Claim-to-evidence map](docs/sensitivity_evidence.md);
+or biological measurement, no hosted `--check --strict` run. `build_sensitivity.py --check --strict` was run on the Windows machine that generated the outputs; on Linux the sensitivity bundle was regenerated and passed by decoded PDF content in one local container (see [Linux reproduction](docs/linux_reproduction.md)). The hosted `cpu checks`
+workflow passed on Ubuntu and Windows at `a5d8700` (run 51007500786, default
+tolerant checks); there is no hosted run on the current local revision. [Claim-to-evidence map](docs/sensitivity_evidence.md);
 [one-command offline reproduction](docs/offline_cpu.md): `python -m pip install
 -r requirements-cpu.txt -r requirements-quality.txt`, then
 `python tools/reproduce_cpu.py`.
@@ -423,4 +441,4 @@ Saved values (`paper/round2/support.json`, `benchmark.json`):
 
 The archived equal-cluster mean (-0.015966 nats, interval [-0.024454, -0.009146]) remains the primary mapped result. The standardized mean is a finite-archive description of matched contrasts under a different composition. It has no interval or p-value and says nothing about the 372 unmatched scenarios, a population or the effect of matching. In the benchmark, cluster t and sign flip stay near nominal on normal nulls in both layouts, the percentile bootstrap is liberal in the stress layout of 20 clusters of three, the case-level t over-rejects clustered nulls there, and every procedure fails under a replicate-wide shared shock. The archive layout (59 singletons and one doubleton) cannot separate cluster-level from case-level procedures. Synthetic power cannot set the power of the real study or show independence or symmetry in the archive.
 
-Not run: no model, tokenizer, genome or classifier execution, no new data, no Linux run of the bundle and no hosted run on the integration revision. The tracked PDFs and venue files predate these edits and must be rebuilt.
+Not run: no model, tokenizer, genome or classifier execution, no new data and no hosted strict Linux run of the bundle. The strict check passed in a local Linux container (twice; Debian 12, CPython 3.14.0, system zlib 1.2.13, committed state `ef8e3d1`; [log](docs/linux_container_run_2026-12-22.log) and [log](docs/linux_container_run_2026-12-22_committed_dockerfile.log), caveats in [Linux reproduction](docs/linux_reproduction.md)): all JSON, CSV and TeX files were byte-identical and both PDFs identical by decoded content. The hosted `cpu checks` run 51007500786 at `a5d8700` passed on Ubuntu and Windows with default (tolerant) checks, but there is no hosted run on the current local revision. The hosted strict Linux regeneration job ([`linux-strict-regen`](docs/linux_reproduction.md)) is new, non-blocking and has not yet been observed to run. The Round 2 lineage is platform-neutral (OS and CPU are recorded in `run_metadata.json`, not in `lineage.json`), PDFs are compared by decoded content, and the bundle records generator revision `123d41214ee7620a92935b2095d549538cbe72dc`. The tracked PDFs and venue files were rebuilt locally after the last manuscript edit (see [`docs/venue_checks.json`](docs/venue_checks.json)).
