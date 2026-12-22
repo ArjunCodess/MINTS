@@ -4,6 +4,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,8 @@ def test_saved_correspondence_certificate_matches_every_saved_query():
 def test_public_supplement_has_no_private_build_dependency():
     """A GitHub source download must contain every transitive TeX/image input."""
     seen = set()
+    graphics = set()
+
     def visit(path):
         if path in seen:
             return
@@ -46,16 +49,31 @@ def test_public_supplement_has_no_private_build_dependency():
             assert child.is_file(), name
             visit(child)
         for name in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}', text):
-            assert (ROOT / 'paper' / name).is_file(), name
+            graphic = (ROOT / 'paper' / name).resolve()
+            assert graphic.is_file(), name
+            graphics.add(graphic)
+
     visit(ROOT / 'paper/supplement.tex')
     assert ROOT / 'paper/generated/supp_diagnostics.tex' in seen
     lineage = json.loads((ROOT / 'paper/figures/lineage.json').read_text())
     assert 'paper/diagnostic_scope.tex' in lineage['inputs']
     sensitivity = json.loads((ROOT / 'paper/sensitivity/lineage.json').read_text())
+    round2_dir = ROOT / 'paper/round2'
+    round2 = json.loads((round2_dir / 'lineage.json').read_text())
     assert ROOT / 'paper/sensitivity/sensitivity.tex' in seen
-    for path in seen - {ROOT / 'paper/supplement.tex'}:
+    assert round2_dir / 'round2.tex' in seen
+    assert round2_dir / 'round2.pdf' in graphics
+
+    round2_paths = {path for path in seen | graphics if path.is_relative_to(round2_dir)}
+    for path in round2_paths:
+        name = path.relative_to(round2_dir).as_posix()
+        assert name in round2['artifacts'], name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == round2['artifacts'][name], name
+
+    outputs = lineage['outputs'].keys() | sensitivity['outputs'].keys()
+    for path in seen - round2_paths - {ROOT / 'paper/supplement.tex'}:
         name = path.relative_to(ROOT).as_posix()
-        assert name in lineage['outputs'] or name in sensitivity['outputs'], name
+        assert name in outputs, name
 
 
 @pytest.mark.artifact
