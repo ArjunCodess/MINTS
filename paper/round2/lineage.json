@@ -4,7 +4,6 @@
     "benchmark_smoke.json": "cef9194d47cf7622c0b3d2b84156c41bde8d4dfa186bab85d6746115f2bfb275",
     "design.json": "88d61f4e58a39f9307e974f50502e85b9db2bcc4f1b3f9d4be49f0921f3e304a",
     "figure_data.csv": "389d62a6dcf426b8d759276d7fc67767603be241045abfa2df7d8bf3b8a580c5",
-    "round2.pdf": "bc5c4e116614903c5f1279eb2051594d26a8a4cbff5e4ea33033f1040b4d68fe",
     "round2.tex": "ebe9adc79d14c4619bfb248a3d36bd4d468cea1bb2731cdad467ee92b9dd8956",
     "support.json": "f826d07eb0bac51f3678fe08372b5e29e1d740998582602c5bdb38a0722dce8a"
   },
@@ -25,7 +24,7 @@
   "generator": {
     "src/round2_benchmark.py": "56743339974af880812376bf8c6d87e4cbb4262ede566703dcde5561185c931f",
     "src/round2_support.py": "4346cc092f1379fc38f7b23c81786170dc143e6b3c04b0e63f7619cf6ca10112",
-    "tools/build_round2.py": "274769e6c1d38802e30cbda5c3570ef8263cda2a4f54bc5c00b25435c157f7fe",
+    "tools/build_round2.py": "c4a0d475a856df4f193cee8ea72af30c0fb7c9a9d2ca97c28ee17ce39a8cd42b",
     "tools/build_sensitivity.py": "2ca9412453d67cf25b661cfad81df9838b52acc924e345de8096280c9df160d5"
   },
   "inputs": {
@@ -57,20 +56,20 @@
     "scipy": "1.17.1"
   },
   "pdf_check": {
-    "default": "hash_only: %PDF- header, %%EOF trailer and the recorded SHA-256; drawn content is verified through artist coordinates against figure_data.csv, not by regenerating the PDF",
-    "recorded_sha256": "bc5c4e116614903c5f1279eb2051594d26a8a4cbff5e4ea33033f1040b4d68fe",
-    "strict": "regenerated_bytes: byte equality with a regeneration on the designated publication environment"
+    "content_method": "SHA-256 of the PDF with every FlateDecode stream replaced by the SHA-256 of its decompressed bytes and with stream lengths, integer length objects, the xref table and the startxref offset blanked",
+    "content_sha256": "a96b5f42c8da5d0cd08abc5ebf8177d63c2a465d307560482b0af86c48dedf1b",
+    "default": "hash_only: %PDF- header, %%EOF trailer, the decoded-content SHA-256 recorded here and the file SHA-256 recorded in run_metadata.json; drawn content is verified through artist coordinates against figure_data.csv, not by regenerating the PDF",
+    "strict": "regenerated_content: the PDF is regenerated and its decoded content must equal content_sha256; compressed stream bytes depend on the zlib implementation and are not compared"
   },
   "platform": {
-    "machine": "AMD64",
-    "python_implementation": "CPython",
-    "system": "Windows"
+    "operating_system_and_cpu": "not part of the receipt; the observed values are in run_metadata.json and are never compared",
+    "python_implementation": "CPython"
   },
   "schema_version": 1,
   "source_revision": {
     "base_sha": "cdfc58455c98e2bc9332c06746244f93d4e07727",
     "generator_status": [],
-    "head": "123d41214ee7620a92935b2095d549538cbe72dc",
+    "head": "12925213fbf743531fc73dc1069c6439ba3cc8a0",
     "round1_baseline_sha": "7158f8cc712fec00e7fb0c106c9d5e1c64e1f204"
   }
 }

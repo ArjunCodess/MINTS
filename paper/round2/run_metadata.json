@@ -1,13 +1,39 @@
 {
   "duration_seconds": {
-    "benchmark_full": 43.353133699999944,
-    "benchmark_smoke": 0.08009500000002845,
-    "figure_and_tex": 0.5650368999999955,
-    "support": 0.01915129999997589,
-    "total": 44.411886200000026
+    "benchmark_full": 103.9896549999994,
+    "benchmark_smoke": 0.20167330000003858,
+    "figure_and_tex": 0.7973915000002307,
+    "support": 0.02075189999959548,
+    "total": 105.55037800000173
   },
-  "finished_utc": "2026-12-22T07:58:32.402220+00:00",
-  "head_revision": "123d41214ee7620a92935b2095d549538cbe72dc",
-  "note": "non-canonical run metadata; excluded from lineage hashes and from numerical comparison",
-  "started_utc": "2026-12-22T07:57:48.353789+00:00"
+  "environment": {
+    "freetype_version": "2.6.1",
+    "libc": "",
+    "machine": "AMD64",
+    "packages": {
+      "contourpy": "1.4.0",
+      "fonttools": "4.66.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.8",
+      "numpy": "2.4.4",
+      "pillow": "12.3.0",
+      "pyparsing": "3.3.3",
+      "scipy": "1.17.1"
+    },
+    "python_build": "tags/v3.14.0:ebf955d Oct  7 2025 10:15:03",
+    "python_compiler": "MSC v.1944 64 bit (AMD64)",
+    "python_implementation": "CPython",
+    "python_version": "3.14.0",
+    "release": "10",
+    "system": "Windows",
+    "zlib_runtime_version": "1.3.1.zlib-ng",
+    "zlib_version": "1.3.1.zlib-ng"
+  },
+  "finished_utc": "2026-12-22T13:28:04.961737+00:00",
+  "head_revision": "12925213fbf743531fc73dc1069c6439ba3cc8a0",
+  "note": "non-canonical run metadata: timestamps, durations, the observed environment and the PDF file hash as written; excluded from lineage hashes and from numerical and cross-platform comparison",
+  "pdf_sha256": {
+    "round2.pdf": "bc5c4e116614903c5f1279eb2051594d26a8a4cbff5e4ea33033f1040b4d68fe"
+  },
+  "started_utc": "2026-12-22T13:26:19.913766+00:00"
 }
