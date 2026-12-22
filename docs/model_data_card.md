@@ -49,7 +49,7 @@ The Round 2 benchmark uses **no biological data values**. Every benchmark value 
 - **Labels and measurements are upstream.** Membership checks do not independently reconstruct upstream biological labels or rule out reference-genome overlap with pretraining. Source licenses do not certify label or measurement quality.
 - **Retrospective, small effective sample.** The Round 2 support audit covers 61 matched cases in 60 clusters, with 3 of 6 strata retained; the study is retrospective and the mapped positive-sensitivity gate and its stopping decision stay in force ([round2_evidence.md](round2_evidence.md)).
 - **Benchmark scope.** The 40 simulated settings measure calibration under stated conditions only (two cluster layouts, four dependence regimes, five effect sizes, 2000 replicates per setting). A pass of the frozen `cluster_t` check is a check of one setting, not a guarantee for other data. The smoke profile supports no scientific statement.
-- **Platform coverage.** Local verification was on Windows with Python 3.14; Linux execution of the Round 2 bundle is recorded as unverified there.
+- **Platform coverage.** Local verification was on Windows with Python 3.14, plus local Linux container runs (Debian 12, CPython 3.14.0) on 2026-12-22 of the strict regeneration verifier (twice) and of `tools/reproduce_cpu.py` including 499 non-artifact and 43 artifact tests ([Linux reproduction](linux_reproduction.md)); the hosted Linux job is unverified.
 - **Unresolved permissions.** Excerpt redistribution for the pinned downstream dataset and checkpoint-related output terms are unresolved; resolve them before depositing any archive that mixes upstream material.
 
 ## Citation

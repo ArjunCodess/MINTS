@@ -54,7 +54,7 @@ The bounds assume only that every unobserved paired Jensen-Shannon difference li
 
 | File | Content |
 | --- | --- |
-| `paper/main.tex` | Abstract, Methods paragraph "Retrospective sensitivity diagnostics", Results paragraph after the mapped-query gate, claims-table row, Discussion lineage note and Conclusion sentence. Values are typed literals; the checks below compare them with the JSON. |
+| `paper/main.tex` | Abstract (seed only), Methods paragraph "Retrospective sensitivity diagnostics", Results paragraph after the mapped-query gate, claims-table row, Discussion lineage note and Conclusion sentence. Values are typed literals; the checks below compare them with the JSON. |
 | `paper/supplement.tex`, `paper/sensitivity/sensitivity.tex` | Section "Exploratory mapped-contrast sensitivity" with seed, denominator and unrun-item paragraphs; the generated tables and figure. |
 | `README.md`, `docs/offline_cpu.md` | Commands, seeds, hashes and limits. |
 | `tools/build_venue_materials.py` | GLBIO structured abstract and community abstract (source of `paper/venues/*.txt`, `glbio_abstract.tex`). The CBM abstract is derived from `paper/main.tex`. |
@@ -62,11 +62,11 @@ The bounds assume only that every unobserved paired Jensen-Shannon difference li
 ## Not run, not established
 
 - No new model, tokenizer, genome, classifier or biological run, and no new data.
-- `python tools/build_sensitivity.py --check --strict` (byte-identical regeneration) was run only on the Windows machine that generated the outputs; it has not been run on Linux or any other platform and is not part of CI.
-- Remote execution of `.github/workflows/cpu.yml` is configured but has no recorded run.
+- `python tools/build_sensitivity.py --check --strict` (byte-identical regeneration) was run on the Windows machine that generated the outputs and is not part of CI. In two local Linux container runs (2026-12-22, Debian 12 zlib 1.2.13; [log](linux_container_run_2026-12-22.log), [second log](linux_container_run_2026-12-22_committed_dockerfile.log)) the bundle was regenerated twice and matched the committed `sensitivity.json` and `sensitivity.tex` byte for byte and `sensitivity.pdf` by decoded content; the PDF's compressed bytes differ there, so `--check --strict` itself was skipped by the verifier by design.
+- Hosted `.github/workflows/cpu.yml` run 51007500786 at `a5d8700` (2026-12-22) passed on Ubuntu and Windows with the default tolerant checks, which include `python tools/build_sensitivity.py --check`; there is no hosted run on the current local revision, and the non-blocking hosted `linux-strict-regen` job is new and has not been observed to run.
 - Independent donors, genotype and phase, replicate input and mapping-corrected counts remain unverified.
 - Prospective evidence from a new cohort or checkpoint is not available.
 
 ## Rebuild after editing these sources
 
-`paper/main.tex`, `paper/supplement.tex` and `tools/build_venue_materials.py` changed in the editorial pass that added this page, so PDFs and hash receipts need rebuilding by a separate step: `python tools/build_paper_artifacts.py`, then LaTeX for `paper/main.tex` and `paper/supplement.tex`, then `python tools/build_venue_materials.py --compile`, which rewrites `paper/venues/manifest.json`. `paper/sensitivity/*` are unchanged and must pass `python tools/build_sensitivity.py --check` before and after.
+`paper/main.tex`, `paper/supplement.tex` and `tools/build_venue_materials.py` changed again in the red-team fix pass (the abstracts no longer quote the selection bounds; the bounds are in the body table and this page). The PDFs and venue receipts were rebuilt locally after that pass; to rebuild: `python tools/build_paper_artifacts.py`, then LaTeX for `paper/main.tex` and `paper/supplement.tex`, then `python tools/build_venue_materials.py --compile`, which rewrites `paper/venues/manifest.json`. `paper/sensitivity/*` are unchanged and must pass `python tools/build_sensitivity.py --check` before and after.

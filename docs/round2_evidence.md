@@ -15,7 +15,7 @@ Both studies are retrospective and the mapped positive-sensitivity gate and its 
 
 ## Plan status
 
-Local integration verification was performed on Windows on 2026-12-22. The generator has a committed revision. The editorial changes and generated bundle are in the working tree, pending an integration commit and hosted checks.
+Local integration verification was performed on Windows on 2026-12-22. The generator has a committed revision, and the integration commits through `ef8e3d1` (platform-neutral lineage, PDF comparison by decoded content, Linux verifier, workflow and Docker image) exist locally; origin/main was `a5d8700` when this page was written. The red-team fix pass (editorial sources, README, docs, tracked PDFs and venue files rebuilt after it) is in the working tree, pending an integration commit and hosted checks.
 
 | Plan item | State | Evidence and caveat |
 | --- | --- | --- |
@@ -26,8 +26,8 @@ Local integration verification was performed on Windows on 2026-12-22. The gener
 | C. Generator and provenance checks | Committed at `123d412` | The bundle passes the default and full strict checks on Windows. |
 | C. CPU runner integration | Verified locally | The runner checks the Round 2 modules with ruff and mypy and runs the read-only bundle check. The existing Ubuntu and Windows matrix invokes this runner after push. |
 | D. Editorial sources, tracked PDFs, venue candidates and CBM ZIP | Rebuilt and verified locally | The [venue checks](venue_checks.json) record the builds, hashes, abstract counts and clean extraction check. |
-| Hosted Ubuntu and Windows jobs on the integration SHA, with UTC run time and link | Pending after push | The plan records the historical Round 1 baseline [50828121507](https://github.com/ArjunCodess/MINTS/actions/runs/50828121507) at `7158f8c`, with 312 ordinary and 18 artifact tests on each OS. The Round 2 integration needs its own hosted run. |
-| Linux execution of the Round 2 bundle | **Unverified** | No Linux run of any kind was made for Round 2. |
+| Hosted Ubuntu and Windows jobs on the integration SHA, with UTC run time and link | Passed at `a5d8700`. Pending after push for the current revision | Hosted `cpu checks` run [51007500786](https://github.com/ArjunCodess/MINTS/actions/runs/51007500786) at `a5d8700` (created 2026-12-22T08:09:49Z) succeeded on `synthetic (ubuntu-latest)` and `synthetic (windows-latest)`, running `python tools/reproduce_cpu.py` with the default tolerant bundle checks, not `--strict`. The Round 1 baseline is [50828121507](https://github.com/ArjunCodess/MINTS/actions/runs/50828121507) at `7158f8c`, with 312 ordinary and 18 artifact tests on each OS. Later local commits and the fix pass have not been run hosted. |
+| Linux execution of the Round 2 bundle | Passed in a local Linux container (verifier twice, CPU route once); hosted strict job **Unverified** | On 2026-12-22 `python tools/verify_linux_reports.py` passed twice in a local Docker container (Debian 12, CPython 3.14.0, system zlib 1.2.13) on committed state `ef8e3d1`, the second time with the committed `Dockerfile.repro` unchanged: every JSON, CSV and TeX file was byte-identical to the committed bundle and `round2.pdf` matched by decoded content ([log](linux_container_run_2026-12-22.log), [second log](linux_container_run_2026-12-22_committed_dockerfile.log); host caveats in [Linux reproduction](linux_reproduction.md)). `python tools/reproduce_cpu.py` also exited 0 there on a mirror of the working tree (499 non-artifact and 43 artifact tests passed; [log](linux_container_run_2026-12-22_cpu_route.log)); PDFs were not compiled on Linux. The hosted Ubuntu job at `a5d8700` ran the tests and default tolerant bundle check. The hosted strict job (`.github/workflows/linux-strict-regen.yml`) is new, non-blocking (`continue-on-error: true`) and has not yet been observed to run. |
 | Submission, publication or push | Not authorized, not done | Requires separate authorization. |
 
 See [offline CPU reproduction](offline_cpu.md) for the Windows verification commands and results.
@@ -148,17 +148,17 @@ Reading these cells:
 - No inference about the 372 unmatched scenarios, a population or the effect of matching.
 - Independence, sign symmetry and the absence of shared shocks in the archived clusters are not established; genomic proxy clusters are not verified donors.
 - Seed-to-seed variation is not measured: one base seed was used. Monte Carlo intervals are not corrected across the 40 cells.
-- Strict byte-identical regeneration was run only on the Windows machine that generated the bundle. No Linux run exists, and no hosted run on the integration SHA is recorded.
+- Strict byte-identical regeneration was run on the Windows machine that generated the bundle and in a local Linux container (JSON, CSV and TeX byte-identical; PDFs by decoded content; one machine, two runs). The hosted Ubuntu job at `a5d8700` ran the default tolerant checks; the hosted strict Linux job is new and has not yet been observed to run, and there is no hosted run on the current local revision.
 - Donors, genotype and phase, replicate input and mapping-corrected counts remain unverified, as does prospective evidence from a new cohort or checkpoint.
 
 ## Where each claim is stated
 
 | File | Content |
 | --- | --- |
-| `paper/main.tex` | Abstract, introduction paragraph, Methods paragraph "Support audit and synthetic calibration", Results subsection "Support audit and synthetic calibration", claims-table rows, limitations paragraph, lineage sentence and conclusion. Values are typed literals. |
+| `paper/main.tex` | Introduction paragraph, Methods paragraph "Support audit and synthetic calibration", Results subsection "Support audit and synthetic calibration", claims-table rows, limitations paragraph, lineage sentence and conclusion. Values are typed literals. After the red-team review the abstract carries no support or synthetic-benchmark numbers (only the Round 1 retrospective seed), so the claim tests check the body. |
 | `paper/supplement.tex`, `paper/round2/round2.tex` | Section "Round 2: support audit and synthetic calibration" with definitions, uncertainty, layout versus regime, commands and the generated tables and figure. |
 | `README.md`, `docs/offline_cpu.md` | Commands, seed, limits and the CPU route. |
-| `tools/build_venue_materials.py` | Community, structured and extended GLBIO abstracts, CBM highlights. The CBM abstract is derived from `paper/main.tex`. |
+| `tools/build_venue_materials.py` | Community, structured and extended GLBIO abstracts, CBM highlights. The CBM abstract is derived from `paper/main.tex`. These no longer quote the support or benchmark numbers. |
 
 ## File hashes (from `paper/round2/lineage.json`)
 
@@ -176,4 +176,4 @@ The default check treats the PDF by hash only (`%PDF-` header, `%%EOF` trailer, 
 
 ## Rebuild after editing these sources
 
-Run `python tools/build_paper_artifacts.py` from the repository root. From `paper/`, run `latexmk -pdf -cd -interaction=nonstopmode -halt-on-error "-outdir=$scratch" main.tex supplement.tex` with `$scratch` set to a fresh directory, then copy both PDFs back to `paper/`. From the root, run `python tools/build_venue_materials.py --compile` to regenerate the venue candidates, manifest and ignored CBM source ZIP. Verify the five PDFs, word counts and clean extraction build as recorded in [venue checks](venue_checks.json).
+Run `python tools/build_paper_artifacts.py` from the repository root; it also regenerates the post hoc diagnostics (`paper/figures/reviewer_diagnostics.json`, `paper/generated/supp_reviewer.tex`) and verifies `paper/figures/historical_correspondence.json` (recompute with `python tools/count_historical_correspondence.py --check`, which needs the pinned tokenizer cache). `paper/round2/` is not rewritten by this step. When building outside the repository tree, set `BIBINPUTS` to the `paper/` directory, otherwise the bibliography is empty. From `paper/`, run `latexmk -pdf -cd -interaction=nonstopmode -halt-on-error "-outdir=$scratch" main.tex supplement.tex` with `$scratch` set to a fresh directory, then copy both PDFs back to `paper/`. From the root, run `python tools/build_venue_materials.py --compile` to regenerate the venue candidates, manifest and ignored CBM source ZIP. Verify the five PDFs, word counts and clean extraction build as recorded in [venue checks](venue_checks.json).
