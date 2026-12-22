@@ -1,0 +1,57 @@
+# Model and data card
+
+This card covers what MINTS uses, what it distributes, what it is for and what it cannot support. It restates facts from the [README](../README.md), [licensing scope](licensing.md) and [resource terms](resource_terms.md); those pages and the recorded receipts they cite are authoritative. MINTS trains no new foundation model and releases no model weights. The software artifact is the analysis pipeline plus the reusable calibration benchmark (see the [quickstart](quickstart.md)).
+
+## What MINTS is
+
+A reproducible mechanistic-interpretability pipeline for genomic transformers. It extracts DNABERT-2 QK/OV circuit matrices, probes frozen residual streams, aligns JASPAR CTCF motif scores to nucleotide tokens, measures attention associations under genomic controls, and runs activation patching on held-out sequence pairs. Round 2 adds a support audit of the archived paired endpoint and a synthetic calibration benchmark of the clustered inference procedures ([round2_evidence.md](round2_evidence.md)).
+
+## Third-party models
+
+| Model | Use | Terms recorded in this repository |
+| --- | --- | --- |
+| DNABERT-2 (pinned checkpoint `zhihan1996/DNABERT-2-117M`, revision `7bce263b15377fc15361f52cfab88f8b586abda0`) | Subject of all interpretability measurements | Upstream code is Apache-2.0. The pinned model card supplies no checkpoint license field, so checkpoint redistribution terms are **not established**. No weights are packaged; the pipeline downloads them. |
+| Nucleotide Transformer v2 100M | Historical comparison, excluded from the current claims | Recorded model-card terms are CC-BY-NC-SA-4.0. No model is packaged. |
+
+Probes trained by MINTS (standardized, balanced logistic classifiers over mean-pooled layer-11 representations) are readouts on a frozen encoder, not fine-tuned models, and are not released as models.
+
+## Data provenance
+
+| Source | Role | Terms recorded in this repository |
+| --- | --- | --- |
+| [`InstaDeepAI/nucleotide_transformer_downstream_tasks_revised`](https://huggingface.co/datasets/InstaDeepAI/nucleotide_transformer_downstream_tasks_revised) (pinned revision `851f9946252e90c665cdb3cc3eedb78f1f26197c`) | Tasks `promoter_tata`, `promoter_no_tata`, `splice_sites_donors`, `splice_sites_acceptors`; chromosome-separated train/test partitions, no independent validation partition | No explicit license in the inspected pinned metadata. Redistribution of analyzed excerpts is unresolved; no blanket CC-BY grant is made. The dataset is not redistributed. |
+| ENCODE experiment `ENCSR000DKV`, BED peaks `ENCFF827JRI` (GM12878) | CTCF peak calls | ENCODE terms permit downloading, analyzing and publishing results for the processed resources used. Preserve accession and producer attribution. No raw reads are packaged. |
+| UCSC hg38 reference (hg19 where noted) | Sequence for CTCF windows | Assembly-specific notices apply: hg19 permits public use; hg38 retains a third-party rights caveat. Full genomes are not redistributed. |
+| JASPAR `MA0139.1` | CTCF motif matrix | CC-BY-4.0 upstream; retain matrix version and attribution. |
+| ADASTRA 6.1 (Mabel v6.1, Zenodo record 14174114) | Allele-specific binding resource for the natural-variant study | CC-BY-4.0 upstream; retain attribution. The license does not establish biological quality control. |
+
+The Round 2 benchmark uses **no biological data values**. Every benchmark value is simulated in standardized units; the only archive-derived input is the multiset of cluster sizes (59 clusters of size 1 and one of size 2).
+
+## What is distributed
+
+- MINTS original software: MIT ([`LICENSE`](../LICENSE)).
+- Original manuscript text, figures, explanatory documentation and numerical analysis outputs: CC-BY-4.0 ([`LICENSE-OUTPUTS`](../LICENSE-OUTPUTS)). Modified scientific outputs must identify changes.
+- Public versioned reproduction dataset on Zenodo ([10.5281/zenodo.23267982](https://doi.org/10.5281/zenodo.23267982)): original computed observations and 61 unchanged numeric logit files under CC-BY-4.0. It excludes upstream input DNA windows, dataset distributions, checkpoint weights and tokenizer files.
+- Not distributed: checkpoint weights, tokenizer files, full genomes, biological reads, the mixed-resource reviewer archive (private).
+- Third-party material keeps its own terms; the OUP authoring template in `paper/venues/vendor` is LPPL 1.3-or-later and is not MIT code. A license for upstream code does not establish a license for model weights or datasets used with it.
+
+## Intended use
+
+- Reproducing and auditing the reported numbers; reusing the clustered paired-difference calibration benchmark to check how a bootstrap, sign-flip, cluster-t or case-level t procedure behaves under a cluster layout and dependence regime you specify.
+- Studying what evidence is needed before calling a genomic-transformer attention head a biological motif detector, for one fixed checkpoint and task set.
+- Education and methods development in mechanistic interpretability for genomic models.
+
+## Out of scope and limitations
+
+- **Not clinical or diagnostic.** Nothing here supports variant interpretation, regulatory or clinical decisions.
+- **No native CTCF causal mechanism is established.** Probe decodability, attention association and intervention effects support different claims; the saved results do not show that any head is a CTCF detector. Individual-head screen failures leave distributed mechanisms unresolved, and a negative incremental comparison does not prove the absence of additional information.
+- **One checkpoint family and fixed tasks.** Findings are for the pinned DNABERT-2 checkpoint and four downstream tasks; no general statement about genomic transformers follows.
+- **Labels and measurements are upstream.** Membership checks do not independently reconstruct upstream biological labels or rule out reference-genome overlap with pretraining. Source licenses do not certify label or measurement quality.
+- **Retrospective, small effective sample.** The Round 2 support audit covers 61 matched cases in 60 clusters, with 3 of 6 strata retained; the study is retrospective and the mapped positive-sensitivity gate and its stopping decision stay in force ([round2_evidence.md](round2_evidence.md)).
+- **Benchmark scope.** The 40 simulated settings measure calibration under stated conditions only (two cluster layouts, four dependence regimes, five effect sizes, 2000 replicates per setting). A pass of the frozen `cluster_t` check is a check of one setting, not a guarantee for other data. The smoke profile supports no scientific statement.
+- **Platform coverage.** Local verification was on Windows with Python 3.14; Linux execution of the Round 2 bundle is recorded as unverified there.
+- **Unresolved permissions.** Excerpt redistribution for the pinned downstream dataset and checkpoint-related output terms are unresolved; resolve them before depositing any archive that mixes upstream material.
+
+## Citation
+
+See [`CITATION.cff`](../CITATION.cff).

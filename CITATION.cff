@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or the calibration benchmark, please cite it using the metadata below."
+type: software
+title: "MINTS: Mechanistic Interpretability for Nucleotide Transformer Sequences"
+abstract: >-
+  MINTS is a reproducible mechanistic-interpretability pipeline for genomic
+  transformers. It separates label decodability, motif-local association and
+  intervention effects on a specified output, and includes a reusable
+  statistical calibration benchmark for clustered paired differences
+  (mints-benchmark) together with a selection and support audit.
+authors:
+  - family-names: "Prakash"
+    given-names: "Arjun Vijay"
+repository-code: "https://github.com/ArjunCodess/MINTS"
+license: MIT
+version: "0.1.0"
+keywords:
+  - mechanistic interpretability
+  - genomic language models
+  - DNABERT-2
+  - calibration benchmark
+  - clustered inference
+references:
+  - type: data
+    title: "MINTS versioned reproduction dataset (sequence-free evidence and numeric logit files)"
+    doi: "10.5281/zenodo.23267982"
+    authors:
+      - family-names: "Prakash"
+        given-names: "Arjun Vijay"
+    notes: "Reference to the public Zenodo deposit described in README.md and docs/licensing.md; original computed observations are CC-BY-4.0."
