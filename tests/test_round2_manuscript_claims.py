@@ -396,7 +396,7 @@ def test_clean_extraction_build_packages_round2_insert_and_figure(tmp_path):
         assert set(bundle.namelist()) == manifest.keys() | {"source-manifest.json"}
         for name, digest in manifest.items():
             assert hashlib.sha256(bundle.read(name)).hexdigest() == digest, name
-        assert manifest["paper/round2/round2.pdf"] == LINEAGE["artifacts"]["round2.pdf"]
+        assert manifest["paper/round2/round2.pdf"] == load("run_metadata.json")["pdf_sha256"]["round2.pdf"]
         assert manifest["paper/round2/round2.tex"] == LINEAGE["artifacts"]["round2.tex"]
     counts = json.loads((checkout / "paper/venues/manifest.json").read_text(encoding="utf-8"))["word_counts"]
     assert all(count <= 250 for count in counts.values()), counts

@@ -64,11 +64,13 @@ def test_public_supplement_has_no_private_build_dependency():
     assert round2_dir / 'round2.tex' in seen
     assert round2_dir / 'round2.pdf' in graphics
 
+    # lineage.json identifies the PDF by decoded content; its file hash is in run_metadata.json.
+    recorded = round2['artifacts'] | json.loads((round2_dir / 'run_metadata.json').read_text())['pdf_sha256']
     round2_paths = {path for path in seen | graphics if path.is_relative_to(round2_dir)}
     for path in round2_paths:
         name = path.relative_to(round2_dir).as_posix()
-        assert name in round2['artifacts'], name
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == round2['artifacts'][name], name
+        assert name in recorded, name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == recorded[name], name
 
     outputs = lineage['outputs'].keys() | sensitivity['outputs'].keys()
     for path in seen - round2_paths - {ROOT / 'paper/supplement.tex'}:

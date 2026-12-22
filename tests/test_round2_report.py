@@ -3,8 +3,11 @@ import hashlib
 import json
 import shutil
 import subprocess
+import zlib
+from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
@@ -220,15 +223,108 @@ def test_report_checks_survive_refreshed_artifact_digest(
     assert any(expected in problem for problem in report.check_bundle(bundle, mode=mode))
 
 
+def recompress_pdf(data: bytes, level: int) -> bytes:
+    """Recompress every Flate stream without fixing lengths or offsets, as another zlib build would differ."""
+    parts, cursor = [], 0
+    for _, start, end, _, decoded in report.pdf_streams(data):
+        parts += [data[cursor:start], zlib.compress(decoded, level)]
+        cursor = end
+    return b"".join([*parts, data[cursor:]])
+
+
+def rewrite_metadata(bundle: Path, change: Callable[[dict[str, Any]], None]) -> None:
+    path = bundle / report.METADATA_NAME
+    metadata = report.parse_json(path.read_bytes(), path.name)
+    change(metadata)
+    path.write_bytes(report.dump_json(metadata))
+
+
+def another_platform(metadata: dict[str, Any]) -> None:
+    metadata["environment"].update(system="another publication platform", machine="aarch64",
+                                   zlib_runtime_version="1.3", freetype_version="2.13.2")
+
+
 @pytest.mark.artifact
 def test_smoke_is_read_only_and_platform_neutral(bundle: Path) -> None:
-    lineage_path = bundle / report.LINEAGE_NAME
-    lineage = report.parse_json(lineage_path.read_bytes(), lineage_path.name)
-    lineage["platform"]["system"] = "another publication platform"
-    lineage_path.write_bytes(report.dump_json(lineage))
+    rewrite_metadata(bundle, another_platform)
     before = {path.name: path.read_bytes() for path in bundle.iterdir()}
     assert report.check_bundle(bundle) == []
     assert {path.name: path.read_bytes() for path in bundle.iterdir()} == before
+
+
+@pytest.mark.artifact
+def test_lineage_records_no_operating_system_cpu_or_compressor() -> None:
+    raw = (report.BUNDLE_DIR / report.LINEAGE_NAME).read_bytes()
+    lineage = report.parse_json(raw, report.LINEAGE_NAME)
+    assert set(lineage) == report.LINEAGE_KEYS
+    assert lineage["platform"] == {"python_implementation": "CPython", "operating_system_and_cpu": report.PLATFORM_NOTE}
+    assert set(lineage["package_versions"]) == {"matplotlib", "numpy", "python", "scipy"}
+    assert "round2.pdf" not in lineage["artifacts"]
+    for fact in (b"Windows", b"AMD64", b"Linux", b"x86_64", b"zlib-ng", b"MSC v."):
+        assert fact not in raw, fact
+    metadata = report.parse_json((report.BUNDLE_DIR / report.METADATA_NAME).read_bytes(), report.METADATA_NAME)
+    pdf = (report.BUNDLE_DIR / "round2.pdf").read_bytes()
+    assert metadata["pdf_sha256"] == {"round2.pdf": hashlib.sha256(pdf).hexdigest()}
+    assert lineage["pdf_check"]["content_sha256"] == report.pdf_content_sha256(pdf)
+    assert {"system", "machine", "zlib_runtime_version", "freetype_version", "packages"} <= set(metadata["environment"])
+
+
+@pytest.mark.artifact
+def test_pdf_is_checked_by_content_digest_and_by_recorded_file_hash(bundle: Path) -> None:
+    path = bundle / "round2.pdf"
+    original = path.read_bytes()
+    path.write_bytes(recompress_pdf(original, 1))
+    # Same decoded content, but not the file whose SHA-256 the receipt records.
+    assert any("file SHA-256 recorded in run_metadata.json" in p for p in report.check_bundle(bundle, mode="stored"))
+    rewrite_metadata(bundle, lambda m: m.update(pdf_sha256={"round2.pdf": report.sha256_path(path)}))
+    assert report.check_bundle(bundle, mode="stored") == []
+    # A drawing change cannot be hidden by refreshing the file hash.
+    tampered = original.replace(b"DejaVuSans", b"DejaVuSanz")
+    assert tampered != original
+    path.write_bytes(tampered)
+    rewrite_metadata(bundle, lambda m: m.update(pdf_sha256={"round2.pdf": report.sha256_path(path)}))
+    assert any("decoded content differs" in p for p in report.check_bundle(bundle, mode="stored"))
+
+
+@pytest.mark.artifact
+def test_strict_accepts_another_os_and_compressor_but_not_other_packages(
+    bundle: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = bundle / "round2.pdf"
+    path.write_bytes(recompress_pdf(path.read_bytes(), 9))
+
+    def linux_build(metadata: dict[str, Any]) -> None:
+        another_platform(metadata)
+        metadata["pdf_sha256"] = {"round2.pdf": report.sha256_path(path)}
+
+    rewrite_metadata(bundle, linux_build)
+    original = report.make_benchmark_report
+
+    def benchmark(engines: report.Engines, design: report.Design, archive: report.Archive, profile: str) -> dict:
+        # The stored full grid stands in for a 45 s recomputation; the smoke grid and support are recomputed.
+        if profile == "full":
+            return report.parse_json((report.BUNDLE_DIR / "benchmark.json").read_bytes(), "benchmark.json")
+        return original(engines, design, archive, profile)
+
+    monkeypatch.setattr(report, "make_benchmark_report", benchmark)
+    monkeypatch.setattr(report.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(report.platform, "machine", lambda: "x86_64")
+    assert report.check_bundle(bundle, mode="strict") == []
+    pinned = report.package_versions()
+    monkeypatch.setattr(report, "package_versions", lambda: {**pinned, "numpy": "0.0.0"})
+    assert any("pinned package versions" in p for p in report.check_bundle(bundle, mode="strict"))
+
+
+def test_platform_receipt_names_no_operating_system(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(report.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(report.platform, "machine", lambda: "x86_64")
+    linux = report.platform_record()
+    monkeypatch.setattr(report.platform, "system", lambda: "Windows")
+    monkeypatch.setattr(report.platform, "machine", lambda: "AMD64")
+    assert report.platform_record() == linux
+    environment = report.environment_record()
+    assert (environment["system"], environment["machine"]) == ("Windows", "AMD64")
+    assert environment["zlib_runtime_version"] == zlib.ZLIB_RUNTIME_VERSION
 
 
 @pytest.mark.artifact

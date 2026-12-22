@@ -7,7 +7,15 @@ numerical evidence into typed rows for ``src.round2_support`` (package A), runs
 writes a reproducible bundle: ``support.json``, ``benchmark.json``,
 ``benchmark_smoke.json``, ``figure_data.csv``, ``round2.pdf``, ``round2.tex``,
 ``lineage.json`` and a copy of ``design.json`` (plus non-canonical
-``run_metadata.json`` holding timestamps and durations).
+``run_metadata.json`` holding timestamps, durations, the observed build
+environment and the SHA-256 of the PDF file as written).
+
+``lineage.json`` is platform-neutral: it records no operating system, CPU,
+zlib or FreeType fact, and it identifies ``round2.pdf`` by a decoded-content
+digest (``pdf_content_sha256``) rather than by its compressed bytes, so a
+rebuild from the same commit with the pinned packages reproduces it byte for
+byte on any platform. The observed environment and the PDF file hash live in
+``run_metadata.json``, which is never compared across builds.
 
 Commands::
 
@@ -23,11 +31,17 @@ refuses to overwrite and removes its staging on any failure.
 ``check`` never writes. It verifies the design (frozen values and optional pinned
 hash), the archived inputs and their hashes, the lineage receipt, and recomputes
 the support report and the smoke benchmark from the archive. ``--full`` also
-recomputes the full benchmark grid. ``--full --strict`` additionally regenerates
-the PDF and requires byte equality, which is only meaningful on the designated
-publication environment. Without ``--strict`` the PDF check is explicitly
-hash-only: ``%PDF-`` header, ``%%EOF`` trailer and the recorded SHA-256; the
-plotted series are separately verified through artist coordinates. Floats
+recomputes the full benchmark grid. ``--full --strict`` additionally requires the
+regenerated reports to equal the stored files byte for byte, regenerates the PDF
+and requires its decoded content to equal the recorded content digest, and
+requires the pinned package versions recorded in ``lineage.json``; it does not
+require any operating system, CPU or zlib build, because PDF stream compression
+differs between zlib implementations (zlib-ng in the python.org Windows build,
+the system zlib on Linux) while the decoded content does not. Without
+``--strict`` the PDF check is hash-only: ``%PDF-`` header, ``%%EOF`` trailer,
+the decoded-content digest in ``lineage.json`` and the file SHA-256 in
+``run_metadata.json``; the plotted series are separately verified through
+artist coordinates. Floats
 compare with ``rel_tol=1e-9, abs_tol=1e-12``; keys, integers, booleans, strings,
 nulls and list order must match exactly.
 
@@ -59,6 +73,7 @@ import textwrap
 import time
 import types
 import typing
+import zlib
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime
 from importlib import metadata as importlib_metadata
@@ -87,6 +102,9 @@ ARTIFACTS = (
     "round2.tex",
 )
 BUNDLE_FILES = frozenset({DESIGN_NAME, LINEAGE_NAME, METADATA_NAME, *ARTIFACTS})
+PDF_NAME = "round2.pdf"
+# Byte-hashed in lineage.json; the PDF is identified there by its decoded content instead.
+LINEAGE_ARTIFACTS = tuple(sorted({*ARTIFACTS, DESIGN_NAME} - {PDF_NAME}))
 GENERATORS = (
     "src/round2_support.py",
     "src/round2_benchmark.py",
@@ -118,14 +136,31 @@ LINEAGE_KEYS = frozenset(
         "pdf_check",
     }
 )
-METADATA_KEYS = frozenset({"started_utc", "finished_utc", "duration_seconds", "head_revision", "note"})
+METADATA_KEYS = frozenset(
+    {"started_utc", "finished_utc", "duration_seconds", "head_revision", "note", "environment", "pdf_sha256"}
+)
 PACKAGES = ("matplotlib", "numpy", "scipy")
+# Recorded only in run_metadata.json, to diagnose a cross-platform difference; never compared.
+ENVIRONMENT_PACKAGES = ("contourpy", "fonttools", "kiwisolver", "matplotlib", "numpy", "pillow", "pyparsing", "scipy")
+METADATA_NOTE = (
+    "non-canonical run metadata: timestamps, durations, the observed environment and the PDF file hash as written; "
+    "excluded from lineage hashes and from numerical and cross-platform comparison"
+)
+PLATFORM_NOTE = "not part of the receipt; the observed values are in run_metadata.json and are never compared"
 PDF_CHECK_TEXT = {
     "default": (
-        "hash_only: %PDF- header, %%EOF trailer and the recorded SHA-256; drawn content is verified through "
-        "artist coordinates against figure_data.csv, not by regenerating the PDF"
+        "hash_only: %PDF- header, %%EOF trailer, the decoded-content SHA-256 recorded here and the file SHA-256 "
+        "recorded in run_metadata.json; drawn content is verified through artist coordinates against "
+        "figure_data.csv, not by regenerating the PDF"
     ),
-    "strict": "regenerated_bytes: byte equality with a regeneration on the designated publication environment",
+    "strict": (
+        "regenerated_content: the PDF is regenerated and its decoded content must equal content_sha256; compressed "
+        "stream bytes depend on the zlib implementation and are not compared"
+    ),
+    "content_method": (
+        "SHA-256 of the PDF with every FlateDecode stream replaced by the SHA-256 of its decompressed bytes and "
+        "with stream lengths, integer length objects, the xref table and the startxref offset blanked"
+    ),
 }
 WILSON_Z = NormalDist().inv_cdf(0.975)
 METHOD_STYLE = {
@@ -387,6 +422,13 @@ LN2 = math.log(2.0)
 DECIMAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 ASCII_INT = re.compile(r"0|[1-9][0-9]*")
 HEX40 = re.compile(r"[0-9a-f]{40}")
+# A stream object header; the dictionary may span lines but never crosses an ``endobj``.
+PDF_STREAM = re.compile(rb"(\d+) 0 obj\r?\n(<<(?:(?!endobj).)*?>>)\r?\nstream\r?\n", re.DOTALL)
+PDF_ENDSTREAM = re.compile(rb"\r?\nendstream\b")
+PDF_LENGTH = re.compile(rb"/Length \d+(?: 0 R)?")
+PDF_INTEGER_OBJECT = re.compile(rb"(?m)^(\d+ 0 obj\r?\n)\d+(\r?\nendobj)")
+PDF_XREF = re.compile(rb"(?s)\nxref\r?\n.*?(?=trailer)")
+PDF_STARTXREF = re.compile(rb"startxref\r?\n\d+")
 
 
 class Round2Error(RuntimeError):
@@ -407,6 +449,56 @@ def sha256_bytes(data: bytes) -> str:
 
 def sha256_path(path: Path) -> str:
     return sha256_bytes(path.read_bytes())
+
+
+def pdf_streams(data: bytes) -> list[tuple[int, int, int, bytes, bytes]]:
+    """Return (object, body start, body end, encoded, decoded) for each stream, in file order.
+
+    The file is scanned sequentially and each search resumes after the previous stream body, so compressed bytes
+    are never parsed as headers. Every stream must be FlateDecode (Matplotlib compresses all of them).
+    """
+    streams = []
+    cursor = 0
+    while (match := PDF_STREAM.search(data, cursor)) is not None:
+        number = match[1].decode()
+        require(b"/FlateDecode" in match[2], f"PDF object {number} is a stream without FlateDecode")
+        decoder = zlib.decompressobj()
+        decoded = decoder.decompress(data[match.end():])
+        require(decoder.eof, f"incomplete Flate stream in PDF object {number}")
+        end = len(data) - len(decoder.unused_data)
+        require(PDF_ENDSTREAM.match(data, end) is not None, f"PDF object {number} lacks endstream")
+        streams.append((int(match[1]), match.end(), end, data[match.end():end], decoded))
+        cursor = end
+    return streams
+
+
+def pdf_skeleton(data: bytes) -> bytes:
+    """The PDF with each Flate stream replaced by the hash of its decoded bytes and lengths and offsets blanked.
+
+    Everything that depends on the compressor (stream bodies, their lengths and the byte offsets that follow
+    from them) is removed; everything else, including fonts, drawing operators and document info, is kept.
+    """
+    parts, cursor = [], 0
+    streams = pdf_streams(data)
+    for _, start, end, _, decoded in streams:
+        parts += [data[cursor:start], f"<decoded {sha256_bytes(decoded)}>".encode()]
+        cursor = end
+    parts.append(data[cursor:])
+    skeleton = b"".join(parts)
+    # Every stream keyword must belong to a parsed stream, so no compressed body survives unrecognized.
+    require(
+        bool(streams) and skeleton.count(b"endstream") == len(streams),
+        "PDF has stream objects the content digest cannot parse",
+    )
+    skeleton = PDF_LENGTH.sub(b"/Length ?", skeleton)
+    skeleton = PDF_INTEGER_OBJECT.sub(rb"\1?\2", skeleton)
+    skeleton = PDF_XREF.sub(b"\nxref ?\n", skeleton)
+    return PDF_STARTXREF.sub(b"startxref ?", skeleton)
+
+
+def pdf_content_sha256(data: bytes) -> str:
+    """Compressor-independent digest of a Matplotlib PDF (see ``PDF_CHECK_TEXT['content_method']``)."""
+    return sha256_bytes(pdf_skeleton(data))
 
 
 def dump_json(payload: Any) -> bytes:
@@ -1572,10 +1664,33 @@ def package_versions() -> dict[str, str | None]:
 
 
 def platform_record() -> dict[str, str]:
+    """The platform part of the receipt: the interpreter implementation only, never the OS or CPU."""
+    return {"python_implementation": platform.python_implementation(), "operating_system_and_cpu": PLATFORM_NOTE}
+
+
+def environment_record() -> dict[str, Any]:
+    """Observed build environment for ``run_metadata.json``; informative, never compared."""
+    from matplotlib import ft2font
+
+    packages: dict[str, str | None] = {}
+    for name in ENVIRONMENT_PACKAGES:
+        try:
+            packages[name] = importlib_metadata.version(name)
+        except importlib_metadata.PackageNotFoundError:
+            packages[name] = None
     return {
         "system": platform.system(),
+        "release": platform.release(),
         "machine": platform.machine(),
+        "libc": " ".join(platform.libc_ver()).strip(),
         "python_implementation": platform.python_implementation(),
+        "python_version": platform.python_version(),
+        "python_build": " ".join(platform.python_build()),
+        "python_compiler": platform.python_compiler(),
+        "zlib_version": zlib.ZLIB_VERSION,
+        "zlib_runtime_version": zlib.ZLIB_RUNTIME_VERSION,
+        "freetype_version": ft2font.__freetype_version__,
+        "packages": packages,
     }
 
 
@@ -1594,8 +1709,7 @@ def build_lineage(design: Design, archive: Archive, bundle: Path, source: dict[s
             "profiles": sorted(design.benchmark["profiles"]),
         },
         "generator": generator_hashes(),
-        "artifacts": {name: sha256_path(bundle / name) for name in (*ARTIFACTS, DESIGN_NAME) if name != "round2.pdf"}
-        | {"round2.pdf": sha256_bytes(pdf)},
+        "artifacts": {name: sha256_path(bundle / name) for name in LINEAGE_ARTIFACTS},
         "canonical_commands": list(COMMANDS),
         "source_revision": {
             "base_sha": design.data["base_sha"],
@@ -1605,7 +1719,7 @@ def build_lineage(design: Design, archive: Archive, bundle: Path, source: dict[s
         "package_versions": package_versions(),
         "platform": platform_record(),
         "numerical_tolerance": {"rel_tol": REL_TOL, "abs_tol": ABS_TOL},
-        "pdf_check": {**PDF_CHECK_TEXT, "recorded_sha256": sha256_bytes(pdf)},
+        "pdf_check": {**PDF_CHECK_TEXT, "content_sha256": pdf_content_sha256(pdf)},
     }
 
 
@@ -1674,7 +1788,9 @@ def write_bundle(
         "finished_utc": datetime.now(UTC).isoformat(),
         "duration_seconds": {**durations, "total": time.perf_counter() - started},
         "head_revision": source["head"],
-        "note": "non-canonical run metadata; excluded from lineage hashes and from numerical comparison",
+        "environment": environment_record(),
+        "pdf_sha256": {PDF_NAME: sha256_path(staging / PDF_NAME)},
+        "note": METADATA_NOTE,
     }
     (staging / METADATA_NAME).write_bytes(dump_json(metadata))
 
@@ -1802,7 +1918,7 @@ def check_bundle(
 
     Modes: ``stored`` (no engine recomputation; used for the build self check), ``smoke`` (default CLI:
     recompute support and smoke benchmark), ``full`` (also recompute the full grid), ``strict`` (full plus
-    byte-identical PDF regeneration and matching recorded environment).
+    byte-identical reports, PDF regeneration compared by decoded content and the pinned package versions).
     """
     require(mode in CHECK_MODES, f"unknown check mode {mode!r}")
     try:
@@ -1852,34 +1968,54 @@ def _check(
     ):
         return [*problems, "lineage must record a clean committed generator revision"]
     artifacts = lineage["artifacts"]
-    expected_artifacts = {*(a for a in ARTIFACTS), DESIGN_NAME}
-    if not isinstance(artifacts, dict) or set(artifacts) != expected_artifacts:
-        return [*problems, "lineage artifacts are not exactly the bundle artifacts and design"]
-    for name in sorted(expected_artifacts):
+    if not isinstance(artifacts, dict) or set(artifacts) != set(LINEAGE_ARTIFACTS):
+        return [*problems, "lineage artifacts are not exactly the bundle artifacts and design (the PDF is in pdf_check)"]
+    for name in LINEAGE_ARTIFACTS:
         if sha256_path(bundle / name) != artifacts[name]:
             problems.append(f"hash mismatch for artifact {name}")
-    pdf = (bundle / "round2.pdf").read_bytes()
+    pdf = (bundle / PDF_NAME).read_bytes()
     pdf_check = lineage["pdf_check"]
-    if pdf_check != {**PDF_CHECK_TEXT, "recorded_sha256": sha256_bytes(pdf)}:
-        problems.append("lineage pdf_check is not the explicit hash-only receipt for this PDF")
     if not (pdf.startswith(b"%PDF-") and pdf.rstrip().endswith(b"%%EOF")):
         problems.append("round2.pdf is not a complete PDF")
+    elif (
+        not isinstance(pdf_check, dict)
+        or set(pdf_check) != {*PDF_CHECK_TEXT, "content_sha256"}
+        or any(pdf_check[key] != text for key, text in PDF_CHECK_TEXT.items())
+    ):
+        problems.append("lineage pdf_check is not the explicit content-digest receipt")
+    elif pdf_content_sha256(pdf) != pdf_check["content_sha256"]:
+        problems.append("round2.pdf decoded content differs from the lineage content digest")
     current_generators = generator_hashes()
     require(lineage["generator"] == current_generators, "generator hashes differ from the current sources")
     verify_generator_snapshot(source["head"], current_generators)
-    for key, form in (("package_versions", dict), ("platform", dict)):
-        if not isinstance(lineage[key], form) or not lineage[key]:
-            problems.append(f"lineage {key} is malformed")
+    versions = lineage["package_versions"]
+    if not isinstance(versions, dict) or set(versions) != {*PACKAGES, "python"} or not all(
+        isinstance(value, str) and value for value in versions.values()
+    ):
+        problems.append("lineage package_versions is malformed")
+    recorded_platform = lineage["platform"]
+    if (
+        not isinstance(recorded_platform, dict)
+        or set(recorded_platform) != {"python_implementation", "operating_system_and_cpu"}
+        or recorded_platform["operating_system_and_cpu"] != PLATFORM_NOTE
+        or not isinstance(recorded_platform["python_implementation"], str)
+    ):
+        problems.append("lineage platform must name only the Python implementation, never the OS or CPU")
     metadata = _read_json(bundle / METADATA_NAME)
     if (
         not isinstance(metadata, dict)
         or set(metadata) != METADATA_KEYS
         or not isinstance(source, dict)
         or metadata["head_revision"] != source.get("head")
+        or metadata["note"] != METADATA_NOTE
+        or not isinstance(metadata["environment"], dict)
+        or not metadata["environment"]
     ):
         problems.append("run_metadata.json fields or source revision disagree with the receipt")
-    if mode == "strict" and (lineage["package_versions"] != package_versions() or lineage["platform"] != platform_record()):
-        problems.append("strict check needs the recorded publication environment (platform or package versions differ)")
+    elif metadata["pdf_sha256"] != {PDF_NAME: sha256_bytes(pdf)}:
+        problems.append("round2.pdf differs from the file SHA-256 recorded in run_metadata.json")
+    if mode == "strict" and (versions != package_versions() or recorded_platform != platform_record()):
+        problems.append("strict check needs the pinned package versions and Python implementation in lineage.json")
     if problems:
         return problems
 
@@ -1924,8 +2060,8 @@ def _check(
     expected_tex = render_tex(stored["support.json"], stored["benchmark.json"], stored["benchmark_smoke.json"], design).encode("utf-8")
     if (bundle / "round2.tex").read_bytes() != expected_tex:
         problems.append("round2.tex differs from the rendering of the stored reports")
-    if mode == "strict" and render_pdf(rows, design) != pdf:
-        problems.append("strict: round2.pdf differs from deterministic regeneration")
+    if mode == "strict" and pdf_content_sha256(render_pdf(rows, design)) != pdf_check["content_sha256"]:
+        problems.append("strict: round2.pdf decoded content differs from deterministic regeneration")
     if verify_preservation:
         problems += check_preservation(root, design.data["base_sha"])
     return problems
@@ -1942,7 +2078,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     check = sub.add_parser("check", help="read-only verification of a bundle")
     check.add_argument("--bundle", type=Path, default=BUNDLE_DIR, help="bundle directory (default paper/round2)")
     check.add_argument("--full", action="store_true", help="also recompute the full benchmark grid")
-    check.add_argument("--strict", action="store_true", help="with --full, require byte-identical PDF regeneration (publication environment)")
+    check.add_argument("--strict", action="store_true", help="with --full, require byte-identical reports, PDF regeneration with identical decoded content and the "
+                       "pinned package versions (any OS, CPU or zlib build)")
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.command == "check" and args.strict and not args.full:
         parser.error("--strict requires --full")
@@ -1959,7 +2096,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     if problems:
         print("round2 check FAILED:", *problems, sep="\n  ", file=sys.stderr)
         return 1
-    suffix = {"smoke": "support and smoke benchmark recomputed; PDF hash-only", "full": "support and full grid recomputed; PDF hash-only", "strict": "support and full grid recomputed; PDF regenerated byte for byte"}[mode]
+    suffix = {"smoke": "support and smoke benchmark recomputed; PDF hash-only", "full": "support and full grid recomputed; PDF hash-only", "strict": "support and full grid recomputed byte for byte; PDF regenerated and compared by decoded content"}[mode]
     print(f"round2 check passed ({suffix})")
     return 0
 
