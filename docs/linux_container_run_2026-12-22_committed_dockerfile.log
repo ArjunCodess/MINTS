@@ -1,0 +1,135 @@
+cloned ef8e3d13a0fa0c656bb7a97e0bd40a188ad2da9b into /tmp/mints-strict-reports-8owjrtpi/head
+cloned 12925213fbf743531fc73dc1069c6439ba3cc8a0 into /tmp/mints-strict-reports-8owjrtpi/round2-source
+HEAD=ef8e3d13a0fa0c656bb7a97e0bd40a188ad2da9b; Round 2 bundle regenerated from its recorded revision 12925213fbf743531fc73dc1069c6439ba3cc8a0
+
+$ (cwd /tmp/mints-strict-reports-8owjrtpi/head) PYTHONHASHSEED=0 python /repo/tools/verify_linux_reports.py --environment
+Runtime: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36 CPython 3.14.0
+Round 2 receipt fields here: {'matplotlib': '3.10.8', 'numpy': '2.4.4', 'python': '3.14.0', 'scipy': '1.17.1'} {'python_implementation': 'CPython', 'operating_system_and_cpu': 'not part of the receipt; the observed values are in run_metadata.json and are never compared'}
+Round 2 run_metadata environment here: {"freetype_version": "2.6.1", "libc": "glibc 2.36", "machine": "x86_64", "packages": {"contourpy": "1.4.0", "fonttools": "4.69.1", "kiwisolver": "1.5.1", "matplotlib": "3.10.8", "numpy": "2.4.4", "pillow": "13.0.0", "pyparsing": "3.3.4", "scipy": "1.17.1"}, "python_build": "main Nov 18 2025 05:56:21", "python_compiler": "GCC 12.2.0", "python_implementation": "CPython", "python_version": "3.14.0", "release": "6.6.87.2-microsoft-standard-WSL2", "system": "Linux", "zlib_runtime_version": "1.2.13", "zlib_version": "1.2.13"}
+Packages: {'numpy': '2.4.4', 'scipy': '1.17.1', 'matplotlib': '3.10.8', 'fonttools': '4.69.1', 'pillow': '13.0.0', 'contourpy': '1.4.0', 'kiwisolver': '1.5.1', 'pyparsing': '3.3.4'}
+Runner: {'ImageOS': None, 'ImageVersion': None, 'RUNNER_ARCH': None}
+zlib compile=1.2.13 runtime=1.2.13; FreeType=2.6.1; libc=('glibc', '2.36')
+Locale='LC_CTYPE=C.UTF-8;LC_NUMERIC=C;LC_TIME=C;LC_COLLATE=C;LC_MONETARY=C;LC_MESSAGES=C;LC_PAPER=C;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=C;LC_IDENTIFICATION=C', preferred encoding=utf-8, filesystem encoding=utf-8, os.linesep='\n'
+Matplotlib rc=/usr/local/lib/python3.14/site-packages/matplotlib/mpl-data/matplotlibrc, backend=Agg, font.family=['sans-serif'], pdf.compression=6, pdf.fonttype=3
+Resolved 'sans-serif' -> /usr/local/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf: sha256=3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22
+Resolved 'DejaVu Sans' -> /usr/local/lib/python3.14/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf: sha256=3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22
+[{'numpy_version': '2.4.4',
+  'python': '3.14.0 (main, Nov 18 2025, 05:56:21) [GCC 12.2.0]',
+  'uname': uname_result(system='Linux', node='63936b106ffe', release='6.6.87.2-microsoft-standard-WSL2', version='#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025', machine='x86_64')},
+ {'simd_extensions': {'baseline': ['X86_V2'],
+                      'found': ['X86_V3'],
+                      'not_found': ['X86_V4', 'AVX512_ICL', 'AVX512_SPR']}},
+ {'ignore_floating_point_errors_in_matmul': False},
+ {'architecture': 'Haswell',
+  'filepath': '/usr/local/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so',
+  'internal_api': 'openblas',
+  'num_threads': 6,
+  'prefix': 'libscipy_openblas',
+  'threading_layer': 'pthreads',
+  'user_api': 'blas',
+  'version': '0.3.31.188.0'}]
+
+$ (cwd /tmp/mints-strict-reports-8owjrtpi/head) PYTHONHASHSEED=1 python tools/build_sensitivity.py --output-dir /tmp/mints-strict-reports-8owjrtpi/build-seed1/sensitivity
+wrote sensitivity.json, sensitivity.tex, sensitivity.pdf and lineage.json to /tmp/mints-strict-reports-8owjrtpi/build-seed1/sensitivity (seed 20261221)
+sign-flip exceedances (10000 whole-cluster flips; add-one p = (1 + k) / (R + 1); Monte Carlo floor 1/(R + 1) = 0.000100)
+  Case-weighted mean: k=0 of 10000, p=0.000100  [at floor]
+  Equal-cluster mean: k=0 of 10000, p=0.000100  [at floor]
+  Median cluster mean: k=0 of 10000, p=0.000100  [at floor]
+  caveat: valid only if clusters are independent and jointly sign-symmetric about zero, which these data cannot establish; not corrected for multiplicity or selection
+
+$ (cwd /tmp/mints-strict-reports-8owjrtpi/round2-source) PYTHONHASHSEED=1 python tools/build_round2.py build --out /tmp/mints-strict-reports-8owjrtpi/build-seed1/round2
+wrote Round 2 bundle to /tmp/mints-strict-reports-8owjrtpi/build-seed1/round2
+
+$ (cwd /tmp/mints-strict-reports-8owjrtpi/head) PYTHONHASHSEED=2 python tools/build_sensitivity.py --output-dir /tmp/mints-strict-reports-8owjrtpi/build-seed2/sensitivity
+wrote sensitivity.json, sensitivity.tex, sensitivity.pdf and lineage.json to /tmp/mints-strict-reports-8owjrtpi/build-seed2/sensitivity (seed 20261221)
+sign-flip exceedances (10000 whole-cluster flips; add-one p = (1 + k) / (R + 1); Monte Carlo floor 1/(R + 1) = 0.000100)
+  Case-weighted mean: k=0 of 10000, p=0.000100  [at floor]
+  Equal-cluster mean: k=0 of 10000, p=0.000100  [at floor]
+  Median cluster mean: k=0 of 10000, p=0.000100  [at floor]
+  caveat: valid only if clusters are independent and jointly sign-symmetric about zero, which these data cannot establish; not corrected for multiplicity or selection
+
+$ (cwd /tmp/mints-strict-reports-8owjrtpi/round2-source) PYTHONHASHSEED=2 python tools/build_round2.py build --out /tmp/mints-strict-reports-8owjrtpi/build-seed2/round2
+wrote Round 2 bundle to /tmp/mints-strict-reports-8owjrtpi/build-seed2/round2
+
+== Same platform, seeds 1 vs 2 / sensitivity: /tmp/mints-strict-reports-8owjrtpi/build-seed1/sensitivity -> /tmp/mints-strict-reports-8owjrtpi/build-seed2/sensitivity
+  lineage.json: identical [f9c076abd820bb71 (1890 B) -> f9c076abd820bb71 (1890 B)]
+  sensitivity.json: identical [333f3ed358c08da9 (11584 B) -> 333f3ed358c08da9 (11584 B)]
+  sensitivity.pdf: identical [62b9350d237901b5 (20105 B) -> 62b9350d237901b5 (20105 B)]
+  sensitivity.tex: identical [fbecc66b165f9358 (3980 B) -> fbecc66b165f9358 (3980 B)]
+Same platform, seeds 1 vs 2 / sensitivity: PASS
+
+== Same platform, seeds 1 vs 2 / round2: /tmp/mints-strict-reports-8owjrtpi/build-seed1/round2 -> /tmp/mints-strict-reports-8owjrtpi/build-seed2/round2
+  benchmark.json: identical [ecab225fce236fdd (162809 B) -> ecab225fce236fdd (162809 B)]
+  benchmark_smoke.json: identical [cef9194d47cf7622 (162167 B) -> cef9194d47cf7622 (162167 B)]
+  design.json: identical [88d61f4e58a39f93 (18347 B) -> 88d61f4e58a39f93 (18347 B)]
+  figure_data.csv: identical [389d62a6dcf426b8 (42766 B) -> 389d62a6dcf426b8 (42766 B)]
+  lineage.json: identical [f007c1457ada252d (4728 B) -> f007c1457ada252d (4728 B)]
+  round2.pdf: identical [c4847e909a559df1 (26600 B) -> c4847e909a559df1 (26600 B)]
+  round2.tex: identical [ebe9adc79d14c461 (6073 B) -> ebe9adc79d14c461 (6073 B)]
+  run_metadata.json: receipt (timestamps; presence only) [35525f855174dc1c (1353 B) -> eae94550d2027893 (1356 B)]
+  support.json: identical [f826d07eb0bac51f (13590 B) -> f826d07eb0bac51f (13590 B)]
+Same platform, seeds 1 vs 2 / round2: PASS
+
+== Committed vs regenerated / sensitivity: /tmp/mints-strict-reports-8owjrtpi/head/paper/sensitivity -> /tmp/mints-strict-reports-8owjrtpi/build-seed1/sensitivity
+  lineage.json: lineage PDF file hash only [0214ead3c4fe0d08 (1890 B) -> f9c076abd820bb71 (1890 B)]
+      first differing byte at offset 1360: 61363336336666346564623362363333 -> 36326239333530643233373930316235
+      $['outputs']['paper/sensitivity/sensitivity.pdf']: 'a6363ff4edb3b633cde746a0e7ac6a80ef8dfd0d66e636a8b3a79295d52455c3' -> '62b9350d237901b5e55058f5f68120e874055e78bccbe85dbc100940fe6132df'
+      1 value/structural and 0 tolerated differences
+  sensitivity.json: identical [333f3ed358c08da9 (11584 B) -> 333f3ed358c08da9 (11584 B)]
+  sensitivity.pdf: PDF recompression only (identical decoded streams and object structure) [a6363ff4edb3b633 (19940 B) -> 62b9350d237901b5 (20105 B)]
+      first differing byte at offset 395: 4d731bc991bdf7afa823196125f3b3b2 -> cb521cc712ddf757d412224c5359ef5a
+      PDF fonts: [b'BMQQDV+DejaVuSans', b'GCWXDV+DejaVuSans-Oblique'] (match)
+      PDF document info: [(b'Creator', b'MINTS build_sensitivity'), (b'Producer', b'matplotlib')] (match)
+      PDF stream objects with different decoded bytes=[]; same decoded bytes but different compressed bytes=[9, 17, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59, 60, 61, 62, 63, 64, 65]
+      decoded streams and all non-stream bytes match after blanking stream lengths and xref offsets; rendered pages were not compared
+  sensitivity.tex: identical [fbecc66b165f9358 (3980 B) -> fbecc66b165f9358 (3980 B)]
+Committed vs regenerated / sensitivity: PASS
+
+== Committed vs regenerated / round2: /tmp/mints-strict-reports-8owjrtpi/head/paper/round2 -> /tmp/mints-strict-reports-8owjrtpi/build-seed1/round2
+  benchmark.json: identical [ecab225fce236fdd (162809 B) -> ecab225fce236fdd (162809 B)]
+  benchmark_smoke.json: identical [cef9194d47cf7622 (162167 B) -> cef9194d47cf7622 (162167 B)]
+  design.json: identical [88d61f4e58a39f93 (18347 B) -> 88d61f4e58a39f93 (18347 B)]
+  figure_data.csv: identical [389d62a6dcf426b8 (42766 B) -> 389d62a6dcf426b8 (42766 B)]
+  lineage.json: identical [f007c1457ada252d (4728 B) -> f007c1457ada252d (4728 B)]
+  round2.pdf: PDF recompression only (identical decoded streams and object structure) [bc5c4e116614903c (26399 B) -> c4847e909a559df1 (26600 B)]
+      first differing byte at offset 394: 7ddd921c3772ee7d3d45dd38820c8740 -> 5ddb721cc7917defafe8978d206343cd
+      PDF fonts: [b'BMQQDV+DejaVuSans'] (match)
+      PDF document info: [(b'Creator', b'MINTS build_round2'), (b'Producer', b'matplotlib')] (match)
+      PDF stream objects with different decoded bytes=[]; same decoded bytes but different compressed bytes=[9, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+      decoded streams and all non-stream bytes match after blanking stream lengths and xref offsets; rendered pages were not compared
+  round2.tex: identical [ebe9adc79d14c461 (6073 B) -> ebe9adc79d14c461 (6073 B)]
+  run_metadata.json: receipt (timestamps; presence only) [73972d07e18d2cbf (1362 B) -> 35525f855174dc1c (1353 B)]
+  support.json: identical [f826d07eb0bac51f (13590 B) -> f826d07eb0bac51f (13590 B)]
+Committed vs regenerated / round2: PASS
+
+$ (cwd /tmp/mints-strict-reports-8owjrtpi/head) PYTHONHASHSEED=0 python tools/build_sensitivity.py --check
+sensitivity check passed
+sign-flip exceedances (10000 whole-cluster flips; add-one p = (1 + k) / (R + 1); Monte Carlo floor 1/(R + 1) = 0.000100)
+  Case-weighted mean: k=0 of 10000, p=0.000100  [at floor]
+  Equal-cluster mean: k=0 of 10000, p=0.000100  [at floor]
+  Median cluster mean: k=0 of 10000, p=0.000100  [at floor]
+  caveat: valid only if clusters are independent and jointly sign-symmetric about zero, which these data cannot establish; not corrected for multiplicity or selection
+
+Skipping build_sensitivity.py --check --strict: it requires byte-identical sensitivity.pdf compression, which this zlib does not reproduce. That generator and bundle are frozen by the Round 2 design, so the content comparison above is the strict check here.
+
+$ (cwd /tmp/mints-strict-reports-8owjrtpi/head) PYTHONHASHSEED=0 python tools/build_round2.py check --bundle paper/round2 --full --strict
+round2 check passed (support and full grid recomputed byte for byte; PDF regenerated and compared by decoded content)
+
+== Summary
+  PASS  environment
+  PASS  build sensitivity (seed 1)
+  PASS  build round2 (seed 1)
+  PASS  build sensitivity (seed 2)
+  PASS  build round2 (seed 2)
+  PASS  sensitivity --check (committed)
+  PASS  round2 check --full --strict (committed)
+  PASS  same platform / sensitivity: 4 identical
+  PASS  same platform / round2: 8 identical, 1 receipt (timestamps; presence only)
+  PASS  committed vs regenerated / sensitivity: 1 PDF recompression only (identical decoded streams and object structure), 2 identical, 1 lineage PDF file hash only
+          lineage.json: lineage PDF file hash only
+          sensitivity.pdf: PDF recompression only (identical decoded streams and object structure)
+  PASS  committed vs regenerated / round2: 1 PDF recompression only (identical decoded streams and object structure), 7 identical, 1 receipt (timestamps; presence only)
+          round2.pdf: PDF recompression only (identical decoded streams and object structure)
+
+Strict regeneration verification: PASS on Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36
+EXIT 0

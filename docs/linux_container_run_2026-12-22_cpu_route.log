@@ -1,0 +1,141 @@
+== git history is complete: git rev-parse --is-shallow-repository
+== pip check: /usr/local/bin/python -m pip check
+No broken requirements found.
+== ruff: /usr/local/bin/python -m ruff check --isolated --no-cache src/mapped_robustness.py src/selection_bounds.py src/round2_support.py src/round2_benchmark.py tools/build_sensitivity.py tools/build_round2.py tools/verify_linux_reports.py tools/reproduce_cpu.py src/reviewer_diagnostics.py tools/count_historical_correspondence.py
+All checks passed!
+== mypy: /usr/local/bin/python -m mypy --follow-imports=silent --ignore-missing-imports --explicit-package-bases --no-sqlite-cache --cache-dir /dev/null src/mapped_robustness.py src/selection_bounds.py src/round2_support.py src/round2_benchmark.py tools/build_sensitivity.py tools/build_round2.py tools/verify_linux_reports.py tools/reproduce_cpu.py src/reviewer_diagnostics.py tools/count_historical_correspondence.py
+Success: no issues found in 10 source files
+== preflight: /usr/local/bin/python tools/preflight.py
+{
+  "python": "3.14.0",
+  "packages": {
+    "torch": "2.11.0+cpu",
+    "transformers": "5.5.3",
+    "datasets": "4.8.4",
+    "scikit-learn": "1.8.0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "tqdm": "4.67.3",
+    "requests": "2.33.1",
+    "biopython": "1.87",
+    "pyfaidx": "0.9.0.4",
+    "pytest": "9.0.3",
+    "accelerate": "1.13.0",
+    "einops": "0.8.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "cuda_available": false,
+  "cuda_device": null,
+  "disk_free_bytes": 1015692185600,
+  "scientific_inputs": {
+    "ctcf_sequences": false,
+    "reference_genome": false,
+    "promoter_tata_train": false,
+    "promoter_tata_test": false,
+    "promoter_no_tata_train": false,
+    "promoter_no_tata_test": false,
+    "splice_sites_donors_train": false,
+    "splice_sites_donors_test": false,
+    "splice_sites_acceptors_train": false,
+    "splice_sites_acceptors_test": false
+  },
+  "pinned_tokenizer_cached": false,
+  "errors": [],
+  "native_head_verified": false,
+  "model_error": null,
+  "scope": "CPU tests use synthetic fixtures; scientific execution requires cached data/model and network for the pinned DNase file"
+}
+== compile: /usr/local/bin/python -m compileall -q src tools
+== audit variant study: /usr/local/bin/python tools/audit_variant_study.py
+{
+  "status": "verified",
+  "scanned": 16,
+  "retained": 0,
+  "decision": "stop",
+  "historical_attempts": 3,
+  "baseline_commit": "fb93ca3e33dd7ebee8424b8ec55c84ac0fdbc625",
+  "confirmation_ready": false,
+  "scope": "offline byte and semantic audit; no model loading, network, new cohort or relaxed controls"
+}
+== audit ADASTRA feasibility: /usr/local/bin/python tools/audit_adastra_feasibility.py
+{
+  "status": "verified",
+  "source_records": 512556,
+  "screened": 4096,
+  "sequence_controls": 0,
+  "confirmation_ready": false
+}
+== audit mapped variant: /usr/local/bin/python tools/audit_mapped_variant.py
+{
+  "status": "verified",
+  "selected": 12288,
+  "scored": 61,
+  "clusters": 60,
+  "raw_logits_checked": false,
+  "native_gate": "failed",
+  "head_search": "not run",
+  "confirmation": "not run"
+}
+== round 2 bundle check: /usr/local/bin/python tools/build_round2.py check --bundle paper/round2
+round2 check passed (support and smoke benchmark recomputed; PDF hash-only)
+== tests (not artifact): /usr/local/bin/python -m pytest -q -m not artifact --basetemp .test-tmp/cpu-d71sa901/unit
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 43%]
+........................................................................ [ 57%]
+........................................................................ [ 72%]
+........................................................................ [ 86%]
+...................................................................      [100%]
+499 passed, 43 deselected in 34.62s
+== query correspondence: /usr/local/bin/python tools/check_query_correspondence.py
+{
+  "example": "Hand-constructed contract example; no learned-mechanism claim",
+  "scope": "Declared nucleotide prediction-task correspondence only",
+  "queries": [
+    {
+      "span": [
+        4,
+        8
+      ],
+      "indices": [
+        2,
+        3,
+        3
+      ],
+      "token_id": 11,
+      "width": 4
+    }
+  ],
+  "accepted_queries": 1,
+  "reference_real_tokens": 2,
+  "rejected": {
+    "motif_or_geometry": 1,
+    "span_or_identity": 0,
+    "target_content": 0,
+    "erased_contrast": 0
+  },
+  "token_counts": [
+    4,
+    5,
+    5
+  ],
+  "full_boundaries_equal": false,
+  "shifted_query_indices": true,
+  "candidate_accounting_complete": true
+}
+== sensitivity report check: /usr/local/bin/python tools/build_sensitivity.py --check
+sensitivity check passed
+sign-flip exceedances (10000 whole-cluster flips; add-one p = (1 + k) / (R + 1); Monte Carlo floor 1/(R + 1) = 0.000100)
+  Case-weighted mean: k=0 of 10000, p=0.000100  [at floor]
+  Equal-cluster mean: k=0 of 10000, p=0.000100  [at floor]
+  Median cluster mean: k=0 of 10000, p=0.000100  [at floor]
+  caveat: valid only if clusters are independent and jointly sign-symmetric about zero, which these data cannot establish; not corrected for multiplicity or selection
+== paper artifacts: /usr/local/bin/python tools/build_paper_artifacts.py
+Public paper artifacts rebuilt; mapped headlines recomputed; original execution receipts retained.
+== tests (artifact): /usr/local/bin/python -m pytest -q -m artifact --basetemp .test-tmp/cpu-d71sa901/artifact
+...........................................                              [100%]
+43 passed, 499 deselected in 19.10s
+EXIT 0
