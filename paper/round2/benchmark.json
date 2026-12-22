@@ -1,0 +1,6510 @@
+{
+  "design_sha256": "88d61f4e58a39f9307e974f50502e85b9db2bcc4f1b3f9d4be49f0921f3e304a",
+  "diagnostics": {
+    "normal_t_calibration": {
+      "coverage_pass": true,
+      "rejection_pass": true,
+      "status": "pass"
+    }
+  },
+  "layouts": [
+    {
+      "id": 0,
+      "name": "archive",
+      "sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "stress": false
+    },
+    {
+      "id": 1,
+      "name": "synthetic_equal_size_stress",
+      "sizes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "stress": true
+    }
+  ],
+  "profile": "full",
+  "rows": [
+    {
+      "bias": 0.00022693230894710713,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9298033851481019,
+          0.9505057791498329
+        ],
+        "rate": 0.941,
+        "successes": 1882
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.00022693230894710713,
+      "mean_interval_width": 0.49278747540705625,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04949422085016707,
+          0.070196614851898
+        ],
+        "rate": 0.059,
+        "successes": 118
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12886011108293713,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00022693230894710713,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.00022693230894710713,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.040827254610808245,
+          0.059900004989600644
+        ],
+        "rate": 0.0495,
+        "successes": 99
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12886011108293713,
+      "sign_flip_draws": 999,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00022693230894710713,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9406443633026171,
+          0.9596264600496927
+        ],
+        "rate": 0.951,
+        "successes": 1902
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.00022693230894710713,
+      "mean_interval_width": 0.5101385428188652,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04037353995030726,
+          0.05935563669738288
+        ],
+        "rate": 0.049,
+        "successes": 98
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12886011108293713,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00033239447707772386,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9406443633026171,
+          0.9596264600496927
+        ],
+        "rate": 0.951,
+        "successes": 1902
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.00033239447707772386,
+      "mean_interval_width": 0.5080005929837453,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04037353995030726,
+          0.05935563669738288
+        ],
+        "rate": 0.049,
+        "successes": 98
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12817508492065297,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.0023559210265040624,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9330459959530119,
+          0.9532516660612355
+        ],
+        "rate": 0.944,
+        "successes": 1888
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24764407897349594,
+      "mean_interval_width": 0.4942234872124,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.47411631815405725,
+          0.5178990182241926
+        ],
+        "rate": 0.496,
+        "successes": 992
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12970046398068613,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0023559210265040624,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24764407897349594,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4551751724430595,
+          0.49891301173187796
+        ],
+        "rate": 0.477,
+        "successes": 954
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12970046398068613,
+      "sign_flip_draws": 999,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0023559210265040624,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9417339082484883,
+          0.9605330810092589
+        ],
+        "rate": 0.952,
+        "successes": 1904
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24764407897349594,
+      "mean_interval_width": 0.5112689655223933,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.45218735524878717,
+          0.4959123312098378
+        ],
+        "rate": 0.474,
+        "successes": 948
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12970046398068613,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0029377899140993805,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9411889997479057,
+          0.9600799065571228
+        ],
+        "rate": 0.9515,
+        "successes": 1903
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24706221008590062,
+      "mean_interval_width": 0.5090889905834852,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.45268526995346203,
+          0.4964124994578817
+        ],
+        "rate": 0.4745,
+        "successes": 949
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12890754977150518,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": 0.001228058272706294,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9254914002053398,
+          0.9468331004708452
+        ],
+        "rate": 0.937,
+        "successes": 1874
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2487719417272937,
+      "mean_interval_width": 0.495254368682278,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.476610924647677,
+          0.5203948264941666
+        ],
+        "rate": 0.4985,
+        "successes": 997
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1299197155100767,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.001228058272706294,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2487719417272937,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.45218735524878717,
+          0.4959123312098378
+        ],
+        "rate": 0.474,
+        "successes": 948
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1299197155100767,
+      "sign_flip_draws": 999,
+      "target": -0.25
+    },
+    {
+      "bias": 0.001228058272706294,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9330459959530119,
+          0.9532516660612355
+        ],
+        "rate": 0.944,
+        "successes": 1888
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2487719417272937,
+      "mean_interval_width": 0.5122538464374997,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.45218735524878717,
+          0.4959123312098378
+        ],
+        "rate": 0.474,
+        "successes": 948
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1299197155100767,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.0015873082126621597,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9319642649870394,
+          0.9523372311217704
+        ],
+        "rate": 0.943,
+        "successes": 1886
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.24841269178733785,
+      "mean_interval_width": 0.5101350690477456,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4576656229232075,
+          0.5014129760153236
+        ],
+        "rate": 0.4795,
+        "successes": 959
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1289468408651125,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.0029286509872368965,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9319642649870394,
+          0.9523372311217704
+        ],
+        "rate": 0.943,
+        "successes": 1886
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.5029286509872369,
+      "mean_interval_width": 0.4958978916401984,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9671932285868021,
+          0.9809855764960074
+        ],
+        "rate": 0.975,
+        "successes": 1950
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1269654712982516,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0029286509872368965,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.5029286509872369,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.964376888484893,
+          0.978811501834323
+        ],
+        "rate": 0.9725,
+        "successes": 1945
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1269654712982516,
+      "sign_flip_draws": 999,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0029286509872368965,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9406443633026171,
+          0.9596264600496927
+        ],
+        "rate": 0.951,
+        "successes": 1902
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.5029286509872369,
+      "mean_interval_width": 0.5124512328371398,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9632547404683076,
+          0.9779374839454709
+        ],
+        "rate": 0.9715,
+        "successes": 1943
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1269654712982516,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0028152423285736487,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9422790928066445,
+          0.9609859794038216
+        ],
+        "rate": 0.9525,
+        "successes": 1905
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.5028152423285737,
+      "mean_interval_width": 0.5104172120354236,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.964376888484893,
+          0.978811501834323
+        ],
+        "rate": 0.9725,
+        "successes": 1945
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12660056925051058,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 3.7195087651407554e-05,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9362966169363569,
+          0.9559895427942029
+        ],
+        "rate": 0.947,
+        "successes": 1894
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.49996280491234857,
+      "mean_interval_width": 0.49425610509669277,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9728813608112625,
+          0.9852782737987344
+        ],
+        "rate": 0.98,
+        "successes": 1960
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12465403436630661,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 3.7195087651407554e-05,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.49996280491234857,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9677585183176651,
+          0.9814183697178633
+        ],
+        "rate": 0.9755,
+        "successes": 1951
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12465403436630661,
+      "sign_flip_draws": 999,
+      "target": -0.5
+    },
+    {
+      "bias": 3.7195087651407554e-05,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9411889997479057,
+          0.9600799065571228
+        ],
+        "rate": 0.9515,
+        "successes": 1903
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.49996280491234857,
+      "mean_interval_width": 0.5112875952126483,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9688912783026569,
+          0.9822817756383091
+        ],
+        "rate": 0.9765,
+        "successes": 1953
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12465403436630661,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 6.417515134919582e-05,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9406443633026171,
+          0.9596264600496927
+        ],
+        "rate": 0.951,
+        "successes": 1902
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.4999358248486508,
+      "mean_interval_width": 0.5088798750021202,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9723087105210271,
+          0.9848528411362514
+        ],
+        "rate": 0.9795,
+        "successes": 1959
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12456060456887116,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.0007943361233469993,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9362966169363569,
+          0.9559895427942029
+        ],
+        "rate": 0.947,
+        "successes": 1894
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.0007943361233469993,
+      "mean_interval_width": 0.4975360281503354,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04401045720579706,
+          0.06370338306364304
+        ],
+        "rate": 0.053,
+        "successes": 106
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.1295294155879342,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.0007943361233469993,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.0007943361233469993,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.03901402059617837,
+          0.05772090719335553
+        ],
+        "rate": 0.0475,
+        "successes": 95
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.1295294155879342,
+      "sign_flip_draws": 999,
+      "target": 0.0
+    },
+    {
+      "bias": 0.0007943361233469993,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9439163444279334,
+          0.9623429766406889
+        ],
+        "rate": 0.954,
+        "successes": 1908
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.0007943361233469993,
+      "mean_interval_width": 0.515004223583461,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.03765702335931109,
+          0.05608365557206656
+        ],
+        "rate": 0.046,
+        "successes": 92
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.1295294155879342,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.0006496388566136344,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9395558910656041,
+          0.9587187663812682
+        ],
+        "rate": 0.95,
+        "successes": 1900
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.0006496388566136344,
+      "mean_interval_width": 0.5112521202871706,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04128123361873174,
+          0.0604441089343959
+        ],
+        "rate": 0.05,
+        "successes": 100
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.1299539021345996,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.0031077325936342075,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9368392097083899,
+          0.9564450329748887
+        ],
+        "rate": 0.9475,
+        "successes": 1895
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24689226740636577,
+      "mean_interval_width": 0.49770486958596327,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.47062478687792897,
+          0.5144039688312897
+        ],
+        "rate": 0.4925,
+        "successes": 985
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12841913712696834,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0031077325936342075,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24689226740636577,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.44223367331256824,
+          0.48590435409168187
+        ],
+        "rate": 0.464,
+        "successes": 928
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12841913712696834,
+      "sign_flip_draws": 999,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0031077325936342075,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9433703066271119,
+          0.9618909314887917
+        ],
+        "rate": 0.9535,
+        "successes": 1907
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24689226740636577,
+      "mean_interval_width": 0.515326718413941,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.44472126939809276,
+          0.4884071727697511
+        ],
+        "rate": 0.4665,
+        "successes": 933
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12841913712696834,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.00328574718370286,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9428245575283534,
+          0.9614385976348314
+        ],
+        "rate": 0.953,
+        "successes": 1906
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24671425281629714,
+      "mean_interval_width": 0.511415542596276,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.44422370616739953,
+          0.48790665304772557
+        ],
+        "rate": 0.466,
+        "successes": 932
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12895261687988793,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": 0.007062944904226181,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9260297152353917,
+          0.9472928683935119
+        ],
+        "rate": 0.9375,
+        "successes": 1875
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.24293705509577382,
+      "mean_interval_width": 0.4966414470095325,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.45866195647115976,
+          0.502412808372809
+        ],
+        "rate": 0.4805,
+        "successes": 961
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12958652933088696,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.007062944904226181,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.24293705509577382,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4367629006371017,
+          0.48039621428724216
+        ],
+        "rate": 0.4585,
+        "successes": 917
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12958652933088696,
+      "sign_flip_draws": 999,
+      "target": -0.25
+    },
+    {
+      "bias": 0.007062944904226181,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9373820458455553,
+          0.956900279790442
+        ],
+        "rate": 0.948,
+        "successes": 1896
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.24293705509577382,
+      "mean_interval_width": 0.513436577365384,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.42831332749237255,
+          0.4718783772357527
+        ],
+        "rate": 0.45,
+        "successes": 900
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12958652933088696,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.007537783594355327,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9384684614587503,
+          0.9578100300826845
+        ],
+        "rate": 0.949,
+        "successes": 1898
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.24246221640564466,
+      "mean_interval_width": 0.5096420945843484,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4357685014943605,
+          0.47939444752454585
+        ],
+        "rate": 0.4575,
+        "successes": 915
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12975163521765984,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.0018415480542708306,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9298033851481019,
+          0.9505057791498329
+        ],
+        "rate": 0.941,
+        "successes": 1882
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.49815845194572916,
+      "mean_interval_width": 0.4973496931029713,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9688912783026569,
+          0.9822817756383091
+        ],
+        "rate": 0.9765,
+        "successes": 1953
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1293908409479894,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0018415480542708306,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.49815845194572916,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9626945430771895,
+          0.97749959838387
+        ],
+        "rate": 0.971,
+        "successes": 1942
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1293908409479894,
+      "sign_flip_draws": 999,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0018415480542708306,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9390120477558316,
+          0.958264526738322
+        ],
+        "rate": 0.9495,
+        "successes": 1899
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.49815845194572916,
+      "mean_interval_width": 0.5148192099022131,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.964376888484893,
+          0.978811501834323
+        ],
+        "rate": 0.9725,
+        "successes": 1945
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1293908409479894,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0021251985967417285,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9298033851481019,
+          0.9505057791498329
+        ],
+        "rate": 0.941,
+        "successes": 1882
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.4978748014032583,
+      "mean_interval_width": 0.5109941848791223,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9638155173143411,
+          0.9783747900521559
+        ],
+        "rate": 0.972,
+        "successes": 1944
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13110021597697166,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0011044582869938922,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9206548165175205,
+          0.9426869375841956
+        ],
+        "rate": 0.9325,
+        "successes": 1865
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.5011044582869939,
+      "mean_interval_width": 0.49643688004356,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9666286379543997,
+          0.9805520841756913
+        ],
+        "rate": 0.9745,
+        "successes": 1949
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1321224150703005,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.0011044582869938922,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.5011044582869939,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9621349108960856,
+          0.9770611476122554
+        ],
+        "rate": 0.9705,
+        "successes": 1941
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1321224150703005,
+      "sign_flip_draws": 999,
+      "target": -0.5
+    },
+    {
+      "bias": -0.0011044582869938922,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9303432888168623,
+          0.9509639584337912
+        ],
+        "rate": 0.9415,
+        "successes": 1883
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.5011044582869939,
+      "mean_interval_width": 0.5134386778894087,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9610172880930726,
+          0.9761826045098309
+        ],
+        "rate": 0.9695,
+        "successes": 1939
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1321224150703005,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.0013700082154732374,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9287241955068138,
+          0.9495888028856835
+        ],
+        "rate": 0.94,
+        "successes": 1880
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.5013700082154733,
+      "mean_interval_width": 0.5093718826462652,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9621349108960856,
+          0.9770611476122554
+        ],
+        "rate": 0.9705,
+        "successes": 1941
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13274654214053308,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.00016295136080996108,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9292636881836284,
+          0.9500473931615877
+        ],
+        "rate": 0.9405,
+        "successes": 1881
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.00016295136080996108,
+      "mean_interval_width": 0.4928213749390291,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04995260683841223,
+          0.07073631181637158
+        ],
+        "rate": 0.0595,
+        "successes": 119
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12815779368208413,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00016295136080996108,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.00016295136080996108,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04401045720579706,
+          0.06370338306364304
+        ],
+        "rate": 0.053,
+        "successes": 106
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12815779368208413,
+      "sign_flip_draws": 999,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00016295136080996108,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9368392097083899,
+          0.9564450329748887
+        ],
+        "rate": 0.9475,
+        "successes": 1895
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.00016295136080996108,
+      "mean_interval_width": 0.5101541169081273,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04355496702511128,
+          0.06316079029161008
+        ],
+        "rate": 0.0525,
+        "successes": 105
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12815779368208413,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00043477977033390045,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9368392097083899,
+          0.9564450329748887
+        ],
+        "rate": 0.9475,
+        "successes": 1895
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": 0.00043477977033390045,
+      "mean_interval_width": 0.5063675344618661,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.04355496702511128,
+          0.06316079029161008
+        ],
+        "rate": 0.0525,
+        "successes": 105
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12859965794812472,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.00382262800009406,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9174382310555769,
+          0.9399150253298267
+        ],
+        "rate": 0.9295,
+        "successes": 1859
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24617737199990591,
+      "mean_interval_width": 0.4903183488536563,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.49708730829965053,
+          0.5408398439036619
+        ],
+        "rate": 0.519,
+        "successes": 1038
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12917059394844302,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.00382262800009406,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24617737199990591,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4467117422548022,
+          0.49040903172391664
+        ],
+        "rate": 0.4685,
+        "successes": 937
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12917059394844302,
+      "sign_flip_draws": 999,
+      "target": 0.25
+    },
+    {
+      "bias": -0.00382262800009406,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9249532738540492,
+          0.9463731438694168
+        ],
+        "rate": 0.9365,
+        "successes": 1873
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24617737199990591,
+      "mean_interval_width": 0.5071764143346071,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.445218854626545,
+          0.4889076704940176
+        ],
+        "rate": 0.467,
+        "successes": 934
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12917059394844302,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0041665877692102305,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9211915043498484,
+          0.9431483327045866
+        ],
+        "rate": 0.933,
+        "successes": 1866
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.24583341223078975,
+      "mean_interval_width": 0.5032264945451776,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.45218735524878717,
+          0.4959123312098378
+        ],
+        "rate": 0.474,
+        "successes": 948
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12901231334382737,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0028668786718855075,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9211915043498484,
+          0.9431483327045866
+        ],
+        "rate": 0.933,
+        "successes": 1866
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2528668786718855,
+      "mean_interval_width": 0.4907725224359047,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.48909215158945685,
+          0.5328656733703556
+        ],
+        "rate": 0.511,
+        "successes": 1022
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12867835361264499,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.0028668786718855075,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2528668786718855,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4915900364167016,
+          0.5353582033067044
+        ],
+        "rate": 0.5135,
+        "successes": 1027
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12867835361264499,
+      "sign_flip_draws": 999,
+      "target": -0.25
+    },
+    {
+      "bias": -0.0028668786718855075,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9303432888168623,
+          0.9509639584337912
+        ],
+        "rate": 0.9415,
+        "successes": 1883
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2528668786718855,
+      "mean_interval_width": 0.508109779702337,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4900912399118564,
+          0.5338627509533935
+        ],
+        "rate": 0.512,
+        "successes": 1024
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12867835361264499,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.002977489833390207,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9271069197684697,
+          0.9482118297658714
+        ],
+        "rate": 0.9385,
+        "successes": 1877
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.25297748983339025,
+      "mean_interval_width": 0.5041530631286596,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4910904157100915,
+          0.534859741060596
+        ],
+        "rate": 0.513,
+        "successes": 1026
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12947155732406027,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.0015377575879364203,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9244153341233007,
+          0.9459130006474469
+        ],
+        "rate": 0.936,
+        "successes": 1872
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.5015377575879364,
+      "mean_interval_width": 0.493417318393907,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9840010980925269,
+          0.9931221126191265
+        ],
+        "rate": 0.9895,
+        "successes": 1979
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12875351319527886,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0015377575879364203,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.5015377575879364,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9804292069930002,
+          0.9907055060023408
+        ],
+        "rate": 0.9865,
+        "successes": 1973
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12875351319527886,
+      "sign_flip_draws": 999,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0015377575879364203,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9314237261895166,
+          0.9518796869665744
+        ],
+        "rate": 0.9425,
+        "successes": 1885
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.5015377575879364,
+      "mean_interval_width": 0.51103313464154,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9798404131888422,
+          0.9902962168537798
+        ],
+        "rate": 0.986,
+        "successes": 1972
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12875351319527886,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.001396488023485977,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9303432888168623,
+          0.9509639584337912
+        ],
+        "rate": 0.9415,
+        "successes": 1883
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.501396488023486,
+      "mean_interval_width": 0.5068770972684253,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9804292069930002,
+          0.9907055060023408
+        ],
+        "rate": 0.9865,
+        "successes": 1973
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12929356231278913,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0013048345855868862,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9174382310555769,
+          0.9399150253298267
+        ],
+        "rate": 0.9295,
+        "successes": 1859
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.4986951654144131,
+      "mean_interval_width": 0.49343290107609006,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9228026146574697,
+          0.9445314712551214
+        ],
+        "rate": 0.9345,
+        "successes": 1869
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1324293640225036,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.0013048345855868862,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.4986951654144131,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9211915043498484,
+          0.9431483327045866
+        ],
+        "rate": 0.933,
+        "successes": 1866
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1324293640225036,
+      "sign_flip_draws": 999,
+      "target": -0.5
+    },
+    {
+      "bias": 0.0013048345855868862,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9281849047504186,
+          0.94913001068936
+        ],
+        "rate": 0.9395,
+        "successes": 1879
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.4986951654144131,
+      "mean_interval_width": 0.5111217208194375,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9217283654429757,
+          0.9436095545641779
+        ],
+        "rate": 0.9335,
+        "successes": 1867
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1324293640225036,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.0014060540175333037,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9281849047504186,
+          0.94913001068936
+        ],
+        "rate": 0.9395,
+        "successes": 1879
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.4985939459824667,
+      "mean_interval_width": 0.5073300247570156,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9195819535860573,
+          0.9417636346102213
+        ],
+        "rate": 0.9315,
+        "successes": 1863
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13299681042527195,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.011102908785954373,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3476292294659334,
+          0.389874953969036
+        ],
+        "rate": 0.3685,
+        "successes": 737
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": -0.011102908785954373,
+      "mean_interval_width": 0.49779121964681916,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6101250460309638,
+          0.6523707705340666
+        ],
+        "rate": 0.6315,
+        "successes": 1263
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.50911008594547,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.011102908785954373,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": -0.011102908785954373,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.599020956423249,
+          0.6415170351819691
+        ],
+        "rate": 0.6205,
+        "successes": 1241
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.50911008594547,
+      "sign_flip_draws": 999,
+      "target": 0.0
+    },
+    {
+      "bias": -0.011102908785954373,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3604576198164759,
+          0.40299672038918094
+        ],
+        "rate": 0.3815,
+        "successes": 763
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": -0.011102908785954373,
+      "mean_interval_width": 0.5146416245559178,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5970032796108191,
+          0.639542380183524
+        ],
+        "rate": 0.6185,
+        "successes": 1237
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.50911008594547,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.01036226019653489,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3555216996238141,
+          0.39795181105465527
+        ],
+        "rate": 0.3765,
+        "successes": 753
+      },
+      "effect_id": 0,
+      "layout_id": 0,
+      "mean_estimate": -0.01036226019653489,
+      "mean_interval_width": 0.5107609260289778,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6020481889453447,
+          0.6444783003761859
+        ],
+        "rate": 0.6235,
+        "successes": 1247
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.5095946895900152,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.013405163190319872,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3303862849386506,
+          0.3721849951511627
+        ],
+        "rate": 0.351,
+        "successes": 702
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.23659483680968013,
+      "mean_interval_width": 0.49675057556302343,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6653193844482485,
+          0.7059674739631255
+        ],
+        "rate": 0.686,
+        "successes": 1372
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5251036941073465,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.013405163190319872,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.23659483680968013,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6551688639842418,
+          0.6961563353727572
+        ],
+        "rate": 0.676,
+        "successes": 1352
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5251036941073465,
+      "sign_flip_draws": 999,
+      "target": 0.25
+    },
+    {
+      "bias": -0.013405163190319872,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.33974298711042866,
+          0.38179186908104085
+        ],
+        "rate": 0.3605,
+        "successes": 721
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.23659483680968013,
+      "mean_interval_width": 0.5140850503964266,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6551688639842418,
+          0.6961563353727572
+        ],
+        "rate": 0.676,
+        "successes": 1352
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5251036941073465,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.012862901313668346,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3426995927518158,
+          0.3848237611559662
+        ],
+        "rate": 0.3635,
+        "successes": 727
+      },
+      "effect_id": 1,
+      "layout_id": 0,
+      "mean_estimate": 0.23713709868633165,
+      "mean_interval_width": 0.5102689147734266,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6566907564469646,
+          0.6976286917681906
+        ],
+        "rate": 0.6775,
+        "successes": 1355
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5252775475251811,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": 0.007581610246034605,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3614450903394054,
+          0.4040054157716889
+        ],
+        "rate": 0.3825,
+        "successes": 765
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2424183897539654,
+      "mean_interval_width": 0.49730244145330016,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6622730939141669,
+          0.7030252667808946
+        ],
+        "rate": 0.683,
+        "successes": 1366
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5157488634501444,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.007581610246034605,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2424183897539654,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6500976155757402,
+          0.6912467542540713
+        ],
+        "rate": 0.671,
+        "successes": 1342
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5157488634501444,
+      "sign_flip_draws": 999,
+      "target": -0.25
+    },
+    {
+      "bias": 0.007581610246034605,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.36885414285349183,
+          0.41156760754838373
+        ],
+        "rate": 0.39,
+        "successes": 780
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.2424183897539654,
+      "mean_interval_width": 0.5146363467892777,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6516187123098238,
+          0.692719906378144
+        ],
+        "rate": 0.6725,
+        "successes": 1345
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5157488634501444,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.008339721594117411,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3693482685863703,
+          0.412071564768224
+        ],
+        "rate": 0.3905,
+        "successes": 781
+      },
+      "effect_id": 2,
+      "layout_id": 0,
+      "mean_estimate": -0.24166027840588258,
+      "mean_interval_width": 0.5106716131670964,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6551688639842418,
+          0.6961563353727572
+        ],
+        "rate": 0.676,
+        "successes": 1352
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5160539730500293,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.004395955602169949,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.34516410573985135,
+          0.3873496629315243
+        ],
+        "rate": 0.366,
+        "successes": 732
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.49560404439783,
+      "mean_interval_width": 0.4980684844909242,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.729020803926846,
+          0.7670264235743713
+        ],
+        "rate": 0.7485,
+        "successes": 1497
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5102841020873797,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.004395955602169949,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.49560404439783,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7193072712144236,
+          0.7577763801851375
+        ],
+        "rate": 0.739,
+        "successes": 1478
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5102841020873797,
+      "sign_flip_draws": 999,
+      "target": 0.5
+    },
+    {
+      "bias": -0.004395955602169949,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3599639202839601,
+          0.40249233696897796
+        ],
+        "rate": 0.381,
+        "successes": 762
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.49560404439783,
+      "mean_interval_width": 0.514469747665487,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7198182161636315,
+          0.7582635181886483
+        ],
+        "rate": 0.7395,
+        "successes": 1479
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5102841020873797,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.004067790789896399,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3594702445946584,
+          0.40198792970556096
+        ],
+        "rate": 0.3805,
+        "successes": 761
+      },
+      "effect_id": 3,
+      "layout_id": 0,
+      "mean_estimate": 0.49593220921010356,
+      "mean_interval_width": 0.5105296601925787,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7213512449052788,
+          0.7597247383051573
+        ],
+        "rate": 0.741,
+        "successes": 1482
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5103449905310046,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.011318363308541916,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.35650869218456266,
+          0.3989609843993442
+        ],
+        "rate": 0.3775,
+        "successes": 755
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.5113183633085419,
+      "mean_interval_width": 0.4968750118832587,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7582357476918171,
+          0.7947022081143686
+        ],
+        "rate": 0.777,
+        "successes": 1554
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5292319107174637,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.011318363308541916,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.5113183633085419,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7515624295814481,
+          0.7884004478393939
+        ],
+        "rate": 0.7705,
+        "successes": 1541
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5292319107174637,
+      "sign_flip_draws": 999,
+      "target": -0.5
+    },
+    {
+      "bias": -0.011318363308541916,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3673719069282892,
+          0.4100555946154301
+        ],
+        "rate": 0.3885,
+        "successes": 777
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.5113183633085419,
+      "mean_interval_width": 0.5135866080539506,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7520755392260747,
+          0.7888854211474863
+        ],
+        "rate": 0.771,
+        "successes": 1542
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5292319107174637,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.012133725747555524,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3594702445946584,
+          0.40198792970556096
+        ],
+        "rate": 0.3805,
+        "successes": 761
+      },
+      "effect_id": 4,
+      "layout_id": 0,
+      "mean_estimate": -0.5121337257475556,
+      "mean_interval_width": 0.5095296800552925,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7541283463671337,
+          0.7908249458173021
+        ],
+        "rate": 0.773,
+        "successes": 1546
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5293975318397165,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.00029740323468544806,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9185097628647387,
+          0.9408396594261024
+        ],
+        "rate": 0.9305,
+        "successes": 1861
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.00029740323468544806,
+      "mean_interval_width": 0.48317000019581813,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.059160340573897574,
+          0.08149023713526121
+        ],
+        "rate": 0.0695,
+        "successes": 139
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12941030066836795,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00029740323468544806,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.00029740323468544806,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.040827254610808245,
+          0.059900004989600644
+        ],
+        "rate": 0.0495,
+        "successes": 99
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12941030066836795,
+      "sign_flip_draws": 999,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00029740323468544806,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9422790928066445,
+          0.9609859794038216
+        ],
+        "rate": 0.9525,
+        "successes": 1905
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.00029740323468544806,
+      "mean_interval_width": 0.5333859124341936,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.03901402059617837,
+          0.05772090719335553
+        ],
+        "rate": 0.0475,
+        "successes": 95
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12941030066836795,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.00029740323468544806,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9477470814477515,
+          0.965498820289902
+        ],
+        "rate": 0.9575,
+        "successes": 1915
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.00029740323468544806,
+      "mean_interval_width": 0.5144170353162419,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.03450117971009799,
+          0.05225291855224844
+        ],
+        "rate": 0.0425,
+        "successes": 85
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.12941030066836795,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.00011368140916021164,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9195819535860573,
+          0.9417636346102213
+        ],
+        "rate": 0.9315,
+        "successes": 1863
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.2498863185908398,
+      "mean_interval_width": 0.4851956061342922,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5050880711062287,
+          0.5488084083405838
+        ],
+        "rate": 0.527,
+        "successes": 1054
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12737742969330648,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.00011368140916021164,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.2498863185908398,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4273196809003545,
+          0.4708758579223333
+        ],
+        "rate": 0.449,
+        "successes": 898
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12737742969330648,
+      "sign_flip_draws": 999,
+      "target": 0.25
+    },
+    {
+      "bias": -0.00011368140916021164,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9455562350551854,
+          0.9636973348715931
+        ],
+        "rate": 0.9555,
+        "successes": 1911
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.2498863185908398,
+      "mean_interval_width": 0.5350535271027147,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.42831332749237255,
+          0.4718783772357527
+        ],
+        "rate": 0.45,
+        "successes": 900
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12737742969330648,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.00011368140916021386,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9455562350551854,
+          0.9636973348715931
+        ],
+        "rate": 0.9555,
+        "successes": 1911
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.2498863185908398,
+      "mean_interval_width": 0.5152800406176463,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4511915916594162,
+          0.4949119288937713
+        ],
+        "rate": 0.473,
+        "successes": 946
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.12737742969330648,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.003949990296740991,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.904094913280437,
+          0.9283062692869981
+        ],
+        "rate": 0.917,
+        "successes": 1834
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.25394999029674103,
+      "mean_interval_width": 0.4855411923081068,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.501086988268122,
+          0.5448248275569404
+        ],
+        "rate": 0.523,
+        "successes": 1046
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13140919497849113,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.003949990296740991,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.25394999029674103,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.42582937749144806,
+          0.46937191247308346
+        ],
+        "rate": 0.4475,
+        "successes": 895
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13140919497849113,
+      "sign_flip_draws": 999,
+      "target": -0.25
+    },
+    {
+      "bias": -0.003949990296740991,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9352121487009426,
+          0.9550778451241797
+        ],
+        "rate": 0.946,
+        "successes": 1892
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.25394999029674103,
+      "mean_interval_width": 0.5354068779428499,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.42582937749144806,
+          0.46937191247308346
+        ],
+        "rate": 0.4475,
+        "successes": 895
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13140919497849113,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.003949990296740989,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9319642649870394,
+          0.9523372311217704
+        ],
+        "rate": 0.943,
+        "successes": 1886
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.25394999029674103,
+      "mean_interval_width": 0.514864044966664,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.45467714809372733,
+          0.4984129531284914
+        ],
+        "rate": 0.4765,
+        "successes": 953
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13140919497849113,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.0019795267463553813,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9019679515692871,
+          0.926440899187273
+        ],
+        "rate": 0.915,
+        "successes": 1830
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.5019795267463554,
+      "mean_interval_width": 0.48361860734576273,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9565669231288751,
+          0.9726483058522783
+        ],
+        "rate": 0.9655,
+        "successes": 1931
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13392375201780554,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0019795267463553813,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.5019795267463554,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9439163444279334,
+          0.9623429766406889
+        ],
+        "rate": 0.954,
+        "successes": 1908
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13392375201780554,
+      "sign_flip_draws": 999,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0019795267463553813,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9319642649870394,
+          0.9523372311217704
+        ],
+        "rate": 0.943,
+        "successes": 1886
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.5019795267463554,
+      "mean_interval_width": 0.5332876775914122,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9461034732959137,
+          0.9641481795835833
+        ],
+        "rate": 0.956,
+        "successes": 1912
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13392375201780554,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0019795267463553795,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9319642649870394,
+          0.9523372311217704
+        ],
+        "rate": 0.943,
+        "successes": 1886
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.5019795267463554,
+      "mean_interval_width": 0.5151946384414495,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.95545893930598,
+          0.971760123769736
+        ],
+        "rate": 0.9645,
+        "successes": 1929
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.13392375201780554,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0010999131904080386,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9099549326082559,
+          0.9334251624390852
+        ],
+        "rate": 0.9225,
+        "successes": 1845
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.501099913190408,
+      "mean_interval_width": 0.48561705086686435,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9565669231288751,
+          0.9726483058522783
+        ],
+        "rate": 0.9655,
+        "successes": 1931
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1306957880154391,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.0010999131904080386,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.501099913190408,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9384684614587503,
+          0.9578100300826845
+        ],
+        "rate": 0.949,
+        "successes": 1898
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1306957880154391,
+      "sign_flip_draws": 999,
+      "target": -0.5
+    },
+    {
+      "bias": -0.0010999131904080386,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9319642649870394,
+          0.9523372311217704
+        ],
+        "rate": 0.943,
+        "successes": 1886
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.501099913190408,
+      "mean_interval_width": 0.5343590753427896,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9395558910656041,
+          0.9587187663812682
+        ],
+        "rate": 0.95,
+        "successes": 1900
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1306957880154391,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.0010999131904080356,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9341286162883299,
+          0.9541652116313549
+        ],
+        "rate": 0.945,
+        "successes": 1890
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.501099913190408,
+      "mean_interval_width": 0.5148117565738464,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 0,
+        "name": "normal_independent",
+        "residual_effect": "normal",
+        "rho": 0.0,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 0,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9576766713572294,
+          0.9735347235293615
+        ],
+        "rate": 0.9665,
+        "successes": 1933
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1306957880154391,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.005318566050258643,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9158321408445089,
+          0.9385268666827387
+        ],
+        "rate": 0.928,
+        "successes": 1856
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": -0.005318566050258643,
+      "mean_interval_width": 0.7469143814516171,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.061473133317261355,
+          0.08416785915549115
+        ],
+        "rate": 0.072,
+        "successes": 144
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.20126385487323248,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.005318566050258643,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": -0.005318566050258643,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.03765702335931109,
+          0.05608365557206656
+        ],
+        "rate": 0.046,
+        "successes": 92
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.20126385487323248,
+      "sign_flip_draws": 999,
+      "target": 0.0
+    },
+    {
+      "bias": -0.005318566050258643,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9444626753715425,
+          0.9627947286497985
+        ],
+        "rate": 0.9545,
+        "successes": 1909
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": -0.005318566050258643,
+      "mean_interval_width": 0.8242033286912454,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.03720527135020145,
+          0.05553732462845745
+        ],
+        "rate": 0.0455,
+        "successes": 91
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.20126385487323248,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.005318566050258642,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7618317079481217,
+          0.7980928285270953
+        ],
+        "rate": 0.7805,
+        "successes": 1561
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": -0.005318566050258642,
+      "mean_interval_width": 0.5052457413148437,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.20190717147290457,
+          0.23816829205187826
+        ],
+        "rate": 0.2195,
+        "successes": 439
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.20126385487323248,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.007526760654567855,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9152970932700819,
+          0.9380638313044467
+        ],
+        "rate": 0.9275,
+        "successes": 1855
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.24247323934543213,
+      "mean_interval_width": 0.7433348126646392,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.23930127713475113,
+          0.27762657374937527
+        ],
+        "rate": 0.258,
+        "successes": 516
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19584679962828216,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.007526760654567855,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.24247323934543213,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.18401744505181178,
+          0.21912894922237747
+        ],
+        "rate": 0.201,
+        "successes": 402
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19584679962828216,
+      "sign_flip_draws": 999,
+      "target": 0.25
+    },
+    {
+      "bias": -0.007526760654567855,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9461034732959137,
+          0.9641481795835833
+        ],
+        "rate": 0.956,
+        "successes": 1912
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.24247323934543213,
+      "mean_interval_width": 0.8190338072703585,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.18739771047635959,
+          0.22273526446686084
+        ],
+        "rate": 0.2045,
+        "successes": 409
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19584679962828216,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0075267606545678534,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7731457240372476,
+          0.8087366373977819
+        ],
+        "rate": 0.7915,
+        "successes": 1583
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.24247323934543213,
+      "mean_interval_width": 0.5026099631174425,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4656387430577313,
+          0.5094091831243
+        ],
+        "rate": 0.4875,
+        "successes": 975
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19584679962828216,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.007157494194443876,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.8982505492332389,
+          0.9231717208542898
+        ],
+        "rate": 0.9115,
+        "successes": 1823
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.2571574941944439,
+      "mean_interval_width": 0.7471066152060934,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.27933639462131776,
+          0.3194342583857458
+        ],
+        "rate": 0.299,
+        "successes": 598
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20413681870496636,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.007157494194443876,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.2571574941944439,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.22082092237035653,
+          0.2581797763104574
+        ],
+        "rate": 0.239,
+        "successes": 478
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20413681870496636,
+      "sign_flip_draws": 999,
+      "target": -0.25
+    },
+    {
+      "bias": -0.007157494194443876,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9292636881836284,
+          0.9500473931615877
+        ],
+        "rate": 0.9405,
+        "successes": 1881
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.2571574941944439,
+      "mean_interval_width": 0.822600304505043,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.21936405871751052,
+          0.2566423911051472
+        ],
+        "rate": 0.2375,
+        "successes": 475
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20413681870496636,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.0071574941944438746,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7515624295814481,
+          0.7884004478393939
+        ],
+        "rate": 0.7705,
+        "successes": 1541
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.2571574941944439,
+      "mean_interval_width": 0.5047875532268189,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5030873542295227,
+          0.5468167934064148
+        ],
+        "rate": 0.525,
+        "successes": 1050
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20413681870496633,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.0027725146860291964,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9131584426965994,
+          0.9362101500670542
+        ],
+        "rate": 0.9255,
+        "successes": 1851
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.5027725146860292,
+      "mean_interval_width": 0.7486055418165345,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7009342652422059,
+          0.7402183998594802
+        ],
+        "rate": 0.721,
+        "successes": 1442
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19888830491693874,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0027725146860291964,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.5027725146860292,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6435089234871773,
+          0.6848603679572906
+        ],
+        "rate": 0.6645,
+        "successes": 1329
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19888830491693874,
+      "sign_flip_draws": 999,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0027725146860291964,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9325050206793213,
+          0.9527945583822073
+        ],
+        "rate": 0.9435,
+        "successes": 1887
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.5027725146860292,
+      "mean_interval_width": 0.8247941885491532,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6485767557412889,
+          0.6897733652303664
+        ],
+        "rate": 0.6695,
+        "successes": 1339
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19888830491693874,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.002772514686029195,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7726310318046226,
+          0.8082532466776882
+        ],
+        "rate": 0.791,
+        "successes": 1582
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.5027725146860292,
+      "mean_interval_width": 0.505509935015257,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.8760586499397343,
+          0.903444136133607
+        ],
+        "rate": 0.8905,
+        "successes": 1781
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1988883049169387,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.007905268576678027,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9185097628647387,
+          0.9408396594261024
+        ],
+        "rate": 0.9305,
+        "successes": 1861
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.49209473142332194,
+      "mean_interval_width": 0.7486876968027352,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.705523746028404,
+          0.7446116656477509
+        ],
+        "rate": 0.7255,
+        "successes": 1451
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19503282156347473,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.007905268576678027,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.49209473142332194,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6217464611040721,
+          0.6637052633734896
+        ],
+        "rate": 0.643,
+        "successes": 1286
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19503282156347473,
+      "sign_flip_draws": 999,
+      "target": -0.5
+    },
+    {
+      "bias": 0.007905268576678027,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9411889997479057,
+          0.9600799065571228
+        ],
+        "rate": 0.9515,
+        "successes": 1903
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.49209473142332194,
+      "mean_interval_width": 0.8249815627925509,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6303446296905924,
+          0.672074504983188
+        ],
+        "rate": 0.6515,
+        "successes": 1303
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19503282156347473,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.007905268576678027,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.786542328328027,
+          0.82129018987769
+        ],
+        "rate": 0.8045,
+        "successes": 1609
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.49209473142332194,
+      "mean_interval_width": 0.5056557280659466,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 1,
+        "name": "normal_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": false
+      },
+      "regime_id": 1,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.8797451436838335,
+          0.9067442230585392
+        ],
+        "rate": 0.894,
+        "successes": 1788
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.19503282156347473,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.0006736597143212015,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9009052255315119,
+          0.9255074593196108
+        ],
+        "rate": 0.914,
+        "successes": 1828
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.0006736597143212015,
+      "mean_interval_width": 0.7336906790149156,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.07449254068038921,
+          0.09909477446848819
+        ],
+        "rate": 0.086,
+        "successes": 172
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.19853856803768374,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.0006736597143212015,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.0006736597143212015,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.05685166729541342,
+          0.07880849565015163
+        ],
+        "rate": 0.067,
+        "successes": 134
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.19853856803768374,
+      "sign_flip_draws": 999,
+      "target": 0.0
+    },
+    {
+      "bias": 0.0006736597143212015,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9233400064867132,
+          0.9449921623785968
+        ],
+        "rate": 0.935,
+        "successes": 1870
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.0006736597143212015,
+      "mean_interval_width": 0.811326025504216,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.055007837621403224,
+          0.07665999351328683
+        ],
+        "rate": 0.065,
+        "successes": 130
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.19853856803768374,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.0006736597143212007,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7649154586282094,
+          0.8009975755633201
+        ],
+        "rate": 0.7835,
+        "successes": 1567
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.0006736597143212007,
+      "mean_interval_width": 0.5009041560668622,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.19900242443667987,
+          0.23508454137179047
+        ],
+        "rate": 0.2165,
+        "successes": 433
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.19853856803768374,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.003538830436251228,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.8913619885095446,
+          0.9170852031926405
+        ],
+        "rate": 0.905,
+        "successes": 1810
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.2464611695637488,
+      "mean_interval_width": 0.7295939060902044,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.24514712228916352,
+          0.28375772402758787
+        ],
+        "rate": 0.264,
+        "successes": 528
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20136001964526468,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.003538830436251228,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.2464611695637488,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.1580142296987531,
+          0.19123568512862374
+        ],
+        "rate": 0.174,
+        "successes": 348
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20136001964526468,
+      "sign_flip_draws": 999,
+      "target": 0.25
+    },
+    {
+      "bias": -0.003538830436251228,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9147622011152128,
+          0.9376006405065973
+        ],
+        "rate": 0.927,
+        "successes": 1854
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.2464611695637488,
+      "mean_interval_width": 0.8067709099950148,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.144108286149679,
+          0.17619722304885418
+        ],
+        "rate": 0.1595,
+        "successes": 319
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20136001964526468,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0035388304362512298,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7489974299982998,
+          0.7859750326589487
+        ],
+        "rate": 0.768,
+        "successes": 1536
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.2464611695637488,
+      "mean_interval_width": 0.4984699519738355,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4561712868971988,
+          0.49991306318317613
+        ],
+        "rate": 0.478,
+        "successes": 956
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20136001964526468,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.0026456859799057738,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.890832875631817,
+          0.9166162331176492
+        ],
+        "rate": 0.9045,
+        "successes": 1809
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.2526456859799058,
+      "mean_interval_width": 0.7274136524202899,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3156310749055077,
+          0.35699771660274326
+        ],
+        "rate": 0.336,
+        "successes": 672
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20052334532263866,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.0026456859799057738,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.2526456859799058,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.29354225354507596,
+          0.3341728050908313
+        ],
+        "rate": 0.3135,
+        "successes": 627
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20052334532263866,
+      "sign_flip_draws": 999,
+      "target": -0.25
+    },
+    {
+      "bias": -0.0026456859799057738,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9158321408445089,
+          0.9385268666827387
+        ],
+        "rate": 0.928,
+        "successes": 1856
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.2526456859799058,
+      "mean_interval_width": 0.8064500518900766,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.2964842974069462,
+          0.33721925894527355
+        ],
+        "rate": 0.3165,
+        "successes": 633
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20052334532263866,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.002645685979905775,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7582357476918171,
+          0.7947022081143686
+        ],
+        "rate": 0.777,
+        "successes": 1554
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.2526456859799058,
+      "mean_interval_width": 0.498383948103478,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.517099755065542,
+          0.5607507152465204
+        ],
+        "rate": 0.539,
+        "successes": 1078
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.20052334532263866,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.0027839982199772983,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9003740477452268,
+          0.9250405541531769
+        ],
+        "rate": 0.9135,
+        "successes": 1827
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.4972160017800227,
+      "mean_interval_width": 0.7282745836155936,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.8394090976870506,
+          0.8702278816959786
+        ],
+        "rate": 0.8555,
+        "successes": 1711
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1955938998536454,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0027839982199772983,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.4972160017800227,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7392586175000808,
+          0.7767502690555113
+        ],
+        "rate": 0.7585,
+        "successes": 1517
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1955938998536454,
+      "sign_flip_draws": 999,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0027839982199772983,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9185097628647387,
+          0.9408396594261024
+        ],
+        "rate": 0.9305,
+        "successes": 1861
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.4972160017800227,
+      "mean_interval_width": 0.8069073338701317,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7121573978710837,
+          0.750953092190415
+        ],
+        "rate": 0.732,
+        "successes": 1464
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1955938998536454,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0027839982199772966,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7731457240372476,
+          0.8087366373977819
+        ],
+        "rate": 0.7915,
+        "successes": 1583
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.4972160017800227,
+      "mean_interval_width": 0.49869196900942414,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9335871935538151,
+          0.9537085514131509
+        ],
+        "rate": 0.9445,
+        "successes": 1889
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1955938998536454,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.01141558173452915,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.880272153863572,
+          0.9072152958315192
+        ],
+        "rate": 0.8945,
+        "successes": 1789
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.5114155817345292,
+      "mean_interval_width": 0.7267578069379107,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6709068092999975,
+          0.7113589615912825
+        ],
+        "rate": 0.6915,
+        "successes": 1383
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1998459676615662,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.01141558173452915,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.5114155817345292,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6480698549657751,
+          0.6892821830531615
+        ],
+        "rate": 0.669,
+        "successes": 1338
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1998459676615662,
+      "sign_flip_draws": 999,
+      "target": -0.5
+    },
+    {
+      "bias": -0.01141558173452915,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.9003740477452268,
+          0.9250405541531769
+        ],
+        "rate": 0.9135,
+        "successes": 1827
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.5114155817345292,
+      "mean_interval_width": 0.8029492669393999,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6531400467735491,
+          0.6941928207725749
+        ],
+        "rate": 0.674,
+        "successes": 1348
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1998459676615662,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": -0.011415581734529149,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.753615089127177,
+          0.79034012010454
+        ],
+        "rate": 0.7725,
+        "successes": 1545
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.5114155817345292,
+      "mean_interval_width": 0.4961825901036939,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "centered_exponential",
+        "id": 2,
+        "name": "centered_exponential_clustered",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.0,
+        "stress": true
+      },
+      "regime_id": 2,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.8514118331191399,
+          0.8811810541764203
+        ],
+        "rate": 0.867,
+        "successes": 1734
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.1998459676615662,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.013167574246780148,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4920896789972676,
+          0.5358566436788574
+        ],
+        "rate": 0.514,
+        "successes": 1028
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.013167574246780148,
+      "mean_interval_width": 0.75118366825596,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.46414335632114256,
+          0.5079103210027324
+        ],
+        "rate": 0.486,
+        "successes": 972
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.5433070816535109,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.013167574246780148,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.013167574246780148,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.42334598288820563,
+          0.46686489231273215
+        ],
+        "rate": 0.445,
+        "successes": 890
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.5433070816535109,
+      "sign_flip_draws": 999,
+      "target": 0.0
+    },
+    {
+      "bias": 0.013167574246780148,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5351411243085789,
+          0.5786403323013585
+        ],
+        "rate": 0.557,
+        "successes": 1114
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.013167574246780148,
+      "mean_interval_width": 0.8281652371492867,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4213596676986415,
+          0.46485887569142126
+        ],
+        "rate": 0.443,
+        "successes": 886
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.5433070816535109,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": 0.01316757424678015,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3402356931759409,
+          0.3822972459682474
+        ],
+        "rate": 0.361,
+        "successes": 722
+      },
+      "effect_id": 0,
+      "layout_id": 1,
+      "mean_estimate": 0.01316757424678015,
+      "mean_interval_width": 0.5075310966217781,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6177027540317526,
+          0.6597643068240591
+        ],
+        "rate": 0.639,
+        "successes": 1278
+      },
+      "rejection_kind": "type_i_error",
+      "replicates": 2000,
+      "rmse": 0.5433070816535109,
+      "sign_flip_draws": 0,
+      "target": 0.0
+    },
+    {
+      "bias": -0.01587583726480008,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4975871916271909,
+          0.5413380435288401
+        ],
+        "rate": 0.5195,
+        "successes": 1039
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.23412416273519993,
+      "mean_interval_width": 0.7504086779283884,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.48559603116871014,
+          0.5293752131220708
+        ],
+        "rate": 0.5075,
+        "successes": 1015
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5366814535551047,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.01587583726480008,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.23412416273519993,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.44472126939809276,
+          0.4884071727697511
+        ],
+        "rate": 0.4665,
+        "successes": 933
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5366814535551047,
+      "sign_flip_draws": 999,
+      "target": 0.25
+    },
+    {
+      "bias": -0.01587583726480008,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5451765654961774,
+          0.5885665501681346
+        ],
+        "rate": 0.567,
+        "successes": 1134
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.23412416273519993,
+      "mean_interval_width": 0.8262854560175399,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4477071105835857,
+          0.49140982930057053
+        ],
+        "rate": 0.4695,
+        "successes": 939
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5366814535551047,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": -0.015875837264800075,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.34171395915993336,
+          0.38381322884241115
+        ],
+        "rate": 0.3625,
+        "successes": 725
+      },
+      "effect_id": 1,
+      "layout_id": 1,
+      "mean_estimate": 0.23412416273519995,
+      "mean_interval_width": 0.5068807177306583,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6450289994977745,
+          0.6863345408048496
+        ],
+        "rate": 0.666,
+        "successes": 1332
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5366814535551047,
+      "sign_flip_draws": 0,
+      "target": 0.25
+    },
+    {
+      "bias": 0.0027389761227100667,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.47162225796821944,
+          0.5154026636464367
+        ],
+        "rate": 0.4935,
+        "successes": 987
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.24726102387728993,
+      "mean_interval_width": 0.7451836088275104,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5160982971980542,
+          0.5597560072085707
+        ],
+        "rate": 0.538,
+        "successes": 1076
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5388354571164269,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.0027389761227100667,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.24726102387728993,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4801042914579538,
+          0.5238880403529212
+        ],
+        "rate": 0.502,
+        "successes": 1004
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5388354571164269,
+      "sign_flip_draws": 999,
+      "target": -0.25
+    },
+    {
+      "bias": 0.0027389761227100667,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5140956459083181,
+          0.5577663266874318
+        ],
+        "rate": 0.536,
+        "successes": 1072
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.24726102387728993,
+      "mean_interval_width": 0.8215470626886419,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4801042914579538,
+          0.5238880403529212
+        ],
+        "rate": 0.502,
+        "successes": 1004
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5388354571164269,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": 0.002738976122710061,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.3249733802642623,
+          0.36661898734564474
+        ],
+        "rate": 0.3455,
+        "successes": 691
+      },
+      "effect_id": 2,
+      "layout_id": 1,
+      "mean_estimate": -0.24726102387728993,
+      "mean_interval_width": 0.504283917492579,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6597352640120161,
+          0.7005726819194517
+        ],
+        "rate": 0.6805,
+        "successes": 1361
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5388354571164269,
+      "sign_flip_draws": 0,
+      "target": -0.25
+    },
+    {
+      "bias": -0.005085207521700468,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4746151957501872,
+          0.5183982235807815
+        ],
+        "rate": 0.4965,
+        "successes": 993
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.49491479247829956,
+      "mean_interval_width": 0.7498058558006856,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6146710095025142,
+          0.656807553636985
+        ],
+        "rate": 0.636,
+        "successes": 1272
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5352575504569806,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.005085207521700468,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.49491479247829956,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5773507421655506,
+          0.6202696824727612
+        ],
+        "rate": 0.599,
+        "successes": 1198
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5352575504569806,
+      "sign_flip_draws": 999,
+      "target": 0.5
+    },
+    {
+      "bias": -0.005085207521700468,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.517600517072657,
+          0.5612480361921239
+        ],
+        "rate": 0.5395,
+        "successes": 1079
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.49491479247829956,
+      "mean_interval_width": 0.8271658168947881,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5778542087691927,
+          0.620764298821838
+        ],
+        "rate": 0.5995,
+        "successes": 1199
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5352575504569806,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": -0.0050852075217004645,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.33826501701336736,
+          0.3802755903199459
+        ],
+        "rate": 0.359,
+        "successes": 718
+      },
+      "effect_id": 3,
+      "layout_id": 1,
+      "mean_estimate": 0.49491479247829956,
+      "mean_interval_width": 0.5066301430607383,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7331142952820159,
+          0.7709175958409512
+        ],
+        "rate": 0.7525,
+        "successes": 1505
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5352575504569806,
+      "sign_flip_draws": 0,
+      "target": 0.5
+    },
+    {
+      "bias": 0.0039344802958173495,
+      "bootstrap_draws": 999,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.4880931507308387,
+          0.5318685083235363
+        ],
+        "rate": 0.51,
+        "successes": 1020
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.4960655197041826,
+      "mean_interval_width": 0.7511264269111628,
+      "method": "cluster_percentile_bootstrap",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.6293327042140654,
+          0.6710902645542774
+        ],
+        "rate": 0.6505,
+        "successes": 1301
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5382205880356572,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.0039344802958173495,
+      "bootstrap_draws": 0,
+      "coverage": null,
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.4960655197041826,
+      "mean_interval_width": null,
+      "method": "cluster_sign_flip",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5889363732061221,
+          0.6316399593447211
+        ],
+        "rate": 0.6105,
+        "successes": 1221
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5382205880356572,
+      "sign_flip_draws": 999,
+      "target": -0.5
+    },
+    {
+      "bias": 0.0039344802958173495,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5316308288936498,
+          0.5751640470472561
+        ],
+        "rate": 0.5535,
+        "successes": 1107
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.4960655197041826,
+      "mean_interval_width": 0.827402233437867,
+      "method": "cluster_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.5909525318989305,
+          0.6336161324627877
+        ],
+        "rate": 0.6125,
+        "successes": 1225
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5382205880356572,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    },
+    {
+      "bias": 0.003934480295817354,
+      "bootstrap_draws": 0,
+      "coverage": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.34861544937704464,
+          0.39088489996336223
+        ],
+        "rate": 0.3695,
+        "successes": 739
+      },
+      "effect_id": 4,
+      "layout_id": 1,
+      "mean_estimate": -0.4960655197041826,
+      "mean_interval_width": 0.5067731403449063,
+      "method": "paired_case_t",
+      "regime": {
+        "cluster_effect": "normal",
+        "id": 3,
+        "name": "normal_clustered_shared_shock",
+        "residual_effect": "normal",
+        "rho": 0.7,
+        "shock_sd": 0.5,
+        "stress": true
+      },
+      "regime_id": 3,
+      "rejection": {
+        "denominator": 2000,
+        "mc_interval": [
+          0.7433576088948527,
+          0.7806359412824894
+        ],
+        "rate": 0.7625,
+        "successes": 1525
+      },
+      "rejection_kind": "power",
+      "replicates": 2000,
+      "rmse": 0.5382205880356572,
+      "sign_flip_draws": 0,
+      "target": -0.5
+    }
+  ],
+  "schema_version": 1
+}

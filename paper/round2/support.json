@@ -1,0 +1,575 @@
+{
+  "audit_gates": {
+    "cluster_ess": 50.05372359808608,
+    "eligible_fraction": 0.7228637413394919,
+    "largest_cluster_weight": 0.03727369542066028,
+    "matched_fraction": 0.9836065573770492,
+    "publish": true,
+    "reasons": [],
+    "retained_eligible": 313,
+    "retained_matched": 60
+  },
+  "counts": {
+    "distinct_matched_clusters": 60,
+    "eligible": 433,
+    "matched": 61,
+    "unmatched": 372
+  },
+  "design_sha256": "88d61f4e58a39f9307e974f50502e85b9db2bcc4f1b3f9d4be49f0921f3e304a",
+  "estimands": {
+    "all_matched_case_mean": -0.015918901714947448,
+    "retained_matched_case_mean": -0.016529146228806982,
+    "standardized_mean": -0.019560755193863414
+  },
+  "marginals": {
+    "chrom": {
+      "chr1": {
+        "distinct_matched_clusters": 7,
+        "eligible": 44,
+        "match_rate": 0.1590909090909091,
+        "matched": 7,
+        "unmatched": 37
+      },
+      "chr10": {
+        "distinct_matched_clusters": 3,
+        "eligible": 14,
+        "match_rate": 0.21428571428571427,
+        "matched": 3,
+        "unmatched": 11
+      },
+      "chr11": {
+        "distinct_matched_clusters": 1,
+        "eligible": 22,
+        "match_rate": 0.045454545454545456,
+        "matched": 1,
+        "unmatched": 21
+      },
+      "chr12": {
+        "distinct_matched_clusters": 1,
+        "eligible": 15,
+        "match_rate": 0.06666666666666667,
+        "matched": 1,
+        "unmatched": 14
+      },
+      "chr13": {
+        "distinct_matched_clusters": 2,
+        "eligible": 8,
+        "match_rate": 0.25,
+        "matched": 2,
+        "unmatched": 6
+      },
+      "chr14": {
+        "distinct_matched_clusters": 1,
+        "eligible": 23,
+        "match_rate": 0.043478260869565216,
+        "matched": 1,
+        "unmatched": 22
+      },
+      "chr15": {
+        "distinct_matched_clusters": 1,
+        "eligible": 11,
+        "match_rate": 0.09090909090909091,
+        "matched": 1,
+        "unmatched": 10
+      },
+      "chr16": {
+        "distinct_matched_clusters": 4,
+        "eligible": 13,
+        "match_rate": 0.3076923076923077,
+        "matched": 4,
+        "unmatched": 9
+      },
+      "chr17": {
+        "distinct_matched_clusters": 4,
+        "eligible": 19,
+        "match_rate": 0.21052631578947367,
+        "matched": 4,
+        "unmatched": 15
+      },
+      "chr18": {
+        "distinct_matched_clusters": 1,
+        "eligible": 7,
+        "match_rate": 0.14285714285714285,
+        "matched": 1,
+        "unmatched": 6
+      },
+      "chr19": {
+        "distinct_matched_clusters": 3,
+        "eligible": 26,
+        "match_rate": 0.11538461538461539,
+        "matched": 3,
+        "unmatched": 23
+      },
+      "chr2": {
+        "distinct_matched_clusters": 3,
+        "eligible": 30,
+        "match_rate": 0.1,
+        "matched": 3,
+        "unmatched": 27
+      },
+      "chr20": {
+        "distinct_matched_clusters": 4,
+        "eligible": 21,
+        "match_rate": 0.19047619047619047,
+        "matched": 4,
+        "unmatched": 17
+      },
+      "chr21": {
+        "distinct_matched_clusters": 1,
+        "eligible": 8,
+        "match_rate": 0.125,
+        "matched": 1,
+        "unmatched": 7
+      },
+      "chr22": {
+        "distinct_matched_clusters": 2,
+        "eligible": 8,
+        "match_rate": 0.25,
+        "matched": 2,
+        "unmatched": 6
+      },
+      "chr3": {
+        "distinct_matched_clusters": 6,
+        "eligible": 28,
+        "match_rate": 0.21428571428571427,
+        "matched": 6,
+        "unmatched": 22
+      },
+      "chr4": {
+        "distinct_matched_clusters": 1,
+        "eligible": 11,
+        "match_rate": 0.09090909090909091,
+        "matched": 1,
+        "unmatched": 10
+      },
+      "chr5": {
+        "distinct_matched_clusters": 3,
+        "eligible": 17,
+        "match_rate": 0.17647058823529413,
+        "matched": 3,
+        "unmatched": 14
+      },
+      "chr6": {
+        "distinct_matched_clusters": 3,
+        "eligible": 25,
+        "match_rate": 0.16,
+        "matched": 4,
+        "unmatched": 21
+      },
+      "chr7": {
+        "distinct_matched_clusters": 3,
+        "eligible": 34,
+        "match_rate": 0.08823529411764706,
+        "matched": 3,
+        "unmatched": 31
+      },
+      "chr8": {
+        "distinct_matched_clusters": 3,
+        "eligible": 25,
+        "match_rate": 0.12,
+        "matched": 3,
+        "unmatched": 22
+      },
+      "chr9": {
+        "distinct_matched_clusters": 3,
+        "eligible": 19,
+        "match_rate": 0.15789473684210525,
+        "matched": 3,
+        "unmatched": 16
+      },
+      "chrX": {
+        "distinct_matched_clusters": 0,
+        "eligible": 5,
+        "match_rate": 0.0,
+        "matched": 0,
+        "unmatched": 5
+      }
+    },
+    "substitution_class": {
+      "transition": {
+        "distinct_matched_clusters": 42,
+        "eligible": 311,
+        "match_rate": 0.13504823151125403,
+        "matched": 42,
+        "unmatched": 269
+      },
+      "transversion": {
+        "distinct_matched_clusters": 18,
+        "eligible": 122,
+        "match_rate": 0.1557377049180328,
+        "matched": 19,
+        "unmatched": 103
+      }
+    }
+  },
+  "schema_version": 1,
+  "scope": "Finite-archive descriptive comparison of matched contrasts under different composition.",
+  "strata": {
+    "expansion": {
+      "0": {
+        "distinct_matched_clusters": 0,
+        "eligible": 55,
+        "match_rate": 0.0,
+        "matched": 0,
+        "reasons": [
+          "insufficient_matched_clusters"
+        ],
+        "status": "unsupported",
+        "unmatched": 55
+      },
+      "1": {
+        "distinct_matched_clusters": 6,
+        "eligible": 70,
+        "match_rate": 0.08571428571428572,
+        "matched": 6,
+        "reasons": [],
+        "status": "retained",
+        "unmatched": 64
+      },
+      "2+": {
+        "distinct_matched_clusters": 34,
+        "eligible": 148,
+        "match_rate": 0.22972972972972974,
+        "matched": 34,
+        "reasons": [],
+        "status": "retained",
+        "unmatched": 114
+      }
+    },
+    "original4096": {
+      "0": {
+        "distinct_matched_clusters": 0,
+        "eligible": 33,
+        "match_rate": 0.0,
+        "matched": 0,
+        "reasons": [
+          "insufficient_matched_clusters"
+        ],
+        "status": "unsupported",
+        "unmatched": 33
+      },
+      "1": {
+        "distinct_matched_clusters": 1,
+        "eligible": 32,
+        "match_rate": 0.03125,
+        "matched": 1,
+        "reasons": [
+          "insufficient_matched_clusters"
+        ],
+        "status": "unsupported",
+        "unmatched": 31
+      },
+      "2+": {
+        "distinct_matched_clusters": 19,
+        "eligible": 95,
+        "match_rate": 0.21052631578947367,
+        "matched": 20,
+        "reasons": [],
+        "status": "retained",
+        "unmatched": 75
+      }
+    }
+  },
+  "weights": [
+    {
+      "cluster": 13,
+      "variant_id": "chr10:15168172:C>A",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 52,
+      "variant_id": "chr10:79163200:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 59,
+      "variant_id": "chr10:92331577:G>A",
+      "weight": 0.03727369542066028
+    },
+    {
+      "cluster": 38,
+      "variant_id": "chr11:70077349:C>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 42,
+      "variant_id": "chr12:131096866:G>A",
+      "weight": 0.03727369542066028
+    },
+    {
+      "cluster": 27,
+      "variant_id": "chr13:30133766:T>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 51,
+      "variant_id": "chr13:48976554:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 20,
+      "variant_id": "chr14:91310090:G>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 46,
+      "variant_id": "chr15:78926431:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 45,
+      "variant_id": "chr16:11423963:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 44,
+      "variant_id": "chr16:17027657:T>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 53,
+      "variant_id": "chr16:84986455:G>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 14,
+      "variant_id": "chr16:88698340:A>G",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 43,
+      "variant_id": "chr17:39637302:G>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 54,
+      "variant_id": "chr17:44916813:C>G",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 31,
+      "variant_id": "chr17:67348333:G>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 40,
+      "variant_id": "chr17:82370769:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 8,
+      "variant_id": "chr18:61322498:C>T",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 30,
+      "variant_id": "chr19:13879957:T>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 33,
+      "variant_id": "chr19:48194236:G>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 3,
+      "variant_id": "chr19:8609566:G>A",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 4,
+      "variant_id": "chr1:111746819:T>C",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 28,
+      "variant_id": "chr1:116587673:G>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 55,
+      "variant_id": "chr1:156151770:A>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 39,
+      "variant_id": "chr1:203273254:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 57,
+      "variant_id": "chr1:210293039:A>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 26,
+      "variant_id": "chr1:242753210:C>T",
+      "weight": 0.03727369542066028
+    },
+    {
+      "cluster": 1,
+      "variant_id": "chr1:24642639:G>A",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 18,
+      "variant_id": "chr20:13423741:A>C",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 9,
+      "variant_id": "chr20:23799681:A>G",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 35,
+      "variant_id": "chr20:49273805:T>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 50,
+      "variant_id": "chr20:63238639:G>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 22,
+      "variant_id": "chr21:42010445:G>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 2,
+      "variant_id": "chr22:32549820:T>C",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 21,
+      "variant_id": "chr22:46739308:A>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 15,
+      "variant_id": "chr2:128234139:A>T",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 25,
+      "variant_id": "chr2:170462117:C>G",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 58,
+      "variant_id": "chr2:85063817:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 23,
+      "variant_id": "chr3:165206902:T>G",
+      "weight": 0.03727369542066028
+    },
+    {
+      "cluster": 34,
+      "variant_id": "chr3:172700719:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 49,
+      "variant_id": "chr3:185070673:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 10,
+      "variant_id": "chr3:196609495:G>T",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 29,
+      "variant_id": "chr3:37536185:C>T",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 0,
+      "variant_id": "chr4:132227817:C>G",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 56,
+      "variant_id": "chr5:150846823:A>G",
+      "weight": 0.03727369542066028
+    },
+    {
+      "cluster": 19,
+      "variant_id": "chr5:172856422:T>G",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 11,
+      "variant_id": "chr5:78548207:G>T",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 32,
+      "variant_id": "chr6:108250653:C>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 5,
+      "variant_id": "chr6:30259648:C>G",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 5,
+      "variant_id": "chr6:30364778:T>G",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 12,
+      "variant_id": "chr6:42085077:C>T",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 17,
+      "variant_id": "chr7:137333130:T>C",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 48,
+      "variant_id": "chr7:158663518:A>C",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 6,
+      "variant_id": "chr7:45591303:C>T",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 24,
+      "variant_id": "chr8:107281981:G>A",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 47,
+      "variant_id": "chr8:144878886:A>G",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 41,
+      "variant_id": "chr8:46029656:A>G",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 7,
+      "variant_id": "chr9:124123372:G>A",
+      "weight": 0.015175718849840255
+    },
+    {
+      "cluster": 37,
+      "variant_id": "chr9:136674614:A>G",
+      "weight": 0.013907160308212742
+    },
+    {
+      "cluster": 36,
+      "variant_id": "chr9:137117112:G>A",
+      "weight": 0.03727369542066028
+    }
+  ]
+}

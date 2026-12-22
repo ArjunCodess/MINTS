@@ -1,0 +1,76 @@
+{
+  "artifacts": {
+    "benchmark.json": "ecab225fce236fddd287ccbdaeff536fad56036c789b3d80656a1a462ee74ebf",
+    "benchmark_smoke.json": "cef9194d47cf7622c0b3d2b84156c41bde8d4dfa186bab85d6746115f2bfb275",
+    "design.json": "88d61f4e58a39f9307e974f50502e85b9db2bcc4f1b3f9d4be49f0921f3e304a",
+    "figure_data.csv": "389d62a6dcf426b8d759276d7fc67767603be241045abfa2df7d8bf3b8a580c5",
+    "round2.pdf": "bc5c4e116614903c5f1279eb2051594d26a8a4cbff5e4ea33033f1040b4d68fe",
+    "round2.tex": "ebe9adc79d14c4619bfb248a3d36bd4d468cea1bb2731cdad467ee92b9dd8956",
+    "support.json": "f826d07eb0bac51f3678fe08372b5e29e1d740998582602c5bdb38a0722dce8a"
+  },
+  "canonical_commands": [
+    "python tools/build_round2.py build --out NEW_DIR",
+    "python tools/build_round2.py check --bundle paper/round2",
+    "python tools/build_round2.py check --bundle paper/round2 --full",
+    "python tools/build_round2.py check --bundle paper/round2 --full --strict"
+  ],
+  "design": {
+    "path": "design.json",
+    "profiles": [
+      "full",
+      "smoke"
+    ],
+    "sha256": "88d61f4e58a39f9307e974f50502e85b9db2bcc4f1b3f9d4be49f0921f3e304a"
+  },
+  "generator": {
+    "src/round2_benchmark.py": "56743339974af880812376bf8c6d87e4cbb4262ede566703dcde5561185c931f",
+    "src/round2_support.py": "4346cc092f1379fc38f7b23c81786170dc143e6b3c04b0e63f7619cf6ca10112",
+    "tools/build_round2.py": "274769e6c1d38802e30cbda5c3570ef8263cda2a4f54bc5c00b25435c157f7fe",
+    "tools/build_sensitivity.py": "2ca9412453d67cf25b661cfad81df9838b52acc924e345de8096280c9df160d5"
+  },
+  "inputs": {
+    "results/control_diagnostics/cases.csv": "4aba3761fa92a1c71900e89393b9799a0b3eb5b8fa26365070f6da37dc6a7dc1",
+    "results/control_diagnostics/execution.json": "30d464a35609caa8217975ecd33bc42df619d973fcd88fa330665e5eb3fb4132",
+    "results/control_diagnostics/membership.csv": "6bee4e540594ff050fcd503c0d9a63fae3955d217c7362a0685a109fb2fb61ba",
+    "results/control_diagnostics/protocol.json": "e1e30d5c72957e3150ae158c677ff2ae255d1054a83876d7651a7208471b0661",
+    "results/mapped_variant/case_scores.csv": "56313e68490c7ef9b5f13b3d52bb7a25c76b1ef74c9a5c123f78803406676f90",
+    "results/mapped_variant/cases.json": "fb043fe6ac50e6c63f42ed5a663f16c444e9973e419846043f018f81c5060f29",
+    "results/mapped_variant/cluster_scores.csv": "c4aff10e62faca31c7a2c0e1bf3cfd1c1b4bd2d9a8ebee176708c243ddfa3b42",
+    "results/mapped_variant/design.md": "698422b3fcf528a0d8beae19d434c1413fa66246ab20044d48bb03714ee59a96",
+    "results/mapped_variant/eligibility.csv": "09920fdf790af3179ee6e06b7d72db7bc80afccbf261c89313668136dcca908b",
+    "results/mapped_variant/execution.json": "4ab682ae1d32397fb0cd1cfd77cc86ae8e1d8d422c81323e6fb34a1115900766",
+    "results/mapped_variant/inspection_ledger.json": "4b4e17af64739c06e94fb62857b4acb048b8dc23eb727895366f78aa11ef2669",
+    "results/mapped_variant/membership.csv": "6bee4e540594ff050fcd503c0d9a63fae3955d217c7362a0685a109fb2fb61ba",
+    "results/mapped_variant/model.json": "d1003c531d5e1eedcb99b677b234a923113ef82ae1b01e4efde6bde5193627f5",
+    "results/mapped_variant/protocol.json": "c4030e1773b7fcc934782c221e1f3f09c2c3130b391326482ffb6b1bf47b90f1",
+    "results/mapped_variant/scores.json": "9973ab9a5f6e8181696cc41525453e5aceb0325d09ed8227ffe2367354758854",
+    "results/mapped_variant/summary.json": "049854922237560db61546826c9612f4e5cfac4e880a8623d3e85654a3da2801"
+  },
+  "numerical_tolerance": {
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-09
+  },
+  "package_versions": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.4.4",
+    "python": "3.14.0",
+    "scipy": "1.17.1"
+  },
+  "pdf_check": {
+    "default": "hash_only: %PDF- header, %%EOF trailer and the recorded SHA-256; drawn content is verified through artist coordinates against figure_data.csv, not by regenerating the PDF",
+    "recorded_sha256": "bc5c4e116614903c5f1279eb2051594d26a8a4cbff5e4ea33033f1040b4d68fe",
+    "strict": "regenerated_bytes: byte equality with a regeneration on the designated publication environment"
+  },
+  "platform": {
+    "machine": "AMD64",
+    "python_implementation": "CPython",
+    "system": "Windows"
+  },
+  "schema_version": 1,
+  "source_revision": {
+    "base_sha": "cdfc58455c98e2bc9332c06746244f93d4e07727",
+    "generator_status": [],
+    "head": "123d41214ee7620a92935b2095d549538cbe72dc",
+    "round1_baseline_sha": "7158f8cc712fec00e7fb0c106c9d5e1c64e1f204"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "duration_seconds": {
+    "benchmark_full": 43.353133699999944,
+    "benchmark_smoke": 0.08009500000002845,
+    "figure_and_tex": 0.5650368999999955,
+    "support": 0.01915129999997589,
+    "total": 44.411886200000026
+  },
+  "finished_utc": "2026-12-22T07:58:32.402220+00:00",
+  "head_revision": "123d41214ee7620a92935b2095d549538cbe72dc",
+  "note": "non-canonical run metadata; excluded from lineage hashes and from numerical comparison",
+  "started_utc": "2026-12-22T07:57:48.353789+00:00"
+}
