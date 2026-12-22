@@ -248,7 +248,7 @@ python tools/check_query_correspondence.py
 python tools/build_sensitivity.py --check
 ```
 
-For the one-command version of this route (with pinned lint and type checks for the new analysis modules), see [offline CPU reproduction](docs/offline_cpu.md). The checker includes a dependency-light example with hand-constructed maps; this is a contract test, not model calibration. Retokenizing saved cases with `--saved-cases --output NEW_PATH.json` requires the pinned tokenizer and JASPAR cache, but no model weights. Numerical reproduction uses saved cluster assignments. Independent sequence reconstruction and fresh inference require upstream resources and a separately frozen protocol.
+For the one-command version of this route (with pinned lint and type checks for the new analysis modules and the Round 2 bundle check), see [offline CPU reproduction](docs/offline_cpu.md). The checker includes a dependency-light example with hand-constructed maps; this is a contract test, not model calibration. Retokenizing saved cases with `--saved-cases --output NEW_PATH.json` requires the pinned tokenizer and JASPAR cache, but no model weights. Numerical reproduction uses saved cluster assignments. Independent sequence reconstruction and fresh inference require upstream resources and a separately frozen protocol.
 
 ### Build the paper
 
@@ -387,8 +387,40 @@ study. The mapped gate remains failed and head search remains stopped.
 
 Not run: no model, tokenizer, genome or classifier execution, no new experiment
 or biological measurement, no `--check --strict` run on Linux or any platform other
-than the Windows machine that generated the outputs, and no recorded remote run
-of the CPU workflow. [Claim-to-evidence map](docs/sensitivity_evidence.md);
+than the Windows machine that generated the outputs, and no hosted run of the CPU workflow beyond the Round 1 baseline recorded in
+`docs/IMPROVEMENT_PLAN_R2.md` (run 50828121507 at `7158f8c`, not rechecked here). [Claim-to-evidence map](docs/sensitivity_evidence.md);
 [one-command offline reproduction](docs/offline_cpu.md): `python -m pip install
 -r requirements-cpu.txt -r requirements-quality.txt`, then
 `python tools/reproduce_cpu.py`.
+
+### Round 2: support audit and synthetic calibration
+
+A second retrospective layer, planned in [IMPROVEMENT_PLAN_R2.md](docs/IMPROVEMENT_PLAN_R2.md) and mapped claim by claim in [docs/round2_evidence.md](docs/round2_evidence.md), asks where the archived paired endpoint has observed support and how standard procedures calibrate on simulated paired differences. It reruns no model, adds no data or biological measurement, and changes no gate or stopping decision; head search remains stopped. The design (`paper/round2/design.json`) was committed before the full grid was generated, and the bundle in `paper/round2/` has its own hashed `lineage.json`.
+
+Commands (run from the repository root with the CPU environment):
+
+```powershell
+python tools/build_round2.py build --out NEW_DIR
+python tools/build_round2.py check --bundle paper/round2
+python tools/build_round2.py check --bundle paper/round2 --full
+python tools/build_round2.py check --bundle paper/round2 --full --strict
+```
+
+The default check recomputes support and a smoke benchmark and treats the PDF by hash only. `--full` recomputes the 40-cell grid (2 layouts x 4 regimes x 5 effects, 4 methods each; 2000 replicates, 999 bootstrap and 999 sign-flip draws; NumPy PCG64, base seed 2026122202). `--strict` also requires byte-identical regenerated outputs; it was run only on the Windows machine that generated the bundle and not on Linux. The default check is part of `python tools/reproduce_cpu.py`.
+
+Saved values (`paper/round2/support.json`, `benchmark.json`):
+
+| Quantity | Value |
+|---|---:|
+| Eligible / matched / unmatched scenarios; matched clusters | 433 / 61 / 372; 60 |
+| Strata retained (cohort x opportunity 0, 1, 2+) | 3 of 6 |
+| Retained eligible; retained matched | 313 of 433 (0.7229); 60 of 61 (0.9836) |
+| Cluster-weight effective sample size; largest cluster weight | 50.054; 0.0373 |
+| Overlap-standardized descriptive mean | -0.019561 nats |
+| Unweighted mean, same 60 cases; all 61 cases | -0.016529; -0.015919 nats |
+| Case-level t null rejection, clustered stress layout (Wilson 95%) | 0.2195 [0.2019, 0.2382] |
+| Cluster t null rejection, same cell (Wilson 95%) | 0.0455 [0.0372, 0.0555] |
+
+The archived equal-cluster mean (-0.015966 nats, interval [-0.024454, -0.009146]) remains the primary mapped result. The standardized mean is a finite-archive description of matched contrasts under a different composition. It has no interval or p-value and says nothing about the 372 unmatched scenarios, a population or the effect of matching. In the benchmark, cluster t and sign flip stay near nominal on normal nulls in both layouts, the percentile bootstrap is liberal in the stress layout of 20 clusters of three, the case-level t over-rejects clustered nulls there, and every procedure fails under a replicate-wide shared shock. The archive layout (59 singletons and one doubleton) cannot separate cluster-level from case-level procedures. Synthetic power cannot set the power of the real study or show independence or symmetry in the archive.
+
+Not run: no model, tokenizer, genome or classifier execution, no new data, no Linux run of the bundle and no hosted run on the integration revision. The tracked PDFs and venue files predate these edits and must be rebuilt.

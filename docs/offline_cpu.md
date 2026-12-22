@@ -1,6 +1,6 @@
 # Offline CPU reproduction
 
-This page covers the tracked CPU route: saved-evidence audits, deterministic rebuilds, synthetic and artifact tests, the retrospective sensitivity report check and pinned static checks for the new analysis modules. It reruns no model, tokenizer, genome or classifier and makes no new scientific claim. The retrospective cluster-influence and selection-sensitivity diagnostics are computational stress tests on archived scores; they cannot establish biological causation, independent donors or replication. The [claim-to-evidence map](sensitivity_evidence.md) lists each saved value, its JSON path and its status.
+This page covers the tracked CPU route: saved-evidence audits, deterministic rebuilds, synthetic and artifact tests, the retrospective sensitivity report check and pinned static checks for the new analysis modules and the read-only Round 2 bundle check. It reruns no model, tokenizer, genome or classifier and makes no new scientific claim. The retrospective cluster-influence and selection-sensitivity diagnostics are computational stress tests on archived scores; they cannot establish biological causation, independent donors or replication. The [claim-to-evidence map](sensitivity_evidence.md) lists each saved value, its JSON path and its status.
 
 ## One command
 
@@ -13,9 +13,9 @@ python tools/reproduce_cpu.py
 
 1. `git rev-parse --is-shallow-repository` must report `false` (full history, below).
 2. `python -m pip check`.
-3. `ruff check --isolated --no-cache` and `mypy --follow-imports=silent --ignore-missing-imports` over `src/mapped_robustness.py`, `src/selection_bounds.py`, `tools/build_sensitivity.py` and `tools/reproduce_cpu.py`. Existing modules are not linted or type-checked; they are followed silently only.
+3. `ruff check --isolated --no-cache` and `mypy --follow-imports=silent --ignore-missing-imports` (plus `--explicit-package-bases --no-sqlite-cache`) over `src/mapped_robustness.py`, `src/selection_bounds.py`, `src/round2_support.py`, `src/round2_benchmark.py`, `tools/build_sensitivity.py`, `tools/build_round2.py` and `tools/reproduce_cpu.py`. Existing modules are not linted or type-checked; they are followed silently only.
 4. `tools/preflight.py`, then `python -m compileall -q src tools`.
-5. `tools/audit_variant_study.py`, `tools/audit_adastra_feasibility.py`, `tools/audit_mapped_variant.py`.
+5. `tools/audit_variant_study.py`, `tools/audit_adastra_feasibility.py`, `tools/audit_mapped_variant.py`, then `python tools/build_round2.py check --bundle paper/round2` (see [Round 2 bundle verification](#round-2-bundle-verification)).
 6. `pytest -m "not artifact"` (base temp `.test-tmp/<run>/unit`), `tools/check_query_correspondence.py`.
 7. `python tools/build_sensitivity.py --check`, the read-only tolerant check described under [Sensitivity report verification](#sensitivity-report-verification). It is not a byte-for-byte regeneration check; `--check --strict` is.
 8. `tools/build_paper_artifacts.py`, then `pytest -m artifact` (base temp `.test-tmp/<run>/artifact`).
@@ -84,6 +84,27 @@ After the default check, `--strict` regenerates all four outputs into a temporar
 
 The sign-flip p-values are add-one Monte Carlo values, p = (1 + k) / (R + 1), where k is the number of whole-cluster sign flips whose absolute statistic is at least the observed absolute estimate (the module decides comparisons within its binary64 error bound in exact arithmetic). With R = 10,000 the floor is 1/10,001 = 0.000100; a value at the floor means no exceedance in the draws, not p = 0. The test assumes independent clusters whose effects are jointly symmetric about zero, which these data cannot establish, and it is not corrected for multiplicity or selection.
 
+## Seeds for Round 2
+
+The synthetic benchmark uses NumPy PCG64 with base seed **2026122202**, per-cell and per-replicate `SeedSequence([base_seed, layout_id, regime_id, effect_id, replicate_index, stream_id])` streams, 2000 replicates per cell and 999 bootstrap and 999 sign-flip draws (smoke profile: 12 replicates, 99 draws). The seed is frozen in `paper/round2/design.json`, not chosen after inspection. It is independent of the seeds above.
+
+## Round 2 bundle verification
+
+`python tools/build_round2.py` writes, and `check` verifies read-only, the bundle in `paper/round2/`: `support.json`, `benchmark.json`, `benchmark_smoke.json`, `figure_data.csv`, `round2.tex`, `round2.pdf` and `lineage.json`, plus the frozen `design.json` and non-canonical `run_metadata.json`. The [claim-to-evidence map](round2_evidence.md) lists each value and its JSON path.
+
+| Command | What it does |
+| --- | --- |
+| `python tools/build_round2.py build --out NEW_DIR` | Writes the full bundle to a fresh directory via staging; publishes only on success. |
+| `python tools/build_round2.py check --bundle paper/round2` | Validates hashes and the frozen design, recomputes support and a deterministic smoke benchmark; the PDF is checked by hash only. Run by `tools/reproduce_cpu.py` and so by CI. |
+| `python tools/build_round2.py check --bundle paper/round2 --full` | Also recomputes the full 40-cell, 2000-replicate grid. The recorded bundle build spent 43.4 s on the full grid. The CPU workflow runs the smoke profile. |
+| `python tools/build_round2.py check --bundle paper/round2 --full --strict` | Also requires the regenerated PDF and all outputs to be byte-identical. Publication environment only. |
+
+Floats match with `rel_tol=1e-9`, `abs_tol=1e-12`; keys, integers, booleans, strings, nulls and list order must match exactly. The default PDF check is hash-only: it requires the `%PDF-` header, `%%EOF` trailer and the recorded SHA-256, so a different well-formed PDF with a refreshed hash would pass it; drawn content is covered by tests of artist coordinates against `figure_data.csv` and by `--strict`. `check --full --strict` passed on 2026-12-22 on the Windows machine that generated the bundle (CPython 3.14.0, numpy 2.4.4, scipy 1.17.1, matplotlib 3.10.8). It has not been run on Linux or any other platform. Local Linux execution is unverified, and no hosted run on the Round 2 integration revision is recorded. The only hosted evidence is the Round 1 baseline stated in `IMPROVEMENT_PLAN_R2.md` (run 50828121507 at `7158f8c`, not rechecked here), which cannot certify later revisions.
+
+The Windows integration run used `.venv-cpu-check/Scripts/python.exe` with CPython 3.14.0. `python tools/reproduce_cpu.py` passed all steps, including ruff and mypy over seven files, 443 ordinary tests and 40 artifact tests. Both strict report checks passed, and a separate `python tools/build_paper_artifacts.py` invocation rebuilt the public paper artifacts. Round 2 lineage and run metadata record generator revision `123d41214ee7620a92935b2095d549538cbe72dc` and the frozen design records seed `2026122202`.
+
+The same environment ran `python tools/audit_mapped_variant.py --raw --raw-root submission/release/raw_logits` (61 saved-logit cases verified) and `python tools/verify_deposit.py --data-root submission/deposit/clean-final` (125 files, 116 software files and 61 raw cases verified). These checks use local release inputs outside the tracked CPU route. The [venue checks](venue_checks.json) record the separate PDF and source ZIP verification.
+
 ## Full Git history
 
 Clone with complete history and do not use `--depth`. CI uses `actions/checkout` with `fetch-depth: 0`. The variant audit resolves the frozen baseline tag or commit with `git rev-parse`, `git ls-tree` and `git show` and compares blob hashes; a shallow clone or an archive without `.git` fails or cannot be audited. Source archives with line-ending conversion (for example `git archive` on Windows) are not equivalent to a checkout for byte-hash checks.
@@ -92,4 +113,4 @@ Clone with complete history and do not use `--depth`. CI uses `actions/checkout`
 
 Passing this command shows that tracked evidence is internally consistent, the code is deterministic on CPU and the unit/artifact tests pass. It does not rerun the DNABERT-2 scoring, the mapped-variant selection or any CTCF intervention. A fresh scientific run needs the pinned model and tokenizer, prepared hg38 and CTCF inputs, residual caches and a newly frozen protocol (`python tools/preflight.py --scientific`). The mapped endpoint is observed only after stringent selection, so cluster-size, influence and dependence diagnostics describe uncertainty of the archived conditional estimate; they do not identify effects outside eligibility, give a corrected p-value or replace independent donors, phase, genotype or replicate evidence. A new cohort or checkpoint would require separate prospective evidence. No runtime, memory or Linux scientific execution is claimed.
 
-Remote CI is configured but is not claimed to have run until a workflow run is recorded.
+Remote CI is configured. The only hosted run recorded is the Round 1 baseline in the Round 2 plan; no hosted run is recorded for the Round 2 integration revision, so none is claimed. The Round 2 support audit and benchmark are retrospective and simulated: they rerun no model and say nothing about unmatched scenarios, independence or symmetry in the archive.
