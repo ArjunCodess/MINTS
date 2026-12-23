@@ -290,6 +290,55 @@ def test_post_run_editable_is_exactly_four_pinned_tools(real_design: contract.De
     assert not (POST_RUN_EDITABLE & set(real_design.data["inputs"]["files"]))
 
 
+# Pinned inputs that are deliberately not in git: the reference genome is large licensed local data under the
+# gitignored data/genomes/ directory, and the model snapshots live in the Hugging Face cache. A clean checkout
+# (hosted CI) cannot contain them, so their *absence* is tolerated; a present file must still match its pin, and every
+# other pinned input must be present and match on every machine.
+LOCAL_ONLY_INPUTS = frozenset({"data/genomes/hg38.fa", "data/genomes/hg38.fa.fai"})
+
+
+def _tolerated_absence(problem: str) -> bool:
+    """An absent local-only file or an absent model snapshot. A hash mismatch is never tolerated."""
+    if problem.startswith("model ") and problem.endswith(" is absent"):
+        return True
+    return any(problem == f"{path}: missing" for path in LOCAL_ONLY_INPUTS)
+
+
+def _git_lines(*args: str) -> set[str]:
+    out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return {line for line in out.splitlines() if line}
+
+
+def test_local_only_inputs_are_exactly_the_untracked_pinned_files(real_design: contract.Design) -> None:
+    pinned = set(real_design.data["inputs"]["files"])
+    assert LOCAL_ONLY_INPUTS <= pinned
+    try:
+        tracked = _git_lines("ls-files")
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip("git is not available in this checkout")
+    # The tolerated set is exactly the pinned files that git does not track, and each of them is gitignored data.
+    assert pinned - tracked == LOCAL_ONLY_INPUTS
+    ignored = _git_lines("check-ignore", *sorted(LOCAL_ONLY_INPUTS))
+    assert ignored == LOCAL_ONLY_INPUTS
+    # Every pinned legacy-source file is tracked and therefore never exempt.
+    assert set(real_design.data["inputs"]["legacy_source"]) <= tracked
+    # Nothing but absence is tolerated: a wrong hash for a local-only file or snapshot file is a real problem.
+    assert not _tolerated_absence("data/genomes/hg38.fa.fai: SHA-256 00 differs from the frozen 11")
+    assert not _tolerated_absence("tools/run_round3_native.py: missing")
+    assert _tolerated_absence("data/genomes/hg38.fa.fai: missing")
+    assert _tolerated_absence("model dnabert2: snapshot directory x is absent")
+
+
+def test_local_only_input_present_with_wrong_content_is_caught(real_design: contract.Design, tmp_path: Path) -> None:
+    for relpath in LOCAL_ONLY_INPUTS:
+        (tmp_path / relpath).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / relpath).write_bytes(b"not the genome")
+    problems = contract.verify_inputs(real_design, tmp_path, ["native"], hf_cache=tmp_path / "none", include_legacy=False)
+    wrong = {p.split(":")[0] for p in problems if "differs" in p}
+    assert LOCAL_ONLY_INPUTS <= wrong
+    assert not any(_tolerated_absence(p) for p in problems if "differs" in p)
+
+
 def test_real_inputs_match_frozen_hashes(real_design: contract.Design) -> None:
     # Everything except the two post-run-editable tools is compared with the pin in the live tree.
     problems = contract.verify_inputs(
@@ -299,8 +348,12 @@ def test_real_inputs_match_frozen_hashes(real_design: contract.Design) -> None:
         hf_cache=tmp_cache_absent(),
         max_bytes=64 * 1024 * 1024,
     )
-    # Only the model snapshots may be missing on a machine without the cache; every tracked file must match.
-    assert [p for p in problems if "absent" not in p] == []
+    # Only the local-only data and the model snapshots may be absent on a clean checkout; every input that is present
+    # (on a machine with the genome and the cache, all of them) must match its pin, and everything tracked must be there.
+    assert [p for p in problems if not _tolerated_absence(p)] == []
+    absent_local = [p for p in problems if _tolerated_absence(p)]
+    if not (ROOT / "data/genomes/hg38.fa.fai").is_file():
+        assert absent_local, "the local-only file is absent, so its absence must have been reported"
     # The live-tree comparison must still catch a changed pinned file that is not allowlisted.
     legacy = real_design.data["inputs"]["legacy_source"]
     victim = min(set(legacy) - POST_RUN_EDITABLE)
