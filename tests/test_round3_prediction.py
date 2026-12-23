@@ -51,8 +51,24 @@ def test_pipeline_is_the_declared_recipe() -> None:
         "saga", 0.5, 0.1, "balanced", 1e-5, 10000, 20261223)
 
 
+def _assert_pinned_to_frozen_parent(design: contract.Design, package: str, pinned: str) -> None:
+    """The package ran against the frozen parent design; the heads amendment must not touch its section."""
+    amendments = design.data["amendments"]
+    assert amendments, "expected the dated amendment on the committed design"
+    parent = amendments[0]["parent_design_sha256"]
+    assert pinned == parent
+    assert all(entry["package"] != package for entry in amendments)
+    try:
+        freeze = contract.find_freeze_commit(ROOT, contract.BASE_SHA, "HEAD")
+        frozen = contract.load_design(contract.git_show(ROOT, freeze, contract.DESIGN_RELPATH))
+    except contract.Round3Error:
+        return  # freeze commit not in this checkout's history; the recorded parent hash was still checked
+    assert frozen.sha256 == pinned and frozen.data["amendments"] == []
+    assert design.data["packages"][package] == frozen.data["packages"][package]
+
+
 def test_runner_pins_design_and_outputs_are_allowlisted() -> None:
-    assert runner.DESIGN_SHA256 == DESIGN.sha256
+    _assert_pinned_to_frozen_parent(DESIGN, "prediction", runner.DESIGN_SHA256)
     outputs = [f"{runner.RETAINED}/{name}" for name in runner.OUTPUT_NAMES]
     assert contract.check_outputs_allowed(DESIGN, "prediction", outputs) == []
     assert contract.verify_import_closure(DESIGN, ROOT, runner.ENTRY_POINTS) == []
@@ -221,7 +237,9 @@ def test_validation_rows_flag_selection(cohort: dict[str, Any]) -> None:
 # --------------------------------------------------------------------------- smoke and real replay
 
 
-def test_smoke_mode_writes_only_to_out(tmp_path: Path) -> None:
+def test_smoke_mode_writes_only_to_out(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Smoke is synthetic: let it load the amended design on disk; the real pin is checked separately.
+    monkeypatch.setattr(runner, "DESIGN_SHA256", DESIGN.sha256)
     before = sorted(p.name for p in (ROOT / runner.RETAINED).glob("*")) if (ROOT / runner.RETAINED).is_dir() else []
     assert runner.smoke(tmp_path / "smoke") == 0
     names = {p.name for p in (tmp_path / "smoke").iterdir()}

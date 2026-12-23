@@ -479,8 +479,24 @@ def test_wait_until_ready_blocks_on_unfinished_packages_and_dirty_source(tmp_pat
 # --------------------------------------------------------------------------- runner and contract wiring
 
 
+def _assert_pinned_to_frozen_parent(design: contract.Design, package: str, pinned: str) -> None:
+    """The package ran against the frozen parent design; the heads amendment must not touch its section."""
+    amendments = design.data["amendments"]
+    assert amendments, "expected the dated amendment on the committed design"
+    parent = amendments[0]["parent_design_sha256"]
+    assert pinned == parent
+    assert all(entry["package"] != package for entry in amendments)
+    try:
+        freeze = contract.find_freeze_commit(ROOT, contract.BASE_SHA, "HEAD")
+        frozen = contract.load_design(contract.git_show(ROOT, freeze, contract.DESIGN_RELPATH))
+    except contract.Round3Error:
+        return  # freeze commit not in this checkout's history; the recorded parent hash was still checked
+    assert frozen.sha256 == pinned and frozen.data["amendments"] == []
+    assert design.data["packages"][package] == frozen.data["packages"][package]
+
+
 def test_runner_pins_the_frozen_design_and_stays_inside_the_allowlist(design):
-    assert runner.DESIGN_SHA256 == design.sha256
+    _assert_pinned_to_frozen_parent(design, "native", runner.DESIGN_SHA256)
     assert contract.check_outputs_allowed(design, "native", runner.output_paths()) == []
     assert len(set(runner.output_paths())) == len(runner.output_paths())
     outputs = design.package("native")["outputs"]
@@ -504,7 +520,9 @@ def test_design_constants_agree_with_the_module(design):
     assert design.data["protocol"]["timing_protocol"]["native"]["trigger_hours"] == native.TIMING_TRIGGER_HOURS
 
 
-def test_smoke_mode_runs_and_refuses_to_overwrite(tmp_path):
+def test_smoke_mode_runs_and_refuses_to_overwrite(tmp_path, monkeypatch, design):
+    # Smoke is synthetic: let it load the amended design on disk; the real pin is checked above.
+    monkeypatch.setattr(runner, "DESIGN_SHA256", design.sha256)
     directory = tmp_path / "smoke"
     out = runner.run_smoke(directory)
     assert out["summary"]["membership"]["queries"] > 0 and (directory / "summary.json").is_file()

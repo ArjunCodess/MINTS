@@ -408,8 +408,24 @@ def test_incomplete_cohort_coverage_stops_prediction(tmp_path: Path, design: con
 # --------------------------------------------------------------------------- contract wiring
 
 
+def _assert_pinned_to_frozen_parent(design: contract.Design, package: str, pinned: str) -> None:
+    """The package ran against the frozen parent design; the heads amendment must not touch its section."""
+    amendments = design.data["amendments"]
+    assert amendments, "expected the dated amendment on the committed design"
+    parent = amendments[0]["parent_design_sha256"]
+    assert pinned == parent
+    assert all(entry["package"] != package for entry in amendments)
+    try:
+        freeze = contract.find_freeze_commit(ROOT, contract.BASE_SHA, "HEAD")
+        frozen = contract.load_design(contract.git_show(ROOT, freeze, contract.DESIGN_RELPATH))
+    except contract.Round3Error:
+        return  # freeze commit not in this checkout's history; the recorded parent hash was still checked
+    assert frozen.sha256 == pinned and frozen.data["amendments"] == []
+    assert design.data["packages"][package] == frozen.data["packages"][package]
+
+
 def test_runner_pins_the_design_and_allowlisted_outputs(design: contract.Design) -> None:
-    assert runner.DESIGN_SHA256 == design.sha256
+    _assert_pinned_to_frozen_parent(design, "transfer", runner.DESIGN_SHA256)
     assert contract.check_outputs_allowed(design, "transfer", runner.output_paths()) == []
     assert contract.check_outputs_allowed(design, "transfer", ["paper/round3/heads/x.json", "paper/round3/transfer/x.npz"])
     spec = design.data["packages"]["transfer"]["outputs"]
@@ -440,6 +456,8 @@ def test_earlier_package_wait_reads_finished_receipts(tmp_path: Path) -> None:
     assert runner.finished_packages(tmp_path, ("heads",)) == {"heads": True}
 
 
-def test_smoke_cli(tmp_path: Path) -> None:
+def test_smoke_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, design: contract.Design) -> None:
+    # Smoke is synthetic: let it load the amended design on disk; the real pin is checked above.
+    monkeypatch.setattr(runner, "DESIGN_SHA256", design.sha256)
     assert runner.main(["--smoke", "--smoke-dir", str(tmp_path / "cli")]) == 0
     assert (tmp_path / "cli" / "out" / "results.json").is_file()
