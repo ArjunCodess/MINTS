@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "tools/run_round3_heads.py",
+    "--run"
+  ],
+  "design_sha256": "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc",
+  "gate": {
+    "amendments_applied": 1,
+    "archive_unchanged_since_base": true,
+    "base_commit": "f81cb89e1f5df5ff4ace48af309c5c78ffbc990f",
+    "checks": {
+      "environment": true,
+      "import_closure": [
+        "tools/run_round3_heads.py",
+        "src/round3_heads.py"
+      ],
+      "memberships": true,
+      "scorer": true
+    },
+    "design_sha256": "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc",
+    "freeze_commit": "dbca6f1e26baef972a7d6bc6ac0cc381964da386",
+    "head_commit": "398f53d8fc542d28e31354dc70815997864e8b7a",
+    "note": "timestamps live only in run metadata, never in the design",
+    "package": "heads",
+    "source_clean": true,
+    "src_tree": "a4ba76da81be50921376fdb1a60102b9dd0e1df9",
+    "tools_tree": "f8764d12c89fbc994f0776035aa1e111c0e02092",
+    "verified_inputs_for": [
+      "heads"
+    ]
+  },
+  "head": "398f53d8fc542d28e31354dc70815997864e8b7a",
+  "pid": 36044,
+  "seed": 20261223,
+  "started_unix": 1798016938.7087295,
+  "streams": {
+    "block_bootstrap": 0,
+    "fallback_head_sampling": 3,
+    "label_permutation": 2,
+    "readout_swap": 5,
+    "sign_flip": 1,
+    "timing_sequences": 4
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "elapsed_seconds": 981.6924153,
+  "outputs_sha256": {
+    "edit_baselines.csv": "79a169f2a0eac18f448596a73805025ad58ef038af5abad878c0d9857f454d10",
+    "edit_scores.csv": "fadda4c4648d1e9fc348766aca7d9a34b6ce3863d285a2508d12fdd34acc5c76",
+    "effect_matrix.csv": "ade989b862dc146844c8c11e9116228390b84f3224c20162e3887d7c8fc10ec0",
+    "head_effects.csv": "f3bcd6d04102926b50e6b5bfff85010a91213681deacbc317b64c24ef1da8ae3",
+    "readout_null_draws.csv": "faa902286106f8b56804dae64bb685fbc26c07e1c1e72e68fc616a5495a8e4b4",
+    "replay_and_validation.json": "b81bbb4ea0a8d40a938f39a054ba80575979a115ec0d6b20fed8882ba16bdf02",
+    "results.json": "f80b2f270a286273615095d6be15f1103dcab9386e2b8566eba843a9c8b04a3f",
+    "run_metadata.json": "11b264704e000cfdd9ca009e5798bbf9f9257e47fdf7c10ff2d4fd027ea25d63",
+    "sequence_values.csv": "7fa2bbabfef4a7e4c4335dc232ccf9083ca504d3c522bda06b0fdb239dfda4ed",
+    "signflip_max_abs_t.csv": "dc40b609b001a8d4d3e582f2dcc7a2c19f6724c4d0bf6e2cb10996fa0442757f",
+    "summary.md": "d811f0afa279219a20359fd6cc007ac5adbc41d2a47b1a2ef658014e7d8083ea"
+  },
+  "run": 1,
+  "status": "success"
+}
