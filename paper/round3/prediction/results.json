@@ -1,0 +1,155 @@
+{
+  "feature_sets": {
+    "baseline_plus_residual": {
+      "archived_l2": {
+        "c": 0.01,
+        "classifier_sha256": "b7669c6e3d58cf96de85c1f3277ab4aa9535c4b8294dc002446696003eade266"
+      },
+      "elastic_net": {
+        "companion_c": 0.1,
+        "scores": [
+          {
+            "c": 0.01,
+            "converged": true,
+            "convergence_warning": false,
+            "n_iter": 479,
+            "validation_auroc": 0.8624267578125
+          },
+          {
+            "c": 0.1,
+            "converged": true,
+            "convergence_warning": false,
+            "n_iter": 2045,
+            "validation_auroc": 0.86724853515625
+          },
+          {
+            "c": 1.0,
+            "converged": true,
+            "convergence_warning": false,
+            "n_iter": 9331,
+            "validation_auroc": 0.83544921875
+          }
+        ],
+        "selected_c": 0.1,
+        "selected_converged": true
+      }
+    },
+    "motif_position_composition": {
+      "archived_l2": {
+        "c": 1.0,
+        "classifier_sha256": "157d60dd9269382776326c76b1a62c52d98fefbde217b9d3f94895e1d1dd05ec"
+      },
+      "elastic_net": {
+        "companion_c": 1.0,
+        "scores": [
+          {
+            "c": 0.01,
+            "converged": true,
+            "convergence_warning": false,
+            "n_iter": 14,
+            "validation_auroc": 0.8624267578125
+          },
+          {
+            "c": 0.1,
+            "converged": true,
+            "convergence_warning": false,
+            "n_iter": 46,
+            "validation_auroc": 0.8760986328125
+          },
+          {
+            "c": 1.0,
+            "converged": true,
+            "convergence_warning": false,
+            "n_iter": 137,
+            "validation_auroc": 0.876220703125
+          }
+        ],
+        "selected_c": 1.0,
+        "selected_converged": true
+      }
+    },
+    "residual": {
+      "archived_l2": {
+        "c": 0.01,
+        "classifier_sha256": "65ee2282f8de69b19dc56b75dacf6c2d94465f3eaaba3a131e9e4d229c939098"
+      },
+      "elastic_net": {
+        "companion_c": 0.1,
+        "scores": [
+          {
+            "c": 0.01,
+            "converged": true,
+            "convergence_warning": false,
+            "n_iter": 198,
+            "validation_auroc": 0.59954833984375
+          },
+          {
+            "c": 0.1,
+            "converged": true,
+            "convergence_warning": false,
+            "n_iter": 2069,
+            "validation_auroc": 0.665283203125
+          },
+          {
+            "c": 1.0,
+            "converged": false,
+            "convergence_warning": true,
+            "n_iter": 10000,
+            "validation_auroc": 0.622314453125
+          }
+        ],
+        "selected_c": 0.1,
+        "selected_converged": true
+      }
+    }
+  },
+  "observations": [
+    "elastic_net_selected: combined minus baseline = -0.0211 [-0.0425, 0.0004]; archived L2 = -0.0454 [-0.0770, -0.0152]; sign unchanged; interval includes zero",
+    "elastic_net_converged_companion: combined minus baseline = -0.0211 [-0.0425, 0.0004]; archived L2 = -0.0454 [-0.0770, -0.0152]; sign unchanged; interval includes zero",
+    "residual: elastic-net selected C=0.1 differs from archived L2 C=0.01",
+    "baseline_plus_residual: elastic-net selected C=0.1 differs from archived L2 C=0.01"
+  ],
+  "partitions": {
+    "test": 256,
+    "train": 1024,
+    "validation": 256
+  },
+  "recipe": {
+    "archived_l2_seed": 1729,
+    "blocks": 81,
+    "bootstrap_draws": 10000,
+    "class_weight": "balanced",
+    "grid_C": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "interval": "two-sided 95% percentile over genomic blocks of the test partition",
+    "l1_ratio": 0.5,
+    "max_iter": 10000,
+    "seed": 20261223,
+    "solver": "saga",
+    "standardized": true,
+    "tol": 1e-05
+  },
+  "replay": {
+    "baseline_plus_residual": {
+      "digest_equal": true,
+      "max_abs_prediction_gap": 1.1102230246251565e-16,
+      "selected_c": 0.01,
+      "test_auroc": 0.87451171875
+    },
+    "motif_position_composition": {
+      "digest_equal": true,
+      "max_abs_prediction_gap": 1.1102230246251565e-16,
+      "selected_c": 1.0,
+      "test_auroc": 0.919921875
+    },
+    "residual": {
+      "digest_equal": true,
+      "max_abs_prediction_gap": 1.1102230246251565e-16,
+      "selected_c": 0.01,
+      "test_auroc": 0.669921875
+    }
+  }
+}

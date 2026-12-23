@@ -1,0 +1,10 @@
+contrast,model,estimate,ci_low,ci_high,valid_draws,draws
+baseline_plus_residual minus motif_position_composition,archived_l2,-0.04541015625,-0.07704348875364395,-0.015223474954595917,10000,10000
+baseline_plus_residual minus motif_position_composition,elastic_net_selected,-0.0211181640625,-0.0425220792597542,0.0003755660462025474,10000,10000
+baseline_plus_residual minus motif_position_composition,elastic_net_converged_companion,-0.0211181640625,-0.0425220792597542,0.0003755660462025474,10000,10000
+elastic_net_selected minus archived_l2,motif_position_composition,-0.00091552734375,-0.0026784241644700114,0.0006227063098988288,10000,10000
+elastic_net_converged_companion minus archived_l2,motif_position_composition,-0.00091552734375,-0.0026784241644700114,0.0006227063098988288,10000,10000
+elastic_net_selected minus archived_l2,residual,-0.00445556640625,-0.026892548671295275,0.01880331110978569,10000,10000
+elastic_net_converged_companion minus archived_l2,residual,-0.00445556640625,-0.026892548671295275,0.01880331110978569,10000,10000
+elastic_net_selected minus archived_l2,baseline_plus_residual,0.02337646484375,0.003602341607870707,0.04520999032121455,10000,10000
+elastic_net_converged_companion minus archived_l2,baseline_plus_residual,0.02337646484375,0.003602341607870707,0.04520999032121455,10000,10000

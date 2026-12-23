@@ -1,0 +1,13 @@
+{
+  "output_sha256": {
+    "paired_intervals.csv": "02829074b7dd3aff4d7bf6e8b6e18746344b397ac4bd979e4de28f7d4fb18306",
+    "results.json": "3f1c28835db05f1fe25880bd6f03d6c3aea20a337f9beec580e90b110ef72277",
+    "summary.md": "40272a33e2240aad2c2d302270b00e38dd2e6137d3a82e8f8f7903ccfecb6e63",
+    "test_metrics.csv": "5caaad55926195a251260a15e66ac80eeabbc6d99afdbaefc0213f2efbafa0c3",
+    "test_predictions.csv": "bb33418d8fd41a5460a0964a87ab1e76c0e27b3f87b74d0a532fc6b0dd975bdd",
+    "validation_scores.csv": "66cb203a0893b0ca82bc6037288ac108df6b44cad6b32fc6210fd042a9385b74"
+  },
+  "run": 0,
+  "seconds": 471.7203105000008,
+  "status": "success"
+}
