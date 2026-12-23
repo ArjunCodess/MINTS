@@ -5,7 +5,8 @@ permissions:
 jobs:
   synthetic:
     strategy:
-      fail-fast: true
+      # Both operating systems always report: a failure on one must not hide the result on the other.
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -15,7 +16,9 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          # Exact interpreter recorded in paper/round3/report/lineage.json (the strict figure check compares it);
+          # the same pin as linux-strict-regen.yml.
+          python-version: '3.14.0'
           cache: pip
           cache-dependency-path: |
             requirements*.txt
@@ -25,4 +28,18 @@ jobs:
       # Needs the full history fetched above; the strict regeneration runs in linux-strict-regen.yml.
       - name: Round 3 bundle check
         run: python tools/build_round3.py check
+      # Records the archived-L2 refit (unrounded scaler, coefficients, intercept, test probabilities and the BLAS in
+      # use) so that portability of the frozen classifier digests can be judged numerically. See
+      # docs/round3_evidence.md; the digest assertions themselves live in tests/test_round3_prediction.py.
+      - name: Archived L2 replay record
+        if: always()
+        run: python -c "import sys; sys.path.insert(0, 'tests'); import test_round3_prediction as t; t.write_l2_replay_record('l2_replay_${{ matrix.os }}.json')"
+      - name: Upload the L2 replay record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: l2-replay-${{ matrix.os }}
+          path: l2_replay_${{ matrix.os }}.json
+          if-no-files-found: warn
+          retention-days: 30
       - run: python tools/reproduce_cpu.py
