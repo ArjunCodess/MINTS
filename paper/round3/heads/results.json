@@ -1,0 +1,217 @@
+{
+  "head_effect_range": {
+    "heads_with_ci_excluding_zero": 31,
+    "max": 0.041017222587025,
+    "mean": 0.0023958308551330545,
+    "median": 0.0007178399436507843,
+    "min": -0.028007200670671542
+  },
+  "holm_family_A2": {
+    "vs_other_11_same_layer": 0.007999200079992,
+    "vs_other_143": 0.011398860113988602
+  },
+  "multiplicity_signflip": {
+    "assumption": "conditional on symmetry about zero of block-level effects with exchangeable blocks; not design-based",
+    "cr0_flagged_heads": [],
+    "draws": 9999,
+    "heads_with_adjusted_p_le_0.05": 0,
+    "null_max_abs_t_quantiles": {
+      "0.5": 2.783098476679854,
+      "0.9": 3.4457471344111865,
+      "0.95": 3.6937775412721376,
+      "0.99": 4.210512001428115,
+      "1.0": 5.799887595196956
+    },
+    "observed_argmax_head": "6/7",
+    "observed_max_abs_t": 3.627824351280904,
+    "p_denominator": 10000
+  },
+  "observations": {
+    "blocks": 45,
+    "edits": 135,
+    "heads": 144,
+    "patched_examples": 38880,
+    "roles": 2,
+    "sequence_values_per_head": 64,
+    "sequences": 64
+  },
+  "readout_nulls": {
+    "max_gap_projected_vs_decision_score_effects": 1.677744463284914e-08,
+    "observed_projected_through_true_readout": {
+      "across_head_max_abs": 0.04101722495092472,
+      "across_head_maximum": 0.04101722495092472,
+      "selected_head": 0.015733438751636606,
+      "studentized_maximum": 3.6278275284610926
+    },
+    "true_readout_norm": 1.2039304887183444,
+    "within_chromosome_permutation": {
+      "class_counts_preserved_every_draw": true,
+      "converged_fits": 999,
+      "nonconverged_fits": 0,
+      "readout_norm": {
+        "shuffled_max": 1.2151778705590934,
+        "shuffled_mean": 1.1380418779245238,
+        "shuffled_min": 1.0556466691411266,
+        "true": 1.2039304887183444
+      },
+      "statistics": {
+        "across_head_max_abs": {
+          "draws": 999,
+          "observed": 0.04101722495092472,
+          "quantiles": {
+            "0.5": 0.026032804343263553,
+            "0.9": 0.04111012281138858,
+            "0.95": 0.046905940482984326,
+            "0.99": 0.05473253607707504,
+            "1.0": 0.08797085724068691
+          },
+          "shuffled_mean": 0.0280456051893609,
+          "tail_fraction": 0.102
+        },
+        "across_head_maximum": {
+          "draws": 999,
+          "observed": 0.04101722495092472,
+          "quantiles": {
+            "0.5": 0.021083000278873745,
+            "0.9": 0.037178496861974504,
+            "0.95": 0.04303130749861961,
+            "0.99": 0.05184413127067715,
+            "1.0": 0.0684154801371329
+          },
+          "shuffled_mean": 0.023131370326667008,
+          "tail_fraction": 0.064
+        },
+        "selected_head": {
+          "draws": 999,
+          "observed": 0.015733438751636606,
+          "quantiles": {
+            "0.5": -2.198625906811004e-05,
+            "0.9": 0.007223962466557836,
+            "0.95": 0.009534228384763185,
+            "0.99": 0.013034869977775254,
+            "1.0": 0.018222783922442417
+          },
+          "shuffled_mean": -7.081670995522962e-05,
+          "tail_fraction": 0.003
+        },
+        "studentized_maximum": {
+          "draws": 999,
+          "observed": 3.6278275284610926,
+          "quantiles": {
+            "0.5": 2.9186164675910087,
+            "0.9": 3.7680282805670178,
+            "0.95": 4.088904706784243,
+            "0.99": 4.907878521442401,
+            "1.0": 5.660333666201546
+          },
+          "shuffled_mean": 3.0058180107787456,
+          "tail_fraction": 0.137
+        }
+      }
+    },
+    "within_pair_swap": {
+      "class_counts_preserved_every_draw": true,
+      "converged_fits": 999,
+      "nonconverged_fits": 0,
+      "readout_norm": {
+        "shuffled_max": 1.2301705806549912,
+        "shuffled_mean": 1.1377430406347295,
+        "shuffled_min": 1.06456108106113,
+        "true": 1.2039304887183444
+      },
+      "statistics": {
+        "across_head_max_abs": {
+          "draws": 999,
+          "observed": 0.04101722495092472,
+          "quantiles": {
+            "0.5": 0.02644511053797415,
+            "0.9": 0.04111286561474813,
+            "0.95": 0.04543629306983558,
+            "0.99": 0.05495834934383158,
+            "1.0": 0.07567335310932588
+          },
+          "shuffled_mean": 0.027982498153780195,
+          "tail_fraction": 0.102
+        },
+        "across_head_maximum": {
+          "draws": 999,
+          "observed": 0.04101722495092472,
+          "quantiles": {
+            "0.5": 0.020817749702428272,
+            "0.9": 0.0355476041041428,
+            "0.95": 0.04154408481876458,
+            "0.99": 0.05191486090115162,
+            "1.0": 0.07567335310932588
+          },
+          "shuffled_mean": 0.02277623074062531,
+          "tail_fraction": 0.057
+        },
+        "selected_head": {
+          "draws": 999,
+          "observed": 0.015733438751636606,
+          "quantiles": {
+            "0.5": -0.00012177166422680272,
+            "0.9": 0.006517694541380067,
+            "0.95": 0.008464043278652795,
+            "0.99": 0.012042717408798888,
+            "1.0": 0.016477012110835663
+          },
+          "shuffled_mean": -0.00025323907261696164,
+          "tail_fraction": 0.002
+        },
+        "studentized_maximum": {
+          "draws": 999,
+          "observed": 3.6278275284610926,
+          "quantiles": {
+            "0.5": 2.9364327413963056,
+            "0.9": 3.8344756189112887,
+            "0.95": 4.161514682717638,
+            "0.99": 4.783414720625606,
+            "1.0": 6.800488722199544
+          },
+          "shuffled_mean": 3.0155949531711226,
+          "tail_fraction": 0.152
+        }
+      }
+    }
+  },
+  "selected_head": {
+    "ci_high": 0.025142303536506785,
+    "ci_low": 0.006006831643115039,
+    "effect": 0.01573344128268179,
+    "head": 8,
+    "layer": 5,
+    "rank": {
+      "best_rank": 10,
+      "exact_enumeration": "uniform over the heads; probabilities are counts over the head grid, no sampling",
+      "heads": 144,
+      "random_head_prob_effect_ge_selected": 0.06944444444444445,
+      "random_head_prob_effect_gt_selected": 0.0625,
+      "selected_effect": 0.01573344128268179,
+      "tied_with_selected": 0,
+      "worst_rank": 10
+    },
+    "signflip_adjusted_p": 0.162,
+    "t_cr0": 3.2801960635828897
+  },
+  "specificity_contrasts": {
+    "vs_other_11_same_layer": {
+      "ci_high": 0.025718961184034144,
+      "ci_low": 0.005579396190036901,
+      "draws": 10000,
+      "estimate": 0.015861047385447063,
+      "p_holm": 0.007999200079992,
+      "p_unadjusted": 0.003999600039996,
+      "reference_heads": 11
+    },
+    "vs_other_143": {
+      "ci_high": 0.023046184354751077,
+      "ci_low": 0.003341020091904311,
+      "draws": 10000,
+      "estimate": 0.013430880430538587,
+      "p_holm": 0.011398860113988602,
+      "p_unadjusted": 0.011398860113988602,
+      "reference_heads": 143
+    }
+  }
+}
