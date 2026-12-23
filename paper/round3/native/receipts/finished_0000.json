@@ -1,0 +1,16 @@
+{
+  "artifacts_sha256": {
+    "case_scores.csv": "309d947ba0c2bb55aa58bd7182a229b46061febce9ccc19f6489f9558c20be7b",
+    "cluster_scores.csv": "16d3e8e9b07bbb91ce3e053a87117e828e230ef655196e159c79ef4af8017e64",
+    "intervals.csv": "b7ab31eb5a72968645f9607c227994c03a189fc206e9861438c8ad4f011cb377",
+    "query_scores.csv": "c5bc8adc014a1b77c8734cd6302b6aa958fad2ec28bb2583aa86af4244a70820",
+    "report.md": "3da508d2bc94a3eed02f090f63c9859ce6e31a23249509695291a0edc51440c2",
+    "run_metadata.json": "fef0c963e03a3b9268e841648fc449c7e3ab57d736a7bf02c1a7e030a7cf7a87",
+    "summary.json": "65d7d5b0381a1201a4d84aec274f3951c73a82a7d59ad2371323ac1434f7d548"
+  },
+  "elapsed_seconds": 320.69595217704773,
+  "ended_utc": "2026-12-23T08:24:23.298919+00:00",
+  "run": 0,
+  "status": "success",
+  "verdict": "weak ablation detectable (ablation minus archived sham: 0.289911, 95% interval [0.265697, 0.316288]); strong ablation detectable (ablation minus archived sham: 0.318421, 95% interval [0.2858, 0.353749]); dose ordering consistent: strong-minus-weak interval lies above 0"
+}
