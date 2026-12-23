@@ -10,7 +10,11 @@ import pytest
 from tools import verify_linux_reports as v
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMITTED_PDFS = [ROOT / "paper/sensitivity/sensitivity.pdf", ROOT / "paper/round2/round2.pdf"]
+COMMITTED_PDFS = [
+    ROOT / "paper/sensitivity/sensitivity.pdf",
+    ROOT / "paper/round2/round2.pdf",
+    *sorted((ROOT / "paper/round3/report").glob("fig_*.pdf")),
+]
 
 
 def dumps(payload: object) -> bytes:
@@ -77,6 +81,11 @@ def test_environment_fields_in_lineage_are_value_differences() -> None:
         (v.ROUND2, {"round2.pdf": v.PDF_RECOMPRESSED, "lineage.json": v.IDENTICAL}, True),
         (v.ROUND2, {"round2.pdf": v.PDF_RECOMPRESSED, "lineage.json": v.LINEAGE_PDF_HASH}, False),
         (v.ROUND2, {"round2.pdf": v.PDF_CONTENT, "lineage.json": v.IDENTICAL}, False),
+        (v.ROUND3, {"fig_heads.pdf": v.PDF_RECOMPRESSED, "fig_auroc.pdf": v.IDENTICAL, "lineage.json": v.IDENTICAL}, True),
+        # The Round 3 lineage records decoded-content digests only, so a changed lineage is never a PDF hash move.
+        (v.ROUND3, {"fig_heads.pdf": v.PDF_RECOMPRESSED, "lineage.json": v.LINEAGE_PDF_HASH}, False),
+        (v.ROUND3, {"fig_heads.pdf": v.PDF_CONTENT, "lineage.json": v.IDENTICAL}, False),
+        (v.ROUND3, {"claims.json": v.ORDER_OR_FLOAT, "lineage.json": v.IDENTICAL}, False),
         (v.SENSITIVITY, {"sensitivity.pdf": v.PDF_RECOMPRESSED, "lineage.json": v.LINEAGE_PDF_HASH}, True),
         (v.SENSITIVITY, {"sensitivity.pdf": v.PDF_CONTENT, "lineage.json": v.LINEAGE_PDF_HASH}, False),
         (v.SENSITIVITY, {"sensitivity.pdf": v.IDENTICAL, "lineage.json": v.VALUES}, False),
@@ -216,21 +225,23 @@ def test_build_environment_varies_hash_seed_and_drops_overrides(monkeypatch: pyt
 class FakeRepository:
     """Stand-in for clones and builder subprocesses: builds copy the committed bundles."""
 
-    def __init__(self, tmp_path: Path, round2_revision: str) -> None:
+    def __init__(self, tmp_path: Path, round2_revision: str, round3_revision: str) -> None:
         self.calls: list[tuple[list[str], Path, str]] = []
         self.clones: dict[str, Path] = {}
         self.round2_revision = round2_revision
+        self.round3_revision = round3_revision
         self.mutate: tuple[str, str] | None = None
         self.recompress: str | None = None
         self.failing: str | None = None
 
     def clone(self, revision: str, destination: Path) -> Path:
-        for bundle in v.BUNDLES:
-            shutil.copytree(ROOT / "paper" / bundle, destination / "paper" / bundle)
-        lineage = destination / "paper/round2/lineage.json"
-        payload = json.loads(lineage.read_text(encoding="utf-8"))
-        payload["source_revision"]["head"] = self.round2_revision
-        lineage.write_bytes(dumps(payload))
+        for bundle, relpath in v.BUNDLE_PATHS.items():
+            shutil.copytree(ROOT / relpath, destination / relpath)
+        for bundle, recorded in ((v.ROUND2, self.round2_revision), (v.ROUND3, self.round3_revision)):
+            lineage = destination / v.BUNDLE_PATHS[bundle] / "lineage.json"
+            payload = json.loads(lineage.read_text(encoding="utf-8"))
+            payload["source_revision"]["head"] = recorded
+            lineage.write_bytes(dumps(payload))
         self.clones[revision] = destination
         return destination
 
@@ -241,10 +252,12 @@ class FakeRepository:
         target = None
         if "--output-dir" in args:
             target, bundle = Path(args[args.index("--output-dir") + 1]), v.SENSITIVITY
-        elif "build" in args:
+        elif args[:2] == ["tools/build_round2.py", "build"]:
             target, bundle = Path(args[args.index("--out") + 1]), v.ROUND2
+        elif args[:2] == ["tools/build_round3.py", "build"]:
+            target, bundle = Path(args[args.index("--out") + 1]), v.ROUND3
         if target is not None:
-            shutil.copytree(self.clones[next(iter(self.clones))] / "paper" / bundle, target)
+            shutil.copytree(self.clones[next(iter(self.clones))] / v.BUNDLE_PATHS[bundle], target)
             if self.mutate and self.mutate[0] == bundle and hash_seed == "1":
                 path = target / self.mutate[1]
                 path.write_bytes(path.read_bytes() + b"\n")
@@ -255,13 +268,13 @@ class FakeRepository:
 
 def recompress_bundle_pdf(target: Path, bundle: str) -> None:
     """What a build with another zlib produces: same decoded PDF content, other bytes, self-consistent hashes."""
-    pdf = target / f"{bundle}.pdf"
-    data = pdf.read_bytes()
-    parts, cursor = [], 0
-    for _, start, end, _, decoded in v.pdf_streams(data):
-        parts += [data[cursor:start], zlib.compress(decoded, 9)]
-        cursor = end
-    pdf.write_bytes(b"".join([*parts, data[cursor:]]))
+    for pdf in sorted(target.glob("*.pdf")):
+        data = pdf.read_bytes()
+        parts, cursor = [], 0
+        for _, start, end, _, decoded in v.pdf_streams(data):
+            parts += [data[cursor:start], zlib.compress(decoded, 9)]
+            cursor = end
+        pdf.write_bytes(b"".join([*parts, data[cursor:]]))
     if bundle == v.SENSITIVITY:
         lineage = target / "lineage.json"
         payload = json.loads(lineage.read_text(encoding="utf-8"))
@@ -271,8 +284,8 @@ def recompress_bundle_pdf(target: Path, bundle: str) -> None:
 
 @pytest.fixture
 def fake(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> FakeRepository:
-    head, recorded = "1" * 40, "2" * 40
-    repository = FakeRepository(tmp_path, recorded)
+    head, recorded2, recorded3 = "1" * 40, "2" * 40, "3" * 40
+    repository = FakeRepository(tmp_path, recorded2, recorded3)
     monkeypatch.setattr(v, "git", lambda *args, cwd=ROOT: head)
     monkeypatch.setattr(v, "clone", repository.clone)
     monkeypatch.setattr(v, "run", repository.run)
@@ -284,13 +297,26 @@ def test_verify_passes_only_when_every_file_matches(fake: FakeRepository, tmp_pa
     assert v.verify(tmp_path / "scratch-ok", same_platform_only=False) == 0
     out = capsys.readouterr().out
     assert "Strict regeneration verification: PASS" in out
-    assert set(fake.clones) == {"1" * 40, "2" * 40}, "Round 2 must be rebuilt at its recorded revision"
-    round2_builds = [(cwd, seed) for args, cwd, seed in fake.calls if "build" in args and "--out" in args]
-    assert round2_builds == [(fake.clones["2" * 40], "1"), (fake.clones["2" * 40], "2")]
+    assert set(fake.clones) == {"1" * 40, "2" * 40, "3" * 40}, "Rounds 2 and 3 must be rebuilt at their recorded revisions"
+    for script, revision in (("tools/build_round2.py", "2" * 40), ("tools/build_round3.py", "3" * 40)):
+        builds = [(cwd, seed) for args, cwd, seed in fake.calls if args[:2] == [script, "build"] and "--out" in args]
+        assert builds == [(fake.clones[revision], "1"), (fake.clones[revision], "2")]
     assert any("--strict" in args for args, *_ in fake.calls)
+    assert any(args == ["tools/build_round3.py", "check", "--strict"] for args, *_ in fake.calls)
 
 
-@pytest.mark.parametrize("bundle,name", [(v.SENSITIVITY, "sensitivity.tex"), (v.ROUND2, "support.json")])
+def test_verify_reuses_one_clone_when_both_bundles_record_the_same_revision(
+    fake: FakeRepository, tmp_path: Path
+) -> None:
+    fake.round3_revision = fake.round2_revision
+    assert v.verify(tmp_path / "scratch-shared", same_platform_only=False) == 0
+    assert set(fake.clones) == {"1" * 40, "2" * 40}
+
+
+@pytest.mark.parametrize(
+    "bundle,name",
+    [(v.SENSITIVITY, "sensitivity.tex"), (v.ROUND2, "support.json"), (v.ROUND3, "claims.json"), (v.ROUND3, "tables.tex")],
+)
 def test_verify_fails_on_any_byte_difference(fake: FakeRepository, tmp_path: Path, bundle: str, name: str,
                                              capsys: pytest.CaptureFixture[str]) -> None:
     fake.mutate = (bundle, name)
@@ -301,24 +327,40 @@ def test_verify_fails_on_any_byte_difference(fake: FakeRepository, tmp_path: Pat
     assert "Strict regeneration verification: FAIL" in out
 
 
-@pytest.mark.parametrize("bundle", [v.SENSITIVITY, v.ROUND2])
+@pytest.mark.parametrize("bundle", [v.SENSITIVITY, v.ROUND2, v.ROUND3])
 def test_verify_accepts_pdf_recompression_by_decoded_content(fake: FakeRepository, tmp_path: Path, bundle: str,
                                                             capsys: pytest.CaptureFixture[str]) -> None:
     fake.recompress = bundle
     assert v.verify(tmp_path / "scratch-zlib", same_platform_only=False) == 0
     out = capsys.readouterr().out
-    assert f"{bundle}.pdf: {v.PDF_RECOMPRESSED}" in out
+    pdf_name = "fig_heads.pdf" if bundle == v.ROUND3 else f"{bundle}.pdf"
+    assert f"{pdf_name}: {v.PDF_RECOMPRESSED}" in out
     assert "Strict regeneration verification: PASS" in out
     strict_sensitivity = any(args[:3] == ["tools/build_sensitivity.py", "--check", "--strict"]
                              for args, *_ in fake.calls)
     # The frozen sensitivity checker compares PDF bytes, so it runs only when the compressor reproduced them.
     assert strict_sensitivity is (bundle != v.SENSITIVITY)
     assert any(args[:2] == ["tools/build_round2.py", "check"] and "--strict" in args for args, *_ in fake.calls)
+    assert any(args == ["tools/build_round3.py", "check", "--strict"] for args, *_ in fake.calls)
 
 
 def test_verify_fails_when_a_builder_check_fails(fake: FakeRepository, tmp_path: Path) -> None:
     fake.failing = "--check --strict"
     assert v.verify(tmp_path / "scratch-check", same_platform_only=False) == 1
+
+
+def test_round3_bundle_is_registered_with_its_directory_and_receipt() -> None:
+    from tools import build_round3 as r3
+
+    assert v.BUNDLES[v.ROUND3] == r3.BUNDLE_FILES
+    assert v.BUNDLE_PATHS[v.ROUND3] == "paper/round3/report"
+    assert v.RECEIPTS[v.ROUND3] == frozenset({r3.METADATA_NAME})
+    # The Round 3 lineage holds decoded-content digests, never a PDF file hash, so it must match byte for byte.
+    assert v.ROUND3 not in v.PDF_HASH_IN_LINEAGE
+    for relpath in v.BUNDLE_PATHS.values():
+        assert (ROOT / relpath / "lineage.json").is_file()
+    revision = v.recorded_revision(ROOT, v.ROUND3)
+    assert len(revision) == 40
 
 
 def test_same_platform_only_skips_committed_comparison(fake: FakeRepository, tmp_path: Path,
@@ -345,3 +387,4 @@ def test_verifier_is_linted_and_the_linux_job_is_blocking_and_pins_the_recorded_
     assert not any("continue-on-error" in line for line in job.splitlines() if not line.lstrip().startswith("#"))
     assert "python-version: '3.14.0'" in job
     assert "python tools/verify_linux_reports.py" in job
+    assert "paper/round3/report" in workflow.split("jobs:", 1)[0]

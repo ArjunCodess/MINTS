@@ -1,10 +1,13 @@
 name: linux strict regeneration
-# Regenerates paper/sensitivity and paper/round2 on Linux and requires byte identity with the committed bundles for
-# every JSON, CSV and TeX file, and identical decoded content for each PDF (compressed bytes depend on zlib). The
-# timestamp and environment receipt paper/round2/run_metadata.json is checked for presence only, and the frozen
-# paper/sensitivity/lineage.json may differ only in the file hash it records for a content-identical PDF. On failure
-# tools/verify_linux_reports.py prints a per-file classification. See docs/linux_reproduction.md. Kept separate from
-# cpu.yml so the existing jobs are unaffected.
+# Regenerates paper/sensitivity, paper/round2 and paper/round3/report on Linux and requires byte identity with the
+# committed bundles for every JSON, CSV and TeX file, and identical decoded content for each PDF (compressed bytes
+# depend on zlib). The timestamp and environment receipts paper/round2/run_metadata.json and
+# paper/round3/report/run_metadata.json are checked for presence only, and the frozen paper/sensitivity/lineage.json
+# may differ only in the file hash it records for a content-identical PDF. The Round 3 builder reads only saved
+# outputs (no checkpoint, network or inference): it validates the run receipts against the git history, recomputes
+# the headline estimands from the per-row outputs and, with check --strict, regenerates every figure and compares
+# it by decoded content. On failure tools/verify_linux_reports.py prints a per-file classification. See
+# docs/linux_reproduction.md. Kept separate from cpu.yml so the existing jobs are unaffected.
 on:
   push:
   pull_request:
@@ -34,11 +37,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # the Round 2 bundle is rebuilt at its recorded source revision
+          fetch-depth: 0  # the Round 2 and Round 3 bundles are rebuilt at their recorded source revisions; Round 3 also reads run history
       - uses: actions/setup-python@v5
         with:
-          # Exact interpreter recorded in paper/round2/lineage.json; numpy, scipy and matplotlib are pinned there
-          # and in requirements.txt.
+          # Exact interpreter recorded in paper/round2/lineage.json and paper/round3/report/lineage.json; numpy,
+          # scipy and matplotlib are pinned there and in requirements.txt.
           python-version: '3.14.0'
           cache: pip
           cache-dependency-path: |

@@ -1,4 +1,4 @@
-"""Regenerate the sensitivity and Round 2 report bundles and require byte identity with the committed ones.
+"""Regenerate the sensitivity, Round 2 and Round 3 report bundles and require byte identity with the committed ones.
 
 The check works on fresh clones of the repository, never on the working tree:
 
@@ -6,12 +6,16 @@ The check works on fresh clones of the repository, never on the working tree:
   the sensitivity bundle is regenerated from it.
 * ``round2-source``: a clone at the ``source_revision.head`` recorded in ``paper/round2/lineage.json``. The Round 2
   builder records the commit it ran from, so a rebuild at any later commit would differ by construction.
+* ``round3-source``: the same for ``paper/round3/report/lineage.json``. The Round 3 builder reads only the saved
+  outputs under ``paper/round3`` and validates their receipts against the git history of that clone, so it needs no
+  checkpoint, network or inference.
 
 Each bundle is built twice (with different ``PYTHONHASHSEED`` values, to expose hash-order dependence). The two
 builds must match each other, and the first must match the committed bundle:
 
-* every JSON, CSV and TeX file byte for byte, including ``paper/round2/lineage.json``, which records no OS, CPU,
-  zlib or FreeType fact and identifies the PDF by decoded content;
+* every JSON, CSV and TeX file byte for byte, including ``paper/round2/lineage.json`` and
+  ``paper/round3/report/lineage.json``, which record no OS, CPU, zlib or FreeType fact and identify each PDF by
+  decoded content;
 * each PDF by decoded content: every Flate stream must decompress to the same bytes and every other byte must match
   once stream lengths and xref offsets are blanked (``build_round2.pdf_skeleton``). Compressed stream bytes depend
   on the zlib implementation (zlib-ng in the python.org Windows build, the system zlib on Linux) and are reported
@@ -19,9 +23,11 @@ builds must match each other, and the first must match the committed bundle:
 * ``paper/sensitivity/lineage.json`` byte for byte, except that it may differ in the SHA-256 it records for
   ``sensitivity.pdf`` when that PDF is content-identical. That bundle and its generator are frozen by the Round 2
   design (``preserve_against_base_sha``), so its PDF file hash cannot move out of the lineage;
-* ``run_metadata.json`` (timestamps, durations, observed environment, PDF file hash) for presence only.
+* ``run_metadata.json`` (timestamps, durations, observed environment, PDF file hashes; for Round 3 also the largest
+  observed recomputation differences) for presence only.
 
-The builders' own read-only checks also run on the committed bundles. On any difference the file is classified
+The builders' own read-only checks also run on the committed bundles (``build_round3.py check --strict`` also
+recomputes the headline estimands from the per-row outputs and regenerates every figure). On any difference the file is classified
 (line endings, key or row order, floats within the report tolerance, PDF recompression with identical decoded
 content, the sensitivity lineage PDF hash, or a real value difference) so a platform failure can be diagnosed from
 the log alone.
@@ -57,16 +63,25 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools import build_round2 as r2
+from tools import build_round3 as r3
 from tools import build_sensitivity as r1
 
 SENSITIVITY = "sensitivity"
 ROUND2 = "round2"
+ROUND3 = "round3"
 BUNDLES: dict[str, frozenset[str]] = {
     SENSITIVITY: frozenset((*r1.OUTPUT_FILES, "lineage.json")),
     ROUND2: r2.BUNDLE_FILES,
+    ROUND3: r3.BUNDLE_FILES,
 }
+# Directory of each committed bundle, relative to the repository root.
+BUNDLE_PATHS: dict[str, str] = {SENSITIVITY: "paper/sensitivity", ROUND2: r2.BUNDLE_NAME, ROUND3: r3.BUNDLE_NAME}
 # Files that record wall-clock time, durations and the observed environment; compared for presence only.
-RECEIPTS: dict[str, frozenset[str]] = {SENSITIVITY: frozenset(), ROUND2: frozenset({r2.METADATA_NAME})}
+RECEIPTS: dict[str, frozenset[str]] = {
+    SENSITIVITY: frozenset(),
+    ROUND2: frozenset({r2.METADATA_NAME}),
+    ROUND3: frozenset({r3.METADATA_NAME}),
+}
 # Bundles whose frozen lineage records the PDF file hash; that one field may follow a content-identical PDF.
 PDF_HASH_IN_LINEAGE = frozenset({SENSITIVITY})
 REL_TOL = min(r1.CHECK_RELATIVE_TOLERANCE, r2.REL_TOL)
@@ -322,6 +337,7 @@ def print_environment() -> None:
     print("Runtime:", platform.platform(), platform.python_implementation(), platform.python_version())
     print("Round 2 receipt fields here:", r2.package_versions(), r2.platform_record())
     print("Round 2 run_metadata environment here:", json.dumps(r2.environment_record(), sort_keys=True))
+    print("Round 3 receipt fields here:", r3.package_versions(), r3.platform_record())
     print("Packages:", installed)
     print("Runner:", {key: os.environ.get(key) for key in ("ImageOS", "ImageVersion", "RUNNER_ARCH")})
     print(f"zlib compile={zlib.ZLIB_VERSION} runtime={zlib.ZLIB_RUNTIME_VERSION}; "
@@ -373,12 +389,18 @@ def clone(revision: str, destination: Path) -> Path:
     return destination
 
 
-def recorded_round2_revision(checkout: Path) -> str:
-    lineage = json.loads((checkout / r2.BUNDLE_NAME / r2.LINEAGE_NAME).read_text(encoding="utf-8"))
+def recorded_revision(checkout: Path, bundle: str) -> str:
+    """The commit a bundle's builder recorded as its source (``lineage.json`` ``source_revision.head``)."""
+    relpath = f"{BUNDLE_PATHS[bundle]}/lineage.json"
+    lineage = json.loads((checkout / relpath).read_text(encoding="utf-8"))
     revision = lineage["source_revision"]["head"]
     if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
-        raise SystemExit(f"paper/round2/lineage.json has no usable source_revision.head: {revision!r}")
+        raise SystemExit(f"{relpath} has no usable source_revision.head: {revision!r}")
     return revision
+
+
+def recorded_round2_revision(checkout: Path) -> str:
+    return recorded_revision(checkout, ROUND2)
 
 
 # --------------------------------------------------------------------------- orchestration
@@ -387,9 +409,15 @@ def recorded_round2_revision(checkout: Path) -> str:
 def verify(scratch: Path, *, same_platform_only: bool) -> int:
     head_sha = git("rev-parse", "HEAD")
     head = clone(head_sha, scratch / "head")
-    round2_sha = recorded_round2_revision(head)
-    source = {SENSITIVITY: head, ROUND2: head if round2_sha == head_sha else clone(round2_sha, scratch / "round2-source")}
-    print(f"HEAD={head_sha}; Round 2 bundle regenerated from its recorded revision {round2_sha}", flush=True)
+    recorded = {ROUND2: recorded_revision(head, ROUND2), ROUND3: recorded_revision(head, ROUND3)}
+    checkouts = {head_sha: head}
+    source = {SENSITIVITY: head}
+    for bundle, sha in recorded.items():
+        if sha not in checkouts:
+            checkouts[sha] = clone(sha, scratch / f"{bundle}-source")
+        source[bundle] = checkouts[sha]
+    print(f"HEAD={head_sha}; Round 2 bundle regenerated from its recorded revision {recorded[ROUND2]}; "
+          f"Round 3 bundle from {recorded[ROUND3]}", flush=True)
 
     checks: dict[str, bool] = {"environment": run([str(Path(__file__).resolve()), "--environment"], head, scratch)}
     builds = {seed: scratch / f"build-seed{seed}" for seed in ("1", "2")}
@@ -400,6 +428,8 @@ def verify(scratch: Path, *, same_platform_only: bool) -> int:
             hash_seed=seed)
         checks[f"build round2 (seed {seed})"] = run(
             ["tools/build_round2.py", "build", "--out", str(out / ROUND2)], source[ROUND2], scratch, hash_seed=seed)
+        checks[f"build round3 (seed {seed})"] = run(
+            ["tools/build_round3.py", "build", "--out", str(out / ROUND3)], source[ROUND3], scratch, hash_seed=seed)
 
     first, second = builds.values()
     tables: dict[str, dict[str, str]] = {}
@@ -409,7 +439,7 @@ def verify(scratch: Path, *, same_platform_only: bool) -> int:
     if not same_platform_only:
         for bundle in BUNDLES:
             tables[f"committed vs regenerated / {bundle}"] = compare_bundles(
-                head / "paper" / bundle, first / bundle, bundle, f"Committed vs regenerated / {bundle}")
+                head / BUNDLE_PATHS[bundle], first / bundle, bundle, f"Committed vs regenerated / {bundle}")
         checks["sensitivity --check (committed)"] = run(["tools/build_sensitivity.py", "--check"], head, scratch)
         pdf_name = "sensitivity.pdf"
         if tables[f"committed vs regenerated / {SENSITIVITY}"].get(pdf_name) == IDENTICAL:
@@ -421,6 +451,7 @@ def verify(scratch: Path, *, same_platform_only: bool) -> int:
                   f"Round 2 design, so the content comparison above is the strict check here.", flush=True)
         checks["round2 check --full --strict (committed)"] = run(
             ["tools/build_round2.py", "check", "--bundle", r2.BUNDLE_NAME, "--full", "--strict"], head, scratch)
+        checks["round3 check --strict (committed)"] = run(["tools/build_round3.py", "check", "--strict"], head, scratch)
 
     print("\n== Summary")
     for label, ok in checks.items():

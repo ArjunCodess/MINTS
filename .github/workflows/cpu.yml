@@ -20,4 +20,9 @@ jobs:
           cache-dependency-path: |
             requirements*.txt
       - run: python -m pip install -r requirements-cpu.txt -r requirements-quality.txt
+      # Surfaced as its own step (it is also part of the runner): receipts and run history of Round 3 packages A to D,
+      # headline estimands recomputed from the saved per-row outputs, figures checked against their coordinate files.
+      # Needs the full history fetched above; the strict regeneration runs in linux-strict-regen.yml.
+      - name: Round 3 bundle check
+        run: python tools/build_round3.py check
       - run: python tools/reproduce_cpu.py
