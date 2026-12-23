@@ -404,19 +404,103 @@ def test_working_tolerance_rule() -> None:
         rh.working_tolerance(float("nan"))
 
 
-def test_compare_replay_reports_maximum_and_requires_equal_keys() -> None:
-    key = ("s", 0, "motif")
-    ours = {key: {"clean_score": 1.0, "corrupted_score": 2.0, "patched_score": 3.0}}
-    archived = {key: {"clean_score": 1.0 + 1e-6, "corrupted_score": 2.0, "patched_score": 3.0 - 3e-6}}
-    report = rh.compare_replay(ours, archived)
-    assert report["max_abs"] == pytest.approx(3e-6, rel=1e-3)
-    assert report["max_abs_patched_minus_corrupted"] == pytest.approx(3e-6, rel=1e-3)
-    assert report["worst_score_rows"][0]["score"] == "patched_score"
-    common_mode = {key: {"clean_score": 1.0, "corrupted_score": 2.0 + 5e-4, "patched_score": 3.0 + 5e-4}}
-    shifted = rh.compare_replay(common_mode, {key: {"clean_score": 1.0, "corrupted_score": 2.0, "patched_score": 3.0}})
-    assert shifted["max_abs"] == pytest.approx(5e-4) and shifted["max_abs_patched_minus_corrupted"] < 1e-12
+def _row(clean: float, corrupted: float, patched: float) -> dict[str, float]:
+    return {"clean_score": clean, "corrupted_score": corrupted, "patched_score": patched}
+
+
+def _edit_rows(offset: float = 0.0, edits: int = 2) -> dict[tuple[str, int, str], dict[str, float]]:
+    rows: dict[tuple[str, int, str], dict[str, float]] = {}
+    for edit in range(edits):
+        rows[("s", edit, "motif")] = _row(1.0, 2.0 + offset, 3.0 + offset + 0.1 * edit)
+        rows[("s", edit, "sham")] = _row(1.0, 2.5, 2.6)
+    return rows
+
+
+def test_replay_common_mode_shift_cancels_in_endpoint_and_is_descriptive_only() -> None:
+    shifted = _edit_rows(offset=5e-4)  # corrupted and patched of the motif rows move together by 5e-4
+    record = rh.compare_replay(shifted, _edit_rows(), token_counts={("s", 0, "motif"): 45, ("s", 1, "motif"): 44})
+    assert record["stop_reasons"] == [] and record["keys_equal"]
+    assert record["max_abs_e"] < 1e-12 and record["max_abs_c"] < 1e-12
+    rh.check_replay(record)  # no stop
+    raw = record["raw"]
+    assert raw["max_abs"] == pytest.approx(5e-4) and raw["max_abs_by_score"]["clean_score"] == 0.0
+    flagged = raw["rows_above_ceiling"]
+    assert {(tuple(r["key"]), r["score"]) for r in flagged} == {
+        (("s", 0, "motif"), "corrupted_score"), (("s", 0, "motif"), "patched_score"),
+        (("s", 1, "motif"), "corrupted_score"), (("s", 1, "motif"), "patched_score"),
+    }
+    assert {r["corrupted_token_count"] for r in flagged} == {44, 45}
+    assert record["row_count"] == 4 and record["edit_count"] == 2
+
+
+def test_replay_stop_rules_use_e_and_c_with_a_strict_ceiling() -> None:
+    base = _edit_rows()
+    over = {k: dict(v) for k, v in base.items()}
+    over[("s", 0, "motif")]["patched_score"] += 2.5e-4  # moves e and c by 2.5e-4
+    record = rh.compare_replay(over, base)
+    assert record["max_abs_e"] == pytest.approx(2.5e-4) and record["max_abs_c"] == pytest.approx(2.5e-4)
+    assert len(record["stop_reasons"]) == 2
+    with pytest.raises(rh.HeadsError, match="replay stop"):
+        rh.check_replay(record)
+    # a contrast-only breach also stops: motif and sham move by the same endpoint amount in opposite directions
+    contrast = {k: dict(v) for k, v in base.items()}
+    contrast[("s", 0, "motif")]["patched_score"] += 1.5e-4
+    contrast[("s", 0, "sham")]["patched_score"] -= 1.5e-4
+    record = rh.compare_replay(contrast, base)
+    assert record["max_abs_e"] == pytest.approx(1.5e-4) and record["max_abs_c"] == pytest.approx(3e-4)
+    assert len(record["stop_reasons"]) == 1 and "c is" in record["stop_reasons"][0]
+    # equal to the bound passes (strict "exceeds")
+    equal = rh.compare_replay(base, base, ceiling=0.0)
+    assert equal["stop_reasons"] == []
+
+
+def test_replay_stops_on_key_mismatch_and_nonfinite_without_nan_in_the_record() -> None:
+    base = _edit_rows()
+    other = {("t", k[1], k[2]): v for k, v in base.items()}
+    record = rh.compare_replay(base, other)
+    assert not record["keys_equal"] and record["stop_reasons"]
+    broken = {k: dict(v) for k, v in base.items()}
+    broken[("s", 1, "sham")]["patched_score"] = float("nan")
+    record = rh.compare_replay(broken, base)
+    assert record["stop_reasons"] and "non-finite" in record["stop_reasons"][0]
+    assert json.dumps(record, allow_nan=False)  # a failure receipt can be written
     with pytest.raises(rh.HeadsError):
-        rh.compare_replay(ours, {("t", 0, "motif"): archived[key]})
+        rh.check_replay(record)
+
+
+def test_replay_ties_rank_in_sorted_key_order_and_record_holds_every_row() -> None:
+    base = {("b", 0, "motif"): _row(1.0, 2.0, 3.0), ("a", 0, "motif"): _row(1.0, 2.0, 3.0), ("a", 0, "sham"): _row(1.0, 2.0, 3.0), ("b", 0, "sham"): _row(1.0, 2.0, 3.0)}
+    shifted = {k: _row(1.0 + 2**-20, 2.0 + 2**-20, 3.0 + 2**-20) for k in base}  # every raw score ties exactly
+    record = rh.compare_replay(shifted, base)
+    top = record["raw"]["five_largest_rows"]
+    keys = [(tuple(r["key"]), r["score"]) for r in top]
+    assert keys == sorted(keys)  # ties break in ascending key order, not reverse
+    assert keys[0] == (("a", 0, "motif"), "clean_score")
+    assert len(record["rows"]) == 4 and len(record["edits"]) == 2
+    assert all("e_ours" in r and "abs_difference_raw" in r for r in record["rows"])
+
+
+def test_optimized_check_uses_e_within_tolerance_and_c_within_twice_it() -> None:
+    single = {(5, 8, *k): v for k, v in _edit_rows().items()}
+    close = {(5, 8, *k): dict(v) for k, v in _edit_rows().items()}
+    close[(5, 8, "s", 0, "motif")]["patched_score"] += 9e-6  # e off by 9e-6, c off by 9e-6
+    record = rh.compare_optimized_to_single(close, single, 1e-5)
+    assert record["passed"] and record["tolerance_c"] == pytest.approx(2e-5)
+    close[(5, 8, "s", 0, "sham")]["patched_score"] -= 9e-6  # c now off by 1.8e-5 (within 2 x), e still within
+    record = rh.compare_optimized_to_single(close, single, 1e-5)
+    assert record["passed"] and record["max_abs_c"] == pytest.approx(1.8e-5)
+    close[(5, 8, "s", 0, "sham")]["patched_score"] -= 3e-6  # e of the sham row off by 1.2e-5, c by 2.1e-5: both fail
+    record = rh.compare_optimized_to_single(close, single, 1e-5)
+    assert not record["passed"] and len(record["failures"]) == 2 and "contrast c" in record["failures"][1]
+    capped = rh.compare_optimized_to_single(single, single, 1.5e-4)
+    assert capped["tolerance_c"] == pytest.approx(rh.HARD_CEILING_ABS)  # min(2 x tolerance, ceiling)
+    # a raw-only common-mode difference decides nothing
+    raw_only = {k: dict(v) for k, v in single.items()}
+    raw_only[(5, 8, "s", 0, "motif")]["corrupted_score"] += 4e-4
+    raw_only[(5, 8, "s", 0, "motif")]["patched_score"] += 4e-4
+    record = rh.compare_optimized_to_single(raw_only, single, 1e-5)
+    assert record["passed"] and len(record["raw"]["rows_above_ceiling"]) == 2
+    assert not rh.compare_optimized_to_single({}, single, 1e-5)["passed"]
 
 
 def test_timing_projection_formula_and_frozen_synthetic_sequences(design: contract.Design) -> None:
