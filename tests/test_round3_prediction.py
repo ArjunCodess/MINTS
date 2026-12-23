@@ -1,4 +1,5 @@
 import copy
+import csv
 import json
 import platform
 import sys
@@ -301,13 +302,82 @@ def write_l2_replay_record(path: str) -> None:
     Path(path).write_text(json.dumps(l2_replay_record()), encoding="utf-8")
 
 
+# The frozen classifier digests are SHA-256 of the raw bytes of the fitted scaler, coefficients and intercept. L2
+# logistic regression is solved with floating-point dot products whose summation order depends on the BLAS kernel, so
+# the bytes are not portable: the same code, versions and data give coefficients that differ in the last bits on a
+# machine whose OpenBLAS selects another CPU kernel (measured: Linux and Windows hosted runners use the SkylakeX
+# kernel, the machine that produced the archive the Haswell kernel; see docs/round3_evidence.md). Exact digest
+# equality is therefore asserted only where the BLAS is the one under which the digests were produced; everywhere
+# the replay must reproduce the selected C, the archived test probabilities and the unrounded reference coefficients
+# to the tolerance below. Observed worst differences on the hosted runners: 8.2e-14 (probabilities) and 3.5e-14
+# (coefficients), so 1e-9 leaves four orders of magnitude of headroom.
+L2_REPLAY_TOLERANCE = 1e-9
+L2_REFERENCE = ROOT / "tests/data/round3_l2_reference.json"
+
+
+def _digest_of_reference(entry: dict[str, Any]) -> str:
+    """``classifier_digest`` recomputed from stored arrays (same bytes as the fitted pipeline hands to it)."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    for values in (entry["scaler_mean"], entry["scaler_scale"], [entry["coef"]], entry["intercept"]):
+        digest.update(np.asarray(values, dtype=np.float64).tobytes())
+    digest.update(np.asarray([0, 1], dtype=np.int64).tobytes())
+    return digest.hexdigest()
+
+
+def reference_blas_environment() -> bool:
+    """True on the BLAS under which the frozen digests were produced: Windows with every OpenBLAS on the Haswell kernel.
+
+    The archive's run_metadata.json does not record the BLAS kernel. This condition is inferred: it is the environment
+    in which the replay reproduces all three frozen digests bit for bit, whereas the SkylakeX kernel of the hosted
+    Windows and Linux runners does not (same OpenBLAS 0.3.31.188.0 build, same Python, same wheels).
+    """
+    from threadpoolctl import threadpool_info
+
+    blas = [d for d in threadpool_info() if d.get("internal_api") == "openblas"]
+    return platform.system() == "Windows" and bool(blas) and all(d.get("architecture") == "Haswell" for d in blas)
+
+
+def test_l2_reference_reproduces_the_frozen_digests() -> None:
+    """The stored reference coefficients are the archive's: they hash to the frozen digests on every platform."""
+    reference = json.loads(L2_REFERENCE.read_text(encoding="utf-8"))["sets"]
+    frozen = SPEC["replay"]["archived_classifier_sha256"]
+    assert set(reference) == set(rp.FEATURE_SETS) == set(frozen)
+    for name in rp.FEATURE_SETS:
+        assert _digest_of_reference(reference[name]) == frozen[name], name
+
+
 def test_archived_l2_replays_to_frozen_digests() -> None:
     data = rp.load_cohort(ROOT)
     frozen = SPEC["replay"]["archived_classifier_sha256"]
+    reference = json.loads(L2_REFERENCE.read_text(encoding="utf-8"))["sets"]
+    archived_rows = list(csv.DictReader((ROOT / "paper/round3/prediction/test_predictions.csv").open(encoding="utf-8", newline="")))
+    archived_c = json.loads((ROOT / "paper/round3/prediction/results.json").read_text(encoding="utf-8"))["feature_sets"]
     assert {p: len(data["names"][p]) for p in rp.PARTITIONS} == {"train": 1024, "validation": 256, "test": 256}
+    assert [r["name"] for r in archived_rows] == data["names"]["test"]
+    exact = reference_blas_environment()
     with threadpool_limits(limits=1):
         for name in rp.FEATURE_SETS:
             replay = rp.replay_archived(data["features"][name], data["labels"])
-            assert replay["classifier_sha256"] == frozen[name]
+            model = replay["model"]
+            scaler, clf = model.steps[0][1], model.steps[-1][1]
+            # Platform independent: the same C is selected and the refit agrees numerically with the archive.
+            assert replay["c"] == archived_c[name]["archived_l2"]["c"]
+            ref = reference[name]
+            for label, got, want in (
+                ("scaler mean", scaler.mean_, ref["scaler_mean"]),
+                ("scaler scale", scaler.scale_, ref["scaler_scale"]),
+                ("coefficients", clf.coef_.ravel(), ref["coef"]),
+                ("intercept", clf.intercept_, ref["intercept"]),
+            ):
+                worst = float(np.max(np.abs(np.asarray(got) - np.asarray(want))))
+                assert worst <= L2_REPLAY_TOLERANCE, f"{name} {label}: max abs difference {worst:.3e}"
+            proba = model.predict_proba(data["features"][name]["test"])[:, 1]
+            archived = np.array([float(r[f"{name}.archived_l2"]) for r in archived_rows])
+            worst = float(np.max(np.abs(proba - archived)))
+            assert worst <= L2_REPLAY_TOLERANCE, f"{name} test probabilities: max abs difference {worst:.3e}"
+            if exact:
+                assert replay["classifier_sha256"] == frozen[name], f"{name}: bitwise digest on the reference BLAS"
         residual = rp.replay_archived(data["features"]["residual"], data["labels"])
     assert residual["c"] == DESIGN.data["scorer_reconstruction"]["selected_c"]
