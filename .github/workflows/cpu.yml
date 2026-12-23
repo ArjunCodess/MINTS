@@ -8,17 +8,25 @@ jobs:
       # Both operating systems always report: a failure on one must not hide the result on the other.
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        include:
+          # ubuntu-latest is Ubuntu 26.04, which no longer ships CPython 3.14.0 (setup-python: "version 3.14.0 ... was
+          # not found for Ubuntu 26.04"), so it runs the floating 3.14. The tests that need the exact interpreter in
+          # lineage.json skip there with an explicit reason; linux-strict-regen.yml (ubuntu-24.04, 3.14.0) and the
+          # Windows entry run them.
+          - os: ubuntu-latest
+            python: '3.14'
+          - os: windows-latest
+            python: '3.14.0'
     runs-on: ${{ matrix.os }}
     steps:
+      # Pinned inputs (e.g. the JASPAR matrix) are hashed byte for byte: do not let git rewrite line endings on Windows.
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          # Exact interpreter recorded in paper/round3/report/lineage.json (the strict figure check compares it);
-          # the same pin as linux-strict-regen.yml.
-          python-version: '3.14.0'
+          python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: |
             requirements*.txt
