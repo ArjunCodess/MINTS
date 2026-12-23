@@ -1,6 +1,6 @@
 {
   "duration_seconds": {
-    "total": 9.084668999999849
+    "total": 8.173923599999398
   },
   "environment": {
     "freetype_version": "2.6.1",
@@ -25,8 +25,8 @@
     "zlib_runtime_version": "1.3.1.zlib-ng",
     "zlib_version": "1.3.1.zlib-ng"
   },
-  "finished_utc": "2026-12-23T09:52:27.352947+00:00",
-  "head_revision": "60fcd680c18bbdb6a6901fed09395a2dc442f5e6",
+  "finished_utc": "2026-12-23T10:01:28.962699+00:00",
+  "head_revision": "a05eaabe4db52f79612f8942cb31dce3dddcfc78",
   "note": "non-canonical run metadata: timestamps, durations, the observed environment, the largest observed recompute differences and the PDF file hashes as written; excluded from lineage hashes and from every comparison",
   "pdf_sha256": {
     "fig_auroc.pdf": "009ff47c3b6d5788c0fe2c27f4c303d482ce65c01ff266fd9b79c0fbe6d76ae3",
@@ -50,5 +50,5 @@
       "transfer.paired.nt_baseline_plus_residual.dnabert2_baseline_plus_residual.ci_high": 1.1449174941446927e-16
     }
   },
-  "started_utc": "2026-12-23T09:52:18.268278+00:00"
+  "started_utc": "2026-12-23T10:01:20.788774+00:00"
 }
