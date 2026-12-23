@@ -80,6 +80,7 @@ def test_pytest_failure_stops_runner_and_preserves_unrelated_scratch(
 
 
 ROUND2_CHECK = ["tools/build_round2.py", "check", "--bundle", "paper/round2"]
+ROUND3_CHECK = ["tools/build_round3.py", "check"]
 
 
 def _names() -> list[str]:
@@ -174,3 +175,47 @@ def test_round2_bundle_bytes_are_not_normalised() -> None:
     assert "-text" in rules["paper/round2/**"]
     assert "paper/round2/**" not in {rule for rule in rules if "eol=" in " ".join(rules[rule])}
     assert rules["paper/sensitivity/**"] == ["-text"]
+
+
+def test_round3_module_is_in_quality_checks() -> None:
+    assert "tools/build_round3.py" in reproduce_cpu.NEW_MODULES
+    for tool in ("ruff", "mypy"):
+        assert "tools/build_round3.py" in _args(tool)
+
+
+def test_round3_check_is_default_route_and_ordered() -> None:
+    names = _names()
+    assert _args("round 3 bundle check") == ROUND3_CHECK
+    # The strict regeneration is the Linux job's work, never the default CPU route.
+    assert not {"--strict", "build", "--out"} & set(_args("round 3 bundle check"))
+    check = names.index("round 3 bundle check")
+    assert max(names.index("ruff"), names.index("mypy"), names.index("round 2 bundle check")) < check
+    assert check < names.index("tests (not artifact)") < names.index("tests (artifact)")
+
+
+def test_round3_check_failure_stops_before_any_test_phase(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    started: list[list[str]] = []
+
+    def run(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        started.append(command)
+        if command[1:3] == ROUND3_CHECK:
+            raise subprocess.CalledProcessError(1, command)
+        return subprocess.CompletedProcess(command, 0, stdout="false\n")
+
+    monkeypatch.setattr(reproduce_cpu, "ROOT", tmp_path)
+    monkeypatch.setattr(reproduce_cpu.subprocess, "run", run)
+    monkeypatch.setattr(sys, "argv", ["reproduce_cpu.py"])
+    with pytest.raises(subprocess.CalledProcessError):
+        reproduce_cpu.main()
+    assert started[-1][1:] == ROUND3_CHECK
+    assert any(command[1:] == ROUND2_CHECK for command in started)
+    assert not any("--basetemp" in command for command in started)
+    assert not (tmp_path / ".test-tmp").exists()
+
+
+def test_round3_bundle_bytes_are_not_normalised() -> None:
+    attrs = (reproduce_cpu.ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
+    rules = {line.split()[0]: line.split()[1:] for line in attrs if line.strip() and not line.startswith("#")}
+    assert "-text" in rules["paper/round3/**"]
