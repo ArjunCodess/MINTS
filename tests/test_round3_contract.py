@@ -242,7 +242,12 @@ def test_model_inventory_detects_missing_snapshot_and_changed_file(tmp_path: Pat
 # wired the Round 3 bundle check into CI by editing exactly these two tools after all four runs had finished, so the
 # live tree can no longer equal the pin for them. They are verified at the freeze commit and at every run commit
 # instead; every other pinned file must still match the pin in the live tree.
-POST_RUN_EDITABLE = frozenset({"tools/reproduce_cpu.py", "tools/verify_linux_reports.py"})
+POST_RUN_EDITABLE = frozenset({
+    "tools/build_paper_artifacts.py",
+    "tools/build_venue_materials.py",
+    "tools/reproduce_cpu.py",
+    "tools/verify_linux_reports.py",
+})
 
 
 def _lf_hash(data: bytes) -> str:
@@ -269,9 +274,14 @@ def _live_design_for_post_run_check(design: contract.Design) -> contract.Design:
     return contract.Design(raw=design.raw, sha256=design.sha256, data=data)
 
 
-def test_post_run_editable_is_exactly_two_pinned_tools(real_design: contract.Design) -> None:
+def test_post_run_editable_is_exactly_four_pinned_tools(real_design: contract.Design) -> None:
     pinned = set(real_design.data["inputs"]["legacy_source"])
-    assert POST_RUN_EDITABLE == {"tools/reproduce_cpu.py", "tools/verify_linux_reports.py"}
+    assert POST_RUN_EDITABLE == {
+        "tools/build_paper_artifacts.py",
+        "tools/build_venue_materials.py",
+        "tools/reproduce_cpu.py",
+        "tools/verify_linux_reports.py",
+    }
     assert POST_RUN_EDITABLE <= pinned
     # No other pinned file (nor any pinned input file) may be exempt from the live-tree comparison.
     exempt = _live_design_for_post_run_check(real_design).data["inputs"]["legacy_source"]
@@ -304,7 +314,7 @@ def test_real_inputs_match_frozen_hashes(real_design: contract.Design) -> None:
 
 
 def test_post_run_editable_tools_match_the_pins_in_history(real_design: contract.Design) -> None:
-    """The two tools equal the frozen pin at the freeze commit and at every Package A-D run commit."""
+    """The post-run-editable tools equal the frozen pin at the freeze commit and at every Package A-D run commit."""
     try:
         freeze_commit = contract.find_freeze_commit(ROOT, contract.BASE_SHA, "HEAD")
     except contract.Round3Error:

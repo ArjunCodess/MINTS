@@ -342,6 +342,9 @@ def abstract_words() -> int:
     numbers = text("paper/generated/numbers.tex")
     for name, value in re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}", numbers):
         abstract = abstract.replace("\\" + name + "{}", value)
+    round3 = text("paper/generated/round3_macros.tex")
+    for name, value in re.findall(r"\\providecommand\{\\(\w+)\}\{(.*)\}", round3):
+        abstract = abstract.replace("\\" + name + "{}", value)
     return len(module.plain(abstract).split())
 
 
@@ -383,6 +386,10 @@ def test_clean_extraction_build_packages_round2_insert_and_figure(tmp_path):
     figures = {
         "paper/figures/mapped_effect.pdf",
         "paper/sensitivity/sensitivity.pdf",
+        "paper/figures/round3_auroc.pdf",
+        "paper/figures/round3_heads.pdf",
+        "paper/figures/round3_native.pdf",
+        "paper/figures/round3_tokenizer.pdf",
         "paper/round2/round2.pdf",
         "results/hardened/figures/calibration.png",
         "results/hardened/figures/controlled_interventions.png",
@@ -403,6 +410,7 @@ def test_clean_extraction_build_packages_round2_insert_and_figure(tmp_path):
     with zipfile.ZipFile(checkout / "submission/glbio-selected/cbm-source.zip") as bundle:
         manifest = json.loads(bundle.read("source-manifest.json"))
         assert {"paper/round2/round2.tex", "paper/round2/round2.pdf", "paper/supplement.tex"} <= manifest.keys()
+        assert {"paper/figures/round3_heads.pdf", "paper/figures/round3_native.pdf", "paper/figures/round3_auroc.pdf", "paper/figures/round3_tokenizer.pdf"} <= manifest.keys()
         assert set(bundle.namelist()) == manifest.keys() | {"source-manifest.json"}
         for name, digest in manifest.items():
             assert hashlib.sha256(bundle.read(name)).hexdigest() == digest, name

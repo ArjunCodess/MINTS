@@ -390,5 +390,60 @@
     "ordinary_tests_passed": 503,
     "artifact_tests_passed": 43,
     "gates": "python tools/reproduce_cpu.py exited 0 on Windows (ruff, mypy over ten files, audits, round 2 and sensitivity checks, 503 non-artifact and 43 artifact tests; the hosted runs count 500 and 39 because six local-only git-ignored tests are absent from a clean checkout)"
+  },
+  "round3_rebuild": {
+    "checked_at_utc": "2026-12-23 (local Windows rebuild; no hosted run observed for these commits)",
+    "scope": "Round 3 protocol and results added to main.tex and supplement.tex; Round 3 report inserts copied by tools/build_paper_artifacts.py; venue abstracts, highlights and figure alt text updated; GLBIO proceedings text omits marked secondary passages and the three Round 3 floats to stay at nine pages (numbers remain in text; tables and figures are in the supplement). paper/round3/, paper/round2/, paper/sensitivity/ and results/ unchanged.",
+    "toolchain": {
+      "python": "CPython 3.14.0 (.venv-cpu-check)",
+      "latexmk": "4.87",
+      "pdflatex": "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
+      "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
+    },
+    "build_commands": [
+      "python tools/build_paper_artifacts.py",
+      "latexmk -pdf -interaction=nonstopmode -outdir=<scratch> main.tex supplement.tex (from paper/)",
+      "python tools/build_venue_materials.py --compile (BIBINPUTS set to paper/venues)"
+    ],
+    "pdfs": {
+      "main": {
+        "pages": 17,
+        "sha256": "9f40cb6a009ece5b9ec805e89d986a4a33eedfe349187a37e3901446a0027414"
+      },
+      "supplement": {
+        "pages": 33,
+        "sha256": "017f3e996e38390048f4f1987b9ed5f75424412ff1d2fab684c1d4312be669f4"
+      },
+      "glbio": {
+        "pages": 9,
+        "sha256": "f41656c24884a3d4043ae928a1fe1fc2b224a87893b27eba4b350afbc9d05950"
+      },
+      "glbio_abstract": {
+        "pages": 1,
+        "sha256": "394a4dcb55289cee686996e72a1cc3ba0162d7223e7c0303b333fff9258e84db"
+      },
+      "cbm": {
+        "pages": 17,
+        "sha256": "683bbfe971eb6311149d67c2a07bdff23f118984dcdd3108cad8be80ab995173"
+      }
+    },
+    "abstract_word_counts": {
+      "glbio_full_abstract": 249,
+      "glbio_community_abstract": 243,
+      "cbm_abstract": 247,
+      "ismb_portable_abstract": 243
+    },
+    "glbio_page_limit": "nine pages (GLBIO proceedings); the build is nine pages, at the limit",
+    "editable_source_zip": {
+      "sha256": "7f0f99fddba2cb6c8240322235093624b5a1f92a4e94370fd661deead431eff1",
+      "files": 49,
+      "note": "git-ignored under submission/; rebuilt by the venue builder; the bundle test checks a clean extraction"
+    },
+    "pages_visually_reviewed": "main (contact sheet, all pages), supplement pages 7-19 and tail, glbio pages 1-9, cbm all 17 pages at low resolution; layout acceptable; some half-empty float pages remain in the supplement and main",
+    "visual_review": "Low-resolution contact sheets, not a pixel comparison; vendor template pages not compared against the previous round",
+    "hosted_ci": "Not observed for the Round 3 commits (unpushed). Last hosted green runs are listed in README.md.",
+    "ordinary_tests_passed": 841,
+    "artifact_tests_passed": 48,
+    "gates": "python tools/reproduce_cpu.py exited 0 on Windows (ruff, mypy over eleven files, audits, round 2, round 3 and sensitivity checks, 841 non-artifact and 48 artifact tests); python tools/build_round3.py check --strict and python tools/verify_linux_reports.py passed locally; no Linux or hosted run for these commits"
   }
 }
