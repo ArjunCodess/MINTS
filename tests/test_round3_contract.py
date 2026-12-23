@@ -552,7 +552,7 @@ def test_quick_check_and_cli(real_design: contract.Design, capsys: pytest.Captur
     freeze.check(ROOT / contract.DESIGN_RELPATH, quick=True)
     assert freeze.main(["hash"]) == 0
     assert capsys.readouterr().out.strip() == real_design.sha256
-    assert freeze.main(["verify", "--package", "native", "--design-sha256", real_design.sha256, "--entry-point", "src/round3_contract.py"]) == 1
+    assert freeze.main(["verify", "--package", "native", "--design-sha256", "0" * 64, "--entry-point", "src/round3_contract.py"]) == 1
     assert "error:" in capsys.readouterr().err
 
 
