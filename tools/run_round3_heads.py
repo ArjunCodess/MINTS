@@ -279,7 +279,8 @@ def run_full(args: argparse.Namespace) -> int:
     design = contract.load_design_path(root / contract.DESIGN_RELPATH, expected_sha256=DESIGN_PIN)
     outputs = planned_outputs()
     wall_start = time.perf_counter()
-    lock = rh.acquire_inference_lock(root, "A (heads)", poll_seconds=args.poll_seconds, log=log)
+    lock_root = (args.lock_root or root).resolve()
+    lock = rh.acquire_inference_lock(lock_root, "A (heads)", poll_seconds=args.poll_seconds, log=log)
     lock_wait = time.perf_counter() - wall_start
     try:
         gate = contract.verify_run(PACKAGE, expected_design_sha256=DESIGN_PIN, root=root, outputs=outputs, entry_points=ENTRY_POINTS)
@@ -299,7 +300,7 @@ def run_full(args: argparse.Namespace) -> int:
             import torch
             metadata_payload = {
                 "elapsed_seconds": elapsed, "stage_seconds": {k: v for k, v in stages.items() if not k.startswith("start:")},
-                "lock_wait_seconds": lock_wait, "peak_memory_bytes": rh.peak_memory_bytes(),
+                "lock_wait_seconds": lock_wait, "lock_root": str(lock_root), "run_root": str(root), "peak_memory_bytes": rh.peak_memory_bytes(),
                 "temporary_bytes": rh.directory_bytes(root / TEMPORARY), "python": sys.version, "platform": platform.platform(),
                 "processor": platform.processor(), "logical_cpus": os.cpu_count(), "torch_threads": torch.get_num_threads(),
                 "versions": {name: metadata.version(name) for name in sorted(design.data["environment"]["packages"])},
@@ -343,6 +344,10 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--run", action="store_true", help="the full run-once execution")
     parser.add_argument("--out", type=Path, default=None, help="smoke only: directory for the synthetic files")
     parser.add_argument("--poll-seconds", type=float, default=30.0, help="inference lock polling interval")
+    parser.add_argument(
+        "--lock-root", type=Path, default=None,
+        help="repository whose .round3-tmp/inference.lock serializes heavy inference (default: this checkout)",
+    )
     args = parser.parse_args(argv)
     if args.smoke:
         results = run_smoke(args.out)
