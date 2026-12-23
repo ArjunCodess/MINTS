@@ -1,0 +1,69 @@
+{
+  "command": [
+    "tools/run_round3_transfer.py",
+    "--run"
+  ],
+  "device": "cpu",
+  "elapsed_seconds": 766.4529292583466,
+  "ended_utc": "2026-12-23T08:28:27.983179+00:00",
+  "environment": {
+    "packages": {
+      "numpy": "2.4.4",
+      "pandas": "3.0.2",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "tokenizers": "0.22.2",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.5.3"
+    },
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python": "3.14.0",
+    "torch_threads": 8
+  },
+  "gate_receipt": {
+    "amendments_applied": 0,
+    "archive_unchanged_since_base": true,
+    "base_commit": "f81cb89e1f5df5ff4ace48af309c5c78ffbc990f",
+    "checks": {
+      "environment": true,
+      "import_closure": [
+        "tools/run_round3_transfer.py",
+        "src/round3_transfer.py"
+      ],
+      "memberships": true,
+      "scorer": true
+    },
+    "design_sha256": "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+    "freeze_commit": "dbca6f1e26baef972a7d6bc6ac0cc381964da386",
+    "head_commit": "1ca21dc1d5ac2ec586afc7c3dabaedc2cffd52f3",
+    "note": "timestamps live only in run metadata, never in the design",
+    "package": "transfer",
+    "source_clean": true,
+    "src_tree": "8a509be7f3aff15addfe4359f6320fbcddf3c39f",
+    "tools_tree": "f40add2d0d88e77a963b66be491ce013d848d3a9",
+    "verified_inputs_for": [
+      "transfer"
+    ]
+  },
+  "lock_wait_seconds": 0.0017240047454833984,
+  "note": "timing, memory and disk are metadata only and are not part of the deterministic content",
+  "retained_bytes_before_metadata": 2463041,
+  "stage_metadata": {
+    "lock_wait_seconds": 0.0,
+    "peak_memory_mb": 1229.3046875,
+    "timings_seconds": {
+      "embed_batched": 36.850641500001075,
+      "fit_and_inference_statistics": 120.15888579999955,
+      "model_load": 1.4386078999996244,
+      "replay": 1.1956568999994488,
+      "singleton_and_regrouped_check": 1.322797900000296,
+      "tokenizer_comparison": 52.038469999999506,
+      "tokenizer_load": 5.958604399998876
+    },
+    "total_seconds": 219.54695439999705
+  },
+  "started_utc": "2026-12-23T08:15:41.530285+00:00",
+  "temporary_bytes": 2930523
+}

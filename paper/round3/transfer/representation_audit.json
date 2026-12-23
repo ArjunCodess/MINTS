@@ -1,0 +1,36 @@
+{
+  "all_finite": true,
+  "dimension": 512,
+  "hidden_state_used": "outputs.hidden_states[-1] (includes emb_layer_norm_after), mean over attention_mask tokens",
+  "layers": 22,
+  "loading_info": {
+    "error_msgs": [],
+    "mismatched_keys": [],
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "model_name": "InstaDeepAI/nucleotide-transformer-v2-100m-multi-species",
+  "parameters": 97889132,
+  "precision": "float32, gradients disabled",
+  "reconstruction_audit_totals": {
+    "ambiguous_tokens": 0,
+    "fragment_tokens": 0,
+    "special_tokens": 1536,
+    "terminal_fragment_tokens": 0,
+    "unk_tokens": 0
+  },
+  "reconstruction_complete_rows": 1536,
+  "representation_sha256_float32": "9d95778c97dbddac7739fc457bf8e22efaea42e77c5f8bcddd9789008b6e487f",
+  "revision": "f34324c6fde36a4f635f0f1f06cac5d25acd6798",
+  "rows": 1536,
+  "tokens": {
+    "histogram": {
+      "35": 1536
+    },
+    "max": 35,
+    "mean": 35.0,
+    "median": 35.0,
+    "min": 35,
+    "n": 1536
+  }
+}

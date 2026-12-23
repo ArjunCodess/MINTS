@@ -1,0 +1,695 @@
+{
+  "claim_boundary": "Prediction transfer permits two-checkpoint prediction claims on the known CTCF cohort. Head intervention evidence remains DNABERT-2-specific. No new intervention outcome and no independent replication.",
+  "design_sha256": "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+  "evidence_class": "newly_frozen_analysis_on_known_population",
+  "package": "transfer",
+  "prediction": {
+    "blocks": 81,
+    "bootstrap_draws": 10000,
+    "claim_boundary": "Prediction transfer permits two-checkpoint prediction claims on the known CTCF cohort. Head intervention evidence remains DNABERT-2-specific. No new intervention outcome and no independent replication.",
+    "interval": {
+      "draws": 10000,
+      "level": 0.95,
+      "method": "percentile",
+      "sides": "two-sided",
+      "stream": "block_bootstrap",
+      "unit": "genomic block (src.assay_stats.genomic_clusters over test names)"
+    },
+    "metrics": [
+      {
+        "auprc": 0.4989567338347652,
+        "auroc": 0.5069580078125,
+        "auroc_ci_high": 0.584937742654188,
+        "auroc_ci_low": 0.4283267037019376,
+        "c": 0.1,
+        "classifier": "nt_residual",
+        "source": "fitted_in_this_package",
+        "test_examples": 256,
+        "valid_draws": 10000,
+        "validation_auroc": 0.53240966796875
+      },
+      {
+        "auprc": 0.8580328780215956,
+        "auroc": 0.8656005859375,
+        "auroc_ci_high": 0.9084907597287063,
+        "auroc_ci_low": 0.8186907800834353,
+        "c": 0.01,
+        "classifier": "nt_baseline_plus_residual",
+        "source": "fitted_in_this_package",
+        "test_examples": 256,
+        "valid_draws": 10000,
+        "validation_auroc": 0.83367919921875
+      },
+      {
+        "auprc": 0.9385681365662032,
+        "auroc": 0.919921875,
+        "auroc_ci_high": 0.951914487683192,
+        "auroc_ci_low": 0.8830156637766126,
+        "c": null,
+        "classifier": "motif_position_composition",
+        "source": "archived_test_predictions_unchanged",
+        "test_examples": 256,
+        "valid_draws": 10000,
+        "validation_auroc": null
+      },
+      {
+        "auprc": 0.6527518398644996,
+        "auroc": 0.669921875,
+        "auroc_ci_high": 0.7386384457877748,
+        "auroc_ci_low": 0.6027784270635499,
+        "c": null,
+        "classifier": "dnabert2_residual",
+        "source": "archived_test_predictions_unchanged",
+        "test_examples": 256,
+        "valid_draws": 10000,
+        "validation_auroc": null
+      },
+      {
+        "auprc": 0.8769528726981207,
+        "auroc": 0.87451171875,
+        "auroc_ci_high": 0.9156341104974252,
+        "auroc_ci_low": 0.8311744443599676,
+        "c": null,
+        "classifier": "dnabert2_baseline_plus_residual",
+        "source": "archived_test_predictions_unchanged",
+        "test_examples": 256,
+        "valid_draws": 10000,
+        "validation_auroc": null
+      }
+    ],
+    "multiplicity": "estimation only: four paired AUROC differences with unadjusted 95% intervals; no hypothesis test and no significance claim",
+    "paired_comparisons": [
+      {
+        "ci_high": -0.328007667292869,
+        "ci_low": -0.49960327465720367,
+        "clusters": 81,
+        "difference": -0.4129638671875,
+        "estimand": "paired held-out AUROC difference conditional on fixed classifiers",
+        "first": "nt_residual",
+        "resampling_unit": "genomic_block",
+        "second": "motif_position_composition",
+        "valid_draws": 10000
+      },
+      {
+        "ci_high": -0.01731681152727409,
+        "ci_low": -0.09413100680826766,
+        "clusters": 81,
+        "difference": -0.0543212890625,
+        "estimand": "paired held-out AUROC difference conditional on fixed classifiers",
+        "first": "nt_baseline_plus_residual",
+        "resampling_unit": "genomic_block",
+        "second": "motif_position_composition",
+        "valid_draws": 10000
+      },
+      {
+        "ci_high": -0.06143385043034527,
+        "ci_low": -0.2679463450280082,
+        "clusters": 81,
+        "difference": -0.1629638671875,
+        "estimand": "paired held-out AUROC difference conditional on fixed classifiers",
+        "first": "nt_residual",
+        "resampling_unit": "genomic_block",
+        "second": "dnabert2_residual",
+        "valid_draws": 10000
+      },
+      {
+        "ci_high": 0.02814320043747303,
+        "ci_low": -0.04838080753825536,
+        "clusters": 81,
+        "difference": -0.0089111328125,
+        "estimand": "paired held-out AUROC difference conditional on fixed classifiers",
+        "first": "nt_baseline_plus_residual",
+        "resampling_unit": "genomic_block",
+        "second": "dnabert2_baseline_plus_residual",
+        "valid_draws": 10000
+      }
+    ],
+    "replay_dnabert2": {
+      "all_within_tolerance": true,
+      "baseline_plus_residual": {
+        "abs_auroc_difference": 0.0,
+        "archived_auroc": 0.87451171875,
+        "auprc": 0.8769528726981207,
+        "classifier_sha256": "b7669c6e3d58cf96de85c1f3277ab4aa9535c4b8294dc002446696003eade266",
+        "max_abs_probability_difference": 0.0,
+        "replay_auroc": 0.87451171875,
+        "selected_c": 0.01
+      },
+      "motif_position_composition": {
+        "abs_auroc_difference": 0.0,
+        "archived_auroc": 0.919921875,
+        "auprc": 0.9385681365662032,
+        "classifier_sha256": "157d60dd9269382776326c76b1a62c52d98fefbde217b9d3f94895e1d1dd05ec",
+        "max_abs_probability_difference": 0.0,
+        "replay_auroc": 0.919921875,
+        "selected_c": 1.0
+      },
+      "residual": {
+        "abs_auroc_difference": 0.0,
+        "archived_auroc": 0.669921875,
+        "auprc": 0.6527518398644996,
+        "classifier_sha256": "65ee2282f8de69b19dc56b75dacf6c2d94465f3eaaba3a131e9e4d229c939098",
+        "max_abs_probability_difference": 0.0,
+        "replay_auroc": 0.669921875,
+        "selected_c": 0.01
+      }
+    },
+    "representation": {
+      "all_finite": true,
+      "dimension": 512,
+      "hidden_state_used": "outputs.hidden_states[-1] (includes emb_layer_norm_after), mean over attention_mask tokens",
+      "layers": 22,
+      "loading_info": {
+        "error_msgs": [],
+        "mismatched_keys": [],
+        "missing_keys": [],
+        "unexpected_keys": []
+      },
+      "model_name": "InstaDeepAI/nucleotide-transformer-v2-100m-multi-species",
+      "parameters": 97889132,
+      "precision": "float32, gradients disabled",
+      "reconstruction_audit_totals": {
+        "ambiguous_tokens": 0,
+        "fragment_tokens": 0,
+        "special_tokens": 1536,
+        "terminal_fragment_tokens": 0,
+        "unk_tokens": 0
+      },
+      "reconstruction_complete_rows": 1536,
+      "representation_sha256_float32": "9d95778c97dbddac7739fc457bf8e22efaea42e77c5f8bcddd9789008b6e487f",
+      "revision": "f34324c6fde36a4f635f0f1f06cac5d25acd6798",
+      "rows": 1536,
+      "tokens": {
+        "histogram": {
+          "35": 1536
+        },
+        "max": 35,
+        "mean": 35.0,
+        "median": 35.0,
+        "min": 35,
+        "n": 1536
+      }
+    },
+    "selection": {
+      "fit_repeat_identical": {
+        "value": true
+      },
+      "nt_baseline_plus_residual": {
+        "c": 0.01,
+        "classifier_sha256": "981113e025ea1853ec7a0c75731a87453bc2767e755d2f258eed773c4fc27099",
+        "validation_scores": [
+          {
+            "c": 0.01,
+            "validation_auroc": 0.83367919921875
+          },
+          {
+            "c": 0.1,
+            "validation_auroc": 0.8271484375
+          },
+          {
+            "c": 1.0,
+            "validation_auroc": 0.80694580078125
+          }
+        ]
+      },
+      "nt_residual": {
+        "c": 0.1,
+        "classifier_sha256": "762cc1fa287775704f7d3ef8143c59fa8812b08fc9f9fb8dfdd78e547b090ace",
+        "validation_scores": [
+          {
+            "c": 0.01,
+            "validation_auroc": 0.53021240234375
+          },
+          {
+            "c": 0.1,
+            "validation_auroc": 0.53240966796875
+          },
+          {
+            "c": 1.0,
+            "validation_auroc": 0.51007080078125
+          }
+        ]
+      }
+    },
+    "singleton_vs_batched": {
+      "batch_size_main": 32,
+      "frozen_example_rows": [
+        0,
+        96,
+        192,
+        288,
+        384,
+        480,
+        576,
+        672,
+        768,
+        864,
+        960,
+        1056,
+        1152,
+        1248,
+        1344,
+        1440
+      ],
+      "hard_ceiling_abs": 0.0002,
+      "max_abs_regrouped_vs_batched": 9.5367431640625e-07,
+      "max_abs_singleton_vs_batched": 3.2186508178710938e-06,
+      "mean_abs_singleton_vs_batched": 5.194063987801201e-07,
+      "padding_in_main_batches": false,
+      "rule": "every 96th row of the archived cohort order, fixed before any representation existed",
+      "token_counts": {
+        "histogram": {
+          "35": 1536
+        },
+        "max": 35,
+        "mean": 35.0,
+        "median": 35.0,
+        "min": 35,
+        "n": 1536
+      },
+      "within_ceiling": true
+    },
+    "status": "run"
+  },
+  "seed": 20261223,
+  "status": "complete",
+  "tokenizer": {
+    "declared_expectation": "Declared before the run: the NT v2 tokenizer tiles non-overlapping 6-mers plus <cls>, so a single-nucleotide substitution of equal length changes exactly one token and keeps the token count. Strict correspondence for NT is therefore expected to be about 100% by construction, except around ambiguous bases and terminal fragments. A near-100% NT result is not a finding about robustness.",
+    "held_out_policy": "the 10 held-out TATA pairs are reported separately and never pooled",
+    "interval_definition": "half-open nucleotide intervals; special tokens have zero-width intervals and are compared too; edit tokens are the clean-sequence tokens of nonzero width overlapping the edit span",
+    "nt_interval_source": "reconstructed from emitted tokens (the slow NT tokenizer has no offset mapping)",
+    "populations": {
+      "promoter_tata_all_pairs": {
+        "dnabert2": {
+          "available_pairs": 327,
+          "edit_width_clean": {
+            "histogram": {
+              "1": 107,
+              "2": 220
+            },
+            "max": 2,
+            "mean": 1.672782874617737,
+            "median": 2,
+            "min": 1,
+            "n": 327
+          },
+          "edit_width_corrupted": {
+            "histogram": {
+              "2": 242,
+              "3": 85
+            },
+            "max": 3,
+            "mean": 2.2599388379204894,
+            "median": 2,
+            "min": 2,
+            "n": 327
+          },
+          "interval_mismatch_any_index": 253,
+          "interval_mismatch_at_edit_tokens": 253,
+          "mismatch_outside_edit_pairs": 240,
+          "pairs": 327,
+          "shape_compatible": 327,
+          "strict_equal_intervals": 74,
+          "token_id_changes_equal_count_pairs": {
+            "histogram": {
+              "2": 157,
+              "3": 120,
+              "4": 41,
+              "5": 9
+            },
+            "max": 5,
+            "mean": 2.7003058103975537,
+            "median": 3,
+            "min": 2,
+            "n": 327
+          },
+          "tokens_per_sequence": {
+            "histogram": {},
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0
+          },
+          "unavailable_pairs": 0,
+          "unavailable_reasons": {},
+          "unequal_token_count": 0
+        },
+        "nt": {
+          "available_pairs": 327,
+          "edit_width_clean": {
+            "histogram": {
+              "1": 54,
+              "2": 273
+            },
+            "max": 2,
+            "mean": 1.834862385321101,
+            "median": 2,
+            "min": 1,
+            "n": 327
+          },
+          "edit_width_corrupted": {
+            "histogram": {
+              "1": 54,
+              "2": 273
+            },
+            "max": 2,
+            "mean": 1.834862385321101,
+            "median": 2,
+            "min": 1,
+            "n": 327
+          },
+          "interval_mismatch_any_index": 0,
+          "interval_mismatch_at_edit_tokens": 0,
+          "mismatch_outside_edit_pairs": 0,
+          "pairs": 327,
+          "reconstruction_audit": {
+            "complete_coverage": 654,
+            "encoded_sequences": 654,
+            "incomplete_coverage": 0,
+            "max_nucleotides_per_token": 6,
+            "special_tokens_total": 654,
+            "with_ambiguous_base": 0,
+            "with_interior_fragment": 0,
+            "with_non_acgt_base": 0,
+            "with_terminal_fragment": 0,
+            "with_unk_token": 0
+          },
+          "shape_compatible": 327,
+          "strict_equal_intervals": 327,
+          "token_id_changes_equal_count_pairs": {
+            "histogram": {
+              "1": 54,
+              "2": 273
+            },
+            "max": 2,
+            "mean": 1.834862385321101,
+            "median": 2,
+            "min": 1,
+            "n": 327
+          },
+          "tokens_per_sequence": {
+            "histogram": {
+              "51": 654
+            },
+            "max": 51,
+            "mean": 51.0,
+            "median": 51.0,
+            "min": 51,
+            "n": 654
+          },
+          "unavailable_pairs": 0,
+          "unavailable_reasons": {},
+          "unequal_token_count": 0
+        },
+        "source": "results/counterfactuals/promoter_tata_batch_activation_patching_pairs.tsv",
+        "transitions_dnabert2_to_nt": {
+          "equal_count_with_interval_mismatch": {
+            "strict_correspondence": 253
+          },
+          "strict_correspondence": {
+            "strict_correspondence": 74
+          }
+        }
+      },
+      "promoter_tata_heldout_pairs": {
+        "dnabert2": {
+          "available_pairs": 10,
+          "edit_width_clean": {
+            "histogram": {
+              "1": 2,
+              "2": 8
+            },
+            "max": 2,
+            "mean": 1.8,
+            "median": 2.0,
+            "min": 1,
+            "n": 10
+          },
+          "edit_width_corrupted": {
+            "histogram": {
+              "2": 8,
+              "3": 2
+            },
+            "max": 3,
+            "mean": 2.2,
+            "median": 2.0,
+            "min": 2,
+            "n": 10
+          },
+          "interval_mismatch_any_index": 6,
+          "interval_mismatch_at_edit_tokens": 6,
+          "mismatch_outside_edit_pairs": 6,
+          "pairs": 10,
+          "shape_compatible": 10,
+          "strict_equal_intervals": 4,
+          "token_id_changes_equal_count_pairs": {
+            "histogram": {
+              "2": 5,
+              "3": 4,
+              "4": 1
+            },
+            "max": 4,
+            "mean": 2.6,
+            "median": 2.5,
+            "min": 2,
+            "n": 10
+          },
+          "tokens_per_sequence": {
+            "histogram": {},
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0
+          },
+          "unavailable_pairs": 0,
+          "unavailable_reasons": {},
+          "unequal_token_count": 0
+        },
+        "nt": {
+          "available_pairs": 10,
+          "edit_width_clean": {
+            "histogram": {
+              "1": 2,
+              "2": 8
+            },
+            "max": 2,
+            "mean": 1.8,
+            "median": 2.0,
+            "min": 1,
+            "n": 10
+          },
+          "edit_width_corrupted": {
+            "histogram": {
+              "1": 2,
+              "2": 8
+            },
+            "max": 2,
+            "mean": 1.8,
+            "median": 2.0,
+            "min": 1,
+            "n": 10
+          },
+          "interval_mismatch_any_index": 0,
+          "interval_mismatch_at_edit_tokens": 0,
+          "mismatch_outside_edit_pairs": 0,
+          "pairs": 10,
+          "reconstruction_audit": {
+            "complete_coverage": 20,
+            "encoded_sequences": 20,
+            "incomplete_coverage": 0,
+            "max_nucleotides_per_token": 6,
+            "special_tokens_total": 20,
+            "with_ambiguous_base": 0,
+            "with_interior_fragment": 0,
+            "with_non_acgt_base": 0,
+            "with_terminal_fragment": 0,
+            "with_unk_token": 0
+          },
+          "shape_compatible": 10,
+          "strict_equal_intervals": 10,
+          "token_id_changes_equal_count_pairs": {
+            "histogram": {
+              "1": 2,
+              "2": 8
+            },
+            "max": 2,
+            "mean": 1.8,
+            "median": 2.0,
+            "min": 1,
+            "n": 10
+          },
+          "tokens_per_sequence": {
+            "histogram": {
+              "51": 20
+            },
+            "max": 51,
+            "mean": 51.0,
+            "median": 51.0,
+            "min": 51,
+            "n": 20
+          },
+          "unavailable_pairs": 0,
+          "unavailable_reasons": {},
+          "unequal_token_count": 0
+        },
+        "source": "results/cross_model/review_tata_heldout/counterfactuals/promoter_tata_batch_activation_patching_pairs.tsv",
+        "transitions_dnabert2_to_nt": {
+          "equal_count_with_interval_mismatch": {
+            "strict_correspondence": 6
+          },
+          "strict_correspondence": {
+            "strict_correspondence": 4
+          }
+        }
+      },
+      "splice_donor_all_pairs": {
+        "dnabert2": {
+          "available_pairs": 13303,
+          "edit_width_clean": {
+            "histogram": {
+              "1": 9048,
+              "2": 4255
+            },
+            "max": 2,
+            "mean": 1.3198526648124482,
+            "median": 1,
+            "min": 1,
+            "n": 13303
+          },
+          "edit_width_corrupted": {
+            "histogram": {
+              "1": 8374,
+              "2": 4929
+            },
+            "max": 2,
+            "mean": 1.3705179282868525,
+            "median": 1,
+            "min": 1,
+            "n": 13303
+          },
+          "interval_mismatch_any_index": 3513,
+          "interval_mismatch_at_edit_tokens": 3513,
+          "mismatch_outside_edit_pairs": 3436,
+          "pairs": 13303,
+          "shape_compatible": 13303,
+          "strict_equal_intervals": 9790,
+          "token_id_changes_equal_count_pairs": {
+            "histogram": {
+              "1": 9790,
+              "2": 2364,
+              "3": 894,
+              "4": 221,
+              "5": 29,
+              "6": 5
+            },
+            "max": 6,
+            "mean": 1.3725475456663911,
+            "median": 1,
+            "min": 1,
+            "n": 13303
+          },
+          "tokens_per_sequence": {
+            "histogram": {},
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0
+          },
+          "unavailable_pairs": 0,
+          "unavailable_reasons": {},
+          "unequal_token_count": 0
+        },
+        "nt": {
+          "available_pairs": 13303,
+          "edit_width_clean": {
+            "histogram": {
+              "1": 12349,
+              "2": 954
+            },
+            "max": 2,
+            "mean": 1.0717131474103585,
+            "median": 1,
+            "min": 1,
+            "n": 13303
+          },
+          "edit_width_corrupted": {
+            "histogram": {
+              "1": 12349,
+              "2": 954
+            },
+            "max": 2,
+            "mean": 1.0717131474103585,
+            "median": 1,
+            "min": 1,
+            "n": 13303
+          },
+          "interval_mismatch_any_index": 0,
+          "interval_mismatch_at_edit_tokens": 0,
+          "mismatch_outside_edit_pairs": 0,
+          "pairs": 13303,
+          "reconstruction_audit": {
+            "complete_coverage": 26606,
+            "encoded_sequences": 26606,
+            "incomplete_coverage": 0,
+            "max_nucleotides_per_token": 6,
+            "special_tokens_total": 26606,
+            "with_ambiguous_base": 0,
+            "with_interior_fragment": 0,
+            "with_non_acgt_base": 0,
+            "with_terminal_fragment": 0,
+            "with_unk_token": 0
+          },
+          "shape_compatible": 13303,
+          "strict_equal_intervals": 13303,
+          "token_id_changes_equal_count_pairs": {
+            "histogram": {
+              "1": 13303
+            },
+            "max": 1,
+            "mean": 1.0,
+            "median": 1,
+            "min": 1,
+            "n": 13303
+          },
+          "tokens_per_sequence": {
+            "histogram": {
+              "101": 26606
+            },
+            "max": 101,
+            "mean": 101.0,
+            "median": 101.0,
+            "min": 101,
+            "n": 26606
+          },
+          "unavailable_pairs": 0,
+          "unavailable_reasons": {},
+          "unequal_token_count": 0
+        },
+        "source": "results/counterfactuals/splice_sites_donors_batch_activation_patching_pairs.tsv",
+        "transitions_dnabert2_to_nt": {
+          "equal_count_with_interval_mismatch": {
+            "strict_correspondence": 3513
+          },
+          "strict_correspondence": {
+            "strict_correspondence": 9790
+          }
+        }
+      }
+    },
+    "stage_zero": {
+      "archived_source": "paper/figures/historical_correspondence.json",
+      "exact": true,
+      "keys": [
+        "pairs",
+        "unequal_token_count",
+        "shape_compatible",
+        "interval_mismatch_any_index",
+        "interval_mismatch_at_edit_tokens",
+        "strict_equal_intervals"
+      ]
+    }
+  }
+}

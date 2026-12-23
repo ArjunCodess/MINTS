@@ -1,0 +1,38 @@
+{
+  "batch_size_main": 32,
+  "frozen_example_rows": [
+    0,
+    96,
+    192,
+    288,
+    384,
+    480,
+    576,
+    672,
+    768,
+    864,
+    960,
+    1056,
+    1152,
+    1248,
+    1344,
+    1440
+  ],
+  "hard_ceiling_abs": 0.0002,
+  "max_abs_regrouped_vs_batched": 9.5367431640625e-07,
+  "max_abs_singleton_vs_batched": 3.2186508178710938e-06,
+  "mean_abs_singleton_vs_batched": 5.194063987801201e-07,
+  "padding_in_main_batches": false,
+  "rule": "every 96th row of the archived cohort order, fixed before any representation existed",
+  "token_counts": {
+    "histogram": {
+      "35": 1536
+    },
+    "max": 35,
+    "mean": 35.0,
+    "median": 35.0,
+    "min": 35,
+    "n": 1536
+  },
+  "within_ceiling": true
+}

@@ -1,0 +1,30 @@
+{
+  "all_within_tolerance": true,
+  "baseline_plus_residual": {
+    "abs_auroc_difference": 0.0,
+    "archived_auroc": 0.87451171875,
+    "auprc": 0.8769528726981207,
+    "classifier_sha256": "b7669c6e3d58cf96de85c1f3277ab4aa9535c4b8294dc002446696003eade266",
+    "max_abs_probability_difference": 0.0,
+    "replay_auroc": 0.87451171875,
+    "selected_c": 0.01
+  },
+  "motif_position_composition": {
+    "abs_auroc_difference": 0.0,
+    "archived_auroc": 0.919921875,
+    "auprc": 0.9385681365662032,
+    "classifier_sha256": "157d60dd9269382776326c76b1a62c52d98fefbde217b9d3f94895e1d1dd05ec",
+    "max_abs_probability_difference": 0.0,
+    "replay_auroc": 0.919921875,
+    "selected_c": 1.0
+  },
+  "residual": {
+    "abs_auroc_difference": 0.0,
+    "archived_auroc": 0.669921875,
+    "auprc": 0.6527518398644996,
+    "classifier_sha256": "65ee2282f8de69b19dc56b75dacf6c2d94465f3eaaba3a131e9e4d229c939098",
+    "max_abs_probability_difference": 0.0,
+    "replay_auroc": 0.669921875,
+    "selected_c": 0.01
+  }
+}

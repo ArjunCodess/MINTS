@@ -1,0 +1,41 @@
+{
+  "fit_repeat_identical": {
+    "value": true
+  },
+  "nt_baseline_plus_residual": {
+    "c": 0.01,
+    "classifier_sha256": "981113e025ea1853ec7a0c75731a87453bc2767e755d2f258eed773c4fc27099",
+    "validation_scores": [
+      {
+        "c": 0.01,
+        "validation_auroc": 0.83367919921875
+      },
+      {
+        "c": 0.1,
+        "validation_auroc": 0.8271484375
+      },
+      {
+        "c": 1.0,
+        "validation_auroc": 0.80694580078125
+      }
+    ]
+  },
+  "nt_residual": {
+    "c": 0.1,
+    "classifier_sha256": "762cc1fa287775704f7d3ef8143c59fa8812b08fc9f9fb8dfdd78e547b090ace",
+    "validation_scores": [
+      {
+        "c": 0.01,
+        "validation_auroc": 0.53021240234375
+      },
+      {
+        "c": 0.1,
+        "validation_auroc": 0.53240966796875
+      },
+      {
+        "c": 1.0,
+        "validation_auroc": 0.51007080078125
+      }
+    ]
+  }
+}

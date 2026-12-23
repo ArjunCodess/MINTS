@@ -1,0 +1,5 @@
+first,second,resampling_unit,difference,ci_low,ci_high,valid_draws,clusters,estimand
+nt_residual,motif_position_composition,genomic_block,-0.4129638671875,-0.49960327465720367,-0.328007667292869,10000,81,paired held-out AUROC difference conditional on fixed classifiers
+nt_baseline_plus_residual,motif_position_composition,genomic_block,-0.0543212890625,-0.09413100680826766,-0.01731681152727409,10000,81,paired held-out AUROC difference conditional on fixed classifiers
+nt_residual,dnabert2_residual,genomic_block,-0.1629638671875,-0.2679463450280082,-0.06143385043034527,10000,81,paired held-out AUROC difference conditional on fixed classifiers
+nt_baseline_plus_residual,dnabert2_baseline_plus_residual,genomic_block,-0.0089111328125,-0.04838080753825536,0.02814320043747303,10000,81,paired held-out AUROC difference conditional on fixed classifiers

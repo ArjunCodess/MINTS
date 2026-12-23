@@ -1,0 +1,419 @@
+{
+  "declared_expectation": "Declared before the run: the NT v2 tokenizer tiles non-overlapping 6-mers plus <cls>, so a single-nucleotide substitution of equal length changes exactly one token and keeps the token count. Strict correspondence for NT is therefore expected to be about 100% by construction, except around ambiguous bases and terminal fragments. A near-100% NT result is not a finding about robustness.",
+  "held_out_policy": "the 10 held-out TATA pairs are reported separately and never pooled",
+  "interval_definition": "half-open nucleotide intervals; special tokens have zero-width intervals and are compared too; edit tokens are the clean-sequence tokens of nonzero width overlapping the edit span",
+  "nt_interval_source": "reconstructed from emitted tokens (the slow NT tokenizer has no offset mapping)",
+  "populations": {
+    "promoter_tata_all_pairs": {
+      "dnabert2": {
+        "available_pairs": 327,
+        "edit_width_clean": {
+          "histogram": {
+            "1": 107,
+            "2": 220
+          },
+          "max": 2,
+          "mean": 1.672782874617737,
+          "median": 2,
+          "min": 1,
+          "n": 327
+        },
+        "edit_width_corrupted": {
+          "histogram": {
+            "2": 242,
+            "3": 85
+          },
+          "max": 3,
+          "mean": 2.2599388379204894,
+          "median": 2,
+          "min": 2,
+          "n": 327
+        },
+        "interval_mismatch_any_index": 253,
+        "interval_mismatch_at_edit_tokens": 253,
+        "mismatch_outside_edit_pairs": 240,
+        "pairs": 327,
+        "shape_compatible": 327,
+        "strict_equal_intervals": 74,
+        "token_id_changes_equal_count_pairs": {
+          "histogram": {
+            "2": 157,
+            "3": 120,
+            "4": 41,
+            "5": 9
+          },
+          "max": 5,
+          "mean": 2.7003058103975537,
+          "median": 3,
+          "min": 2,
+          "n": 327
+        },
+        "tokens_per_sequence": {
+          "histogram": {},
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "unavailable_pairs": 0,
+        "unavailable_reasons": {},
+        "unequal_token_count": 0
+      },
+      "nt": {
+        "available_pairs": 327,
+        "edit_width_clean": {
+          "histogram": {
+            "1": 54,
+            "2": 273
+          },
+          "max": 2,
+          "mean": 1.834862385321101,
+          "median": 2,
+          "min": 1,
+          "n": 327
+        },
+        "edit_width_corrupted": {
+          "histogram": {
+            "1": 54,
+            "2": 273
+          },
+          "max": 2,
+          "mean": 1.834862385321101,
+          "median": 2,
+          "min": 1,
+          "n": 327
+        },
+        "interval_mismatch_any_index": 0,
+        "interval_mismatch_at_edit_tokens": 0,
+        "mismatch_outside_edit_pairs": 0,
+        "pairs": 327,
+        "reconstruction_audit": {
+          "complete_coverage": 654,
+          "encoded_sequences": 654,
+          "incomplete_coverage": 0,
+          "max_nucleotides_per_token": 6,
+          "special_tokens_total": 654,
+          "with_ambiguous_base": 0,
+          "with_interior_fragment": 0,
+          "with_non_acgt_base": 0,
+          "with_terminal_fragment": 0,
+          "with_unk_token": 0
+        },
+        "shape_compatible": 327,
+        "strict_equal_intervals": 327,
+        "token_id_changes_equal_count_pairs": {
+          "histogram": {
+            "1": 54,
+            "2": 273
+          },
+          "max": 2,
+          "mean": 1.834862385321101,
+          "median": 2,
+          "min": 1,
+          "n": 327
+        },
+        "tokens_per_sequence": {
+          "histogram": {
+            "51": 654
+          },
+          "max": 51,
+          "mean": 51.0,
+          "median": 51.0,
+          "min": 51,
+          "n": 654
+        },
+        "unavailable_pairs": 0,
+        "unavailable_reasons": {},
+        "unequal_token_count": 0
+      },
+      "source": "results/counterfactuals/promoter_tata_batch_activation_patching_pairs.tsv",
+      "transitions_dnabert2_to_nt": {
+        "equal_count_with_interval_mismatch": {
+          "strict_correspondence": 253
+        },
+        "strict_correspondence": {
+          "strict_correspondence": 74
+        }
+      }
+    },
+    "promoter_tata_heldout_pairs": {
+      "dnabert2": {
+        "available_pairs": 10,
+        "edit_width_clean": {
+          "histogram": {
+            "1": 2,
+            "2": 8
+          },
+          "max": 2,
+          "mean": 1.8,
+          "median": 2.0,
+          "min": 1,
+          "n": 10
+        },
+        "edit_width_corrupted": {
+          "histogram": {
+            "2": 8,
+            "3": 2
+          },
+          "max": 3,
+          "mean": 2.2,
+          "median": 2.0,
+          "min": 2,
+          "n": 10
+        },
+        "interval_mismatch_any_index": 6,
+        "interval_mismatch_at_edit_tokens": 6,
+        "mismatch_outside_edit_pairs": 6,
+        "pairs": 10,
+        "shape_compatible": 10,
+        "strict_equal_intervals": 4,
+        "token_id_changes_equal_count_pairs": {
+          "histogram": {
+            "2": 5,
+            "3": 4,
+            "4": 1
+          },
+          "max": 4,
+          "mean": 2.6,
+          "median": 2.5,
+          "min": 2,
+          "n": 10
+        },
+        "tokens_per_sequence": {
+          "histogram": {},
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "unavailable_pairs": 0,
+        "unavailable_reasons": {},
+        "unequal_token_count": 0
+      },
+      "nt": {
+        "available_pairs": 10,
+        "edit_width_clean": {
+          "histogram": {
+            "1": 2,
+            "2": 8
+          },
+          "max": 2,
+          "mean": 1.8,
+          "median": 2.0,
+          "min": 1,
+          "n": 10
+        },
+        "edit_width_corrupted": {
+          "histogram": {
+            "1": 2,
+            "2": 8
+          },
+          "max": 2,
+          "mean": 1.8,
+          "median": 2.0,
+          "min": 1,
+          "n": 10
+        },
+        "interval_mismatch_any_index": 0,
+        "interval_mismatch_at_edit_tokens": 0,
+        "mismatch_outside_edit_pairs": 0,
+        "pairs": 10,
+        "reconstruction_audit": {
+          "complete_coverage": 20,
+          "encoded_sequences": 20,
+          "incomplete_coverage": 0,
+          "max_nucleotides_per_token": 6,
+          "special_tokens_total": 20,
+          "with_ambiguous_base": 0,
+          "with_interior_fragment": 0,
+          "with_non_acgt_base": 0,
+          "with_terminal_fragment": 0,
+          "with_unk_token": 0
+        },
+        "shape_compatible": 10,
+        "strict_equal_intervals": 10,
+        "token_id_changes_equal_count_pairs": {
+          "histogram": {
+            "1": 2,
+            "2": 8
+          },
+          "max": 2,
+          "mean": 1.8,
+          "median": 2.0,
+          "min": 1,
+          "n": 10
+        },
+        "tokens_per_sequence": {
+          "histogram": {
+            "51": 20
+          },
+          "max": 51,
+          "mean": 51.0,
+          "median": 51.0,
+          "min": 51,
+          "n": 20
+        },
+        "unavailable_pairs": 0,
+        "unavailable_reasons": {},
+        "unequal_token_count": 0
+      },
+      "source": "results/cross_model/review_tata_heldout/counterfactuals/promoter_tata_batch_activation_patching_pairs.tsv",
+      "transitions_dnabert2_to_nt": {
+        "equal_count_with_interval_mismatch": {
+          "strict_correspondence": 6
+        },
+        "strict_correspondence": {
+          "strict_correspondence": 4
+        }
+      }
+    },
+    "splice_donor_all_pairs": {
+      "dnabert2": {
+        "available_pairs": 13303,
+        "edit_width_clean": {
+          "histogram": {
+            "1": 9048,
+            "2": 4255
+          },
+          "max": 2,
+          "mean": 1.3198526648124482,
+          "median": 1,
+          "min": 1,
+          "n": 13303
+        },
+        "edit_width_corrupted": {
+          "histogram": {
+            "1": 8374,
+            "2": 4929
+          },
+          "max": 2,
+          "mean": 1.3705179282868525,
+          "median": 1,
+          "min": 1,
+          "n": 13303
+        },
+        "interval_mismatch_any_index": 3513,
+        "interval_mismatch_at_edit_tokens": 3513,
+        "mismatch_outside_edit_pairs": 3436,
+        "pairs": 13303,
+        "shape_compatible": 13303,
+        "strict_equal_intervals": 9790,
+        "token_id_changes_equal_count_pairs": {
+          "histogram": {
+            "1": 9790,
+            "2": 2364,
+            "3": 894,
+            "4": 221,
+            "5": 29,
+            "6": 5
+          },
+          "max": 6,
+          "mean": 1.3725475456663911,
+          "median": 1,
+          "min": 1,
+          "n": 13303
+        },
+        "tokens_per_sequence": {
+          "histogram": {},
+          "max": null,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "n": 0
+        },
+        "unavailable_pairs": 0,
+        "unavailable_reasons": {},
+        "unequal_token_count": 0
+      },
+      "nt": {
+        "available_pairs": 13303,
+        "edit_width_clean": {
+          "histogram": {
+            "1": 12349,
+            "2": 954
+          },
+          "max": 2,
+          "mean": 1.0717131474103585,
+          "median": 1,
+          "min": 1,
+          "n": 13303
+        },
+        "edit_width_corrupted": {
+          "histogram": {
+            "1": 12349,
+            "2": 954
+          },
+          "max": 2,
+          "mean": 1.0717131474103585,
+          "median": 1,
+          "min": 1,
+          "n": 13303
+        },
+        "interval_mismatch_any_index": 0,
+        "interval_mismatch_at_edit_tokens": 0,
+        "mismatch_outside_edit_pairs": 0,
+        "pairs": 13303,
+        "reconstruction_audit": {
+          "complete_coverage": 26606,
+          "encoded_sequences": 26606,
+          "incomplete_coverage": 0,
+          "max_nucleotides_per_token": 6,
+          "special_tokens_total": 26606,
+          "with_ambiguous_base": 0,
+          "with_interior_fragment": 0,
+          "with_non_acgt_base": 0,
+          "with_terminal_fragment": 0,
+          "with_unk_token": 0
+        },
+        "shape_compatible": 13303,
+        "strict_equal_intervals": 13303,
+        "token_id_changes_equal_count_pairs": {
+          "histogram": {
+            "1": 13303
+          },
+          "max": 1,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "n": 13303
+        },
+        "tokens_per_sequence": {
+          "histogram": {
+            "101": 26606
+          },
+          "max": 101,
+          "mean": 101.0,
+          "median": 101.0,
+          "min": 101,
+          "n": 26606
+        },
+        "unavailable_pairs": 0,
+        "unavailable_reasons": {},
+        "unequal_token_count": 0
+      },
+      "source": "results/counterfactuals/splice_sites_donors_batch_activation_patching_pairs.tsv",
+      "transitions_dnabert2_to_nt": {
+        "equal_count_with_interval_mismatch": {
+          "strict_correspondence": 3513
+        },
+        "strict_correspondence": {
+          "strict_correspondence": 9790
+        }
+      }
+    }
+  },
+  "stage_zero": {
+    "archived_source": "paper/figures/historical_correspondence.json",
+    "exact": true,
+    "keys": [
+      "pairs",
+      "unequal_token_count",
+      "shape_compatible",
+      "interval_mismatch_any_index",
+      "interval_mismatch_at_edit_tokens",
+      "strict_equal_intervals"
+    ]
+  }
+}
