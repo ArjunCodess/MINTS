@@ -61,7 +61,25 @@ python tools/build_paper_artifacts.py         # copies the report macros, tables
 python -m pytest -q tests/test_round3_manuscript_claims.py
 ```
 
-`tools/build_round3.py check` needs no model, tokenizer or network. Hosted CI had not been observed for the Round 3 commits when this page was written.
+`tools/build_round3.py check` needs no model, tokenizer or network.
+
+### Hosted CI findings for the Round 3 commits
+
+The first hosted `cpu checks` run of the Round 3 commits (run [51319958271](https://github.com/ArjunCodess/MINTS/actions/runs/51319958271) at `8574b02`) failed six tests on Ubuntu; follow-up runs exposed two more environment gaps. None of them is a scientific result, and no committed Round 3 output, receipt or design changed. What each was and what was done:
+
+1. **Local-only pinned inputs.** `design.json` pins 37 input files; two of them, `data/genomes/hg38.fa` and `data/genomes/hg38.fa.fai`, live in the gitignored `data/genomes/` and are absent from a clean checkout. `test_real_inputs_match_frozen_hashes` (and the quick-check test) now tolerate exactly those two paths being *missing* and model snapshots being absent from the cache. A file that is present must match its pin, every tracked pinned input must be present, and `test_local_only_inputs_are_exactly_the_untracked_pinned_files` asserts that the tolerated list equals the pinned files git does not track and that all of them are gitignored. On a machine that has the genome the fai is still verified (`hg38.fa` itself is above the test's 64 MB size bound and is hashed only by the full check).
+2. **Bitwise L2 digests are not portable across BLAS builds (finding).** The frozen `archived_classifier_sha256` values are SHA-256 over the raw bytes of the fitted scaler, coefficients and intercept. On hosted runners the refit gives different digests, but the numbers are the same to rounding: the same C is selected for all three feature sets, the same iteration counts (26, 25, 23), and identical scaler means and scales. Measured against the archive (`paper/round3/prediction/test_predictions.csv`, archived L2 column) and against the unrounded reference coefficients of the archiving machine (`tests/data/round3_l2_reference.json`):
+
+   | environment (OpenBLAS 0.3.31.188.0 kernel) | max abs diff, test probabilities | max abs diff, coefficients | max abs diff, intercept | digests equal to frozen |
+   |---|---|---|---|---|
+   | local Windows 10, Haswell | 0 | 0 | 0 | 3 of 3 |
+   | hosted Windows Server 2025, SkylakeX (run [51339083364](https://github.com/ArjunCodess/MINTS/actions/runs/51339083364)) | 1.7e-15 to 5.1e-14 | 8.6e-16 to 1.0e-14 | 6.7e-16 to 1.8e-15 | 0 of 3 |
+   | hosted Ubuntu (Linux 7.0, glibc 2.43, CPython 3.14.11), SkylakeX (same run) | 1.9e-14 to 8.1e-14 | 3.2e-15 to 3.4e-14 | 1.2e-15 to 1.8e-14 | 0 of 3 |
+
+   The differences are last-bit effects of the BLAS kernel's summation order (the Haswell and SkylakeX kernels of the same OpenBLAS build), not of the operating system: hosted Windows and hosted Linux, both on the SkylakeX kernel, differ from the archive by the same order of magnitude. The digest test therefore asserts exact digest equality only where the BLAS is the one that reproduces the frozen digests (Windows, every OpenBLAS on the Haswell kernel; `reference_blas_environment()`), and everywhere, including there, that the selected C equals the archived one and that scaler, coefficients, intercept and test probabilities agree with the reference to 1e-9 (about four orders above the largest observed difference). The reference file is self-checking: `test_l2_reference_reproduces_the_frozen_digests` rebuilds the classifier digest from its arrays on every platform and requires the frozen value. Limitation: the Haswell condition is inferred (the archive's `run_metadata.json` does not record the BLAS kernel); it is the only environment observed to reproduce the digests. The replay record is produced by every hosted `cpu checks` job and uploaded as artifact `l2-replay-<os>`.
+3. **Pinned interpreter.** The four strict report tests need CPython 3.14.0 and the recorded numpy, scipy and matplotlib (`lineage.json`); the floating `3.14` of hosted runners is 3.14.11. `cpu checks` now installs 3.14.0 on Windows. `ubuntu-latest` is Ubuntu 26.04, which has no 3.14.0 (`setup-python`: not found), so that entry keeps the floating `3.14` and those four tests skip with an explicit reason there (`needs_pinned_environment`; `test_pinned_environment_gap_is_reported_exactly` ties the skip condition to the strict check's own condition). They run in `linux strict regeneration` (Ubuntu 24.04, CPython 3.14.0) and on Windows.
+4. **Windows line endings.** The hosted Windows checkout rewrote the pinned JASPAR matrix to CRLF (`core.autocrlf`), so its byte hash differed from the pin. `cpu.yml` sets `core.autocrlf false` before checkout.
+5. **`fail-fast: false`** in `cpu.yml`, so both operating systems always report.
 
 ## Not done
 
