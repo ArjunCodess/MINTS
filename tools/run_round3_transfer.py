@@ -156,7 +156,7 @@ def gate_with_retries(retry_seconds: float, poll_seconds: float = 60.0) -> dict[
     while True:
         try:
             return gate()
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             if time.time() >= deadline:
                 raise
             log(f"gate refused ({type(exc).__name__}: {str(exc).splitlines()[0][:200]}); retrying in {poll_seconds:g} s")
