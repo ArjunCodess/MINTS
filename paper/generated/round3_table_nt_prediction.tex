@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\small
+\caption{Held-out AUROC of the NT v2 and DNABERT-2 representations on the archived CTCF cohort (256 test examples).}
+\label{tab:r3-nt-prediction}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Classifier or contrast & AUROC / difference & 95\% block interval & AUPRC \\
+\midrule
+NT residual & 0.507 & [0.428, 0.585] & 0.499 \\
+NT baseline + residual & 0.866 & [0.819, 0.908] & 0.858 \\
+Motif/position/composition baseline & 0.920 & [0.883, 0.952] & 0.939 \\
+DNABERT-2 residual & 0.670 & [0.603, 0.739] & 0.653 \\
+DNABERT-2 baseline + residual & 0.875 & [0.831, 0.916] & 0.877 \\
+\multicolumn{4}{l}{\textit{Paired differences (first minus second), genomic-block bootstrap}} \\
+NT residual $-$ Motif/position/composition baseline & $-$0.413 & [$-$0.500, $-$0.328] &  \\
+NT baseline + residual $-$ Motif/position/composition baseline & $-$0.054 & [$-$0.094, $-$0.017] &  \\
+NT residual $-$ DNABERT-2 residual & $-$0.163 & [$-$0.268, $-$0.061] &  \\
+NT baseline + residual $-$ DNABERT-2 baseline + residual & $-$0.009 & [$-$0.048, 0.028] &  \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Estimation only; intervals are unadjusted. Head intervention evidence remains DNABERT-2-specific.}
+\end{table}

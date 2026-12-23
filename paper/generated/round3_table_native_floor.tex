@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\caption{Numerical floors of the native endpoint (Jensen--Shannon divergence in nats over 438 queries); the maximum logit differences are 0 against the 2e-4 implementation tolerance. No ratio is formed because the floor is below 1e-12.}
+\label{tab:r3-native-floor}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Component & Queries & Nonzero & $\geq10^{-12}$ & Mean & Maximum \\
+\midrule
+repeat forward & 438 & 27 & 0 & $2.05\times10^{-18}$ & $7.27\times10^{-17}$ \\
+identity hook 0/0 & 438 & 27 & 0 & $2.05\times10^{-18}$ & $7.27\times10^{-17}$ \\
+identity hook 5/8 & 438 & 27 & 0 & $2.05\times10^{-18}$ & $7.27\times10^{-17}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

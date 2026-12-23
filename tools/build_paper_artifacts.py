@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -21,6 +22,50 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'paper/figures'
 TEX = ROOT / 'paper/generated'
 REVISION = 'cc09923652f0b361f73a36f382c4358dcf8b8100'
+
+
+ROUND3_REPORT = ROOT / 'paper/round3/report'
+ROUND3_FIGURES = {'heads': 'fig_heads', 'native': 'fig_native', 'tokenizer': 'fig_tokenizer', 'auroc': 'fig_auroc'}
+
+
+def _environments(source, kind):
+    """Split a generated LaTeX file into its top-level float environments."""
+    found = re.findall(r'\\begin\{' + kind + r'\}.*?\\end\{' + kind + r'\}', source, flags=re.DOTALL)
+    if not found:
+        raise ValueError('No ' + kind + ' environments found in the Round 3 report')
+    return found
+
+
+def round3_inserts(inputs):
+    """Copy the Round 3 report macros, tables and figures into paper/ without editing a value.
+
+    Verification of the report itself belongs to tools/build_round3.py check. Every table, figure caption and macro is a byte-for-byte piece of the files that
+    tools/build_round3.py generated from the saved Round 3 outputs. Only the graphics path of
+    a figure is rewritten (to the copy in paper/figures) so that the paper, the supplement and
+    the venue sources resolve it identically.
+    """
+    for name in ('macros.tex', 'tables.tex', 'figures.tex', 'claims.json', 'lineage.json'):
+        inputs.add(ROUND3_REPORT / name)
+    (TEX / 'round3_macros.tex').write_text((ROUND3_REPORT / 'macros.tex').read_text(encoding='utf-8'), newline='\n')
+    tables = _environments((ROUND3_REPORT / 'tables.tex').read_text(encoding='utf-8'), 'table')
+    for block in tables:
+        label = re.search(r'\\label\{tab:r3-([a-z-]+)\}', block)
+        if label is None:
+            raise ValueError('A Round 3 table has no label')
+        (TEX / ('round3_table_' + label.group(1).replace('-', '_') + '.tex')).write_text(block + '\n', newline='\n')
+    figures = _environments((ROUND3_REPORT / 'figures.tex').read_text(encoding='utf-8'), 'figure')
+    for block in figures:
+        label = re.search(r'\\label\{fig:r3-([a-z]+)\}', block)
+        if label is None or label.group(1) not in ROUND3_FIGURES:
+            raise ValueError('Unexpected Round 3 figure')
+        key = label.group(1)
+        source_pdf = ROUND3_REPORT / (ROUND3_FIGURES[key] + '.pdf')
+        inputs.add(source_pdf)
+        (OUT / ('round3_' + key + '.pdf')).write_bytes(source_pdf.read_bytes())
+        reference = 'round3/report/' + ROUND3_FIGURES[key] + '.pdf'
+        if reference not in block:
+            raise ValueError('Round 3 figure path changed: ' + key)
+        (TEX / ('round3_figure_' + key + '.tex')).write_text(block.replace(reference, 'figures/round3_' + key + '.pdf') + '\n', newline='\n')
 
 
 def table(headers,rows):
@@ -199,6 +244,7 @@ def build():
     diagnostics_report = reviewer_diagnostics.compute(ROOT, memberships=pd.DataFrame(memberships))
     write_json(OUT / 'reviewer_diagnostics.json', diagnostics_report)
     (TEX / 'supp_reviewer.tex').write_text(reviewer_diagnostics.render_supplement(diagnostics_report, historical), newline='\n')
+    round3_inserts(inputs)
     outputs = [p for p in OUT.iterdir() if p.is_file() and p.name not in ('lineage.json', 'historical_correspondence.json')] + list(TEX.glob('*.tex'))
     write_json(OUT / 'lineage.json', dict(revision='public-paper-reporting-v2-journal-route', scientific_revision=REVISION,
         scope='Saved-evidence reporting revision; no model inference, membership, protocols or gates changed',

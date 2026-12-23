@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\small
+\caption{Ten largest head effects of the 144 DNABERT-2 heads on the frozen readout (mean motif-minus-sham contrast of patched minus corrupted). Values are copied from the saved outputs of the frozen analyses; intervals are unadjusted 95\% intervals.}
+\label{tab:r3-heads-effect}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{rcrccc}
+\toprule
+Rank & Layer/head & Effect & 95\% block interval & $t$ (CR0) & Adj.\ $p$ (sign-flip) \\
+\midrule
+1 & 2/0 & 0.0410 & [0.0134, 0.0888] & 1.95 & 0.997 \\
+2 & 11/7 & 0.0259 & [0.0098, 0.0411] & 3.25 & 0.177 \\
+3 & 11/6 & 0.0249 & [0.0083, 0.0402] & 3.08 & 0.267 \\
+4 & 0/0 & 0.0243 & [0.0011, 0.0656] & 1.35 & 1.000 \\
+5 & 3/6 & 0.0235 & [$-$0.0040, 0.0640] & 1.31 & 1.000 \\
+6 & 10/7 & 0.0225 & [0.0013, 0.0444] & 2.09 & 0.984 \\
+7 & 4/6 & 0.0201 & [0.0043, 0.0364] & 2.43 & 0.825 \\
+8 & 2/7 & 0.0172 & [$-$0.0003, 0.0374] & 1.79 & 1.000 \\
+9 & 9/9 & 0.0163 & [0.0053, 0.0280] & 2.89 & 0.402 \\
+10 & 5/8$^{\dagger}$ & 0.0157 & [0.0060, 0.0251] & 3.28 & 0.162 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize $^{\dagger}$ The head selected by the archived confirmation analysis (layer 5, head 8). Adjusted $p$-values are conditional on symmetry about zero of the block-level effects.}
+\end{table}

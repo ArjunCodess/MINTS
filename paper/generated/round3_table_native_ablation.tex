@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\caption{Context-ablation responses of the native endpoint: equal-weight mean over the 60 clusters of the width-weighted case mean divergence (nats), with a percentile cluster bootstrap (10{,}000 draws, shared resamples).}
+\label{tab:r3-native-ablation}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Quantity & Estimate & 95\% cluster interval & Role \\
+\midrule
+Weak ablation (nearest 2 per side) & 0.3189 & [0.2945, 0.3454] & primary \\
+Strong ablation (nearest 8 per side) & 0.3474 & [0.3155, 0.3818] & primary \\
+Archived sham & 0.0290 & [0.0208, 0.0401] & primary \\
+Archived variant & 0.0131 & [0.0087, 0.0181] & supplementary \\
+Weak minus archived sham & 0.2899 & [0.2657, 0.3163] & primary \\
+Strong minus archived sham & 0.3184 & [0.2858, 0.3537] & primary \\
+Strong minus weak & 0.0285 & [0.0102, 0.0507] & primary \\
+Archived variant minus sham & $-$0.0160 & [$-$0.0245, $-$0.0090] & supplementary \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Strong exceeds weak in 262 of 438 queries and 37 of 60 clusters (descriptive counts).}
+\end{table}

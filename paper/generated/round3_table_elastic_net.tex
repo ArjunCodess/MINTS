@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\caption{Regularization sensitivity on the archived CTCF cohort: balanced elastic-net logistic regression ($C$ chosen on validation AUROC, saga, $\ell_1$ ratio 0.5) beside the archived L2 classifiers.}
+\label{tab:r3-elastic-net}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Feature set & Model & $C$ & Test AUROC / difference & 95\% block interval \\
+\midrule
+Motif/position/composition & Archived L2 & 1.00 & 0.9199 & [0.8828, 0.9515] \\
+Motif/position/composition & Elastic net & 1.00 & 0.9190 & [0.8814, 0.9508] \\
+Residual & Archived L2 & 0.01 & 0.6699 & [0.6004, 0.7383] \\
+Residual & Elastic net & 0.10 & 0.6655 & [0.5966, 0.7340] \\
+Baseline + residual & Archived L2 & 0.01 & 0.8745 & [0.8296, 0.9154] \\
+Baseline + residual & Elastic net & 0.10 & 0.8979 & [0.8574, 0.9353] \\
+\multicolumn{5}{l}{\textit{Baseline + residual minus baseline (paired, genomic blocks)}} \\
+Combined $-$ baseline & Archived L2 &  & $-$0.0454 & [$-$0.0770, $-$0.0152] \\
+Combined $-$ baseline & Elastic net &  & $-$0.0211 & [$-$0.0425, 0.0004] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize All selected elastic-net fits converged; 1 grid fit(s) did not converge within 10{,}000 iterations (residual at $C=1.0$) and was not selected. No new cohort and no biological claim.}
+\end{table}

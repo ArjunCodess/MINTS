@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Strict nucleotide-interval correspondence of the clean and corrupted token sequences under a single-nucleotide substitution, by population (never pooled).}
+\label{tab:r3-tokenizer}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrc}
+\toprule
+Population & Tokenizer & Pairs & Strict & Interval mismatch & Unequal count & Strict fraction \\
+\midrule
+Promoter TATA & DNABERT-2 & 327 & 74 & 253 & 0 & 0.226 \\
+Promoter TATA & NT v2 & 327 & 327 & 0 & 0 & 1.000 \\
+Splice donor & DNABERT-2 & 13{,}303 & 9{,}790 & 3{,}513 & 0 & 0.736 \\
+Splice donor & NT v2 & 13{,}303 & 13{,}303 & 0 & 0 & 1.000 \\
+Held-out TATA & DNABERT-2 & 10 & 4 & 6 & 0 & 0.400 \\
+Held-out TATA & NT v2 & 10 & 10 & 0 & 0 & 1.000 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize The NT v2 tokenizer tiles non-overlapping 6-mers, so full correspondence follows by construction; the expectation was declared before the run.}
+\end{table}

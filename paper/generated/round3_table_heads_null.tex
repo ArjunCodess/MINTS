@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Readout-null tails: statistics recomputed through readouts refit to shuffled labels (999 draws each). The tail fraction is $(1+\#\{\mathrm{null}\geq\mathrm{observed}\})/(1+\mathrm{draws})$.}
+\label{tab:r3-heads-null}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Null & Statistic & Observed & Null 95th pct. & Exceed. & Tail fraction \\
+\midrule
+pair swap & selected head & 0.0157 & 0.0085 & 1 / 999 & 0.0020 \\
+pair swap & maximum over heads & 0.0410 & 0.0415 & 56 / 999 & 0.0570 \\
+pair swap & maximum studentized & 3.628 & 4.162 & 151 / 999 & 0.1520 \\
+chromosome permutation & selected head & 0.0157 & 0.0095 & 2 / 999 & 0.0030 \\
+chromosome permutation & maximum over heads & 0.0410 & 0.0430 & 63 / 999 & 0.0640 \\
+chromosome permutation & maximum studentized & 3.628 & 4.089 & 136 / 999 & 0.1370 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Both nulls concern dependence on learned label structure, not biological randomization.}
+\end{table}
