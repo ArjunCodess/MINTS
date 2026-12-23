@@ -1,6 +1,6 @@
 {
   "inputs": {
-    "paper/main.tex": "e33e428119340a4ec4be78d2dec664fb73a1effe75aaff43015cbbc38804f168",
+    "paper/main.tex": "10691fe31d7f1efb875559950c0f2c82b9d2b3211877b2d37f668f4d5ccd9903",
     "paper/references.bib": "10957b1fdb0eb93bd120186e88a6148d5531d17f20896243b518d8afd5d98ccb",
     "tools/build_venue_materials.py": "508a519672d816fef2868b9dc3696e0ac94a4cb1885dc9133c503632dc64bef6",
     "paper/generated/geometry.tex": "3800d7641be91894ed9983f55422880e436d7e6f9752756d4b0b4fd926c21ade",
@@ -22,16 +22,16 @@
     "paper/references.bib": "UTF-8 with LF newlines; original worktree file is unchanged"
   },
   "files": {
-    "cbm.pdf": "2d69a55c2877b4006d15630439e2da20c24797ed9ed513311d00a8bdd0b6767a",
-    "cbm.tex": "54d4a516f74072688f6d70209ebb753406616a542979b68772ec9ebf6cd4d728",
+    "cbm.pdf": "fd09a85073e9774aece4d748c77c79d62c4e5a0200e9b9d079896d90ffd6f111",
+    "cbm.tex": "1cd8c9fb485b7389be9a6e5dde3d8e17e8f475b9dd8609f824942f29dd07ed74",
     "cbm_abstract.txt": "ee17b14f4e8b23b6327b21dfac60ec5598117de89f63395697556fb3a07f658c",
     "cbm_author_fields.md": "7ce7b3818359daae0dc6a72d389595083ed0f57a77f999c042b2cf7ccd496b5d",
     "cbm_cover_letter.txt": "3911ddebfbc56957dc38a4113c75ba8e1c8a8d88a3db4d528d5b39ec3cc8fe2d",
     "cbm_highlights.tex": "4cba5a150e931f5a33d588f9d2f5d257288e48733a9b3baf4773800fabb1fea5",
     "cbm_highlights.txt": "415df7e558d90c995e9837cfdcedce92f7eeb7d3b24a34ca55c3e4085617af74",
     "figure_alt_text.txt": "beff366b886dbdbdeef5ff265407d5a3567a580e87f6ed94f34a81c5e56d8a2b",
-    "glbio.pdf": "e6e1888f18ad55a1d08369f1c9a471ac4cb0566a10f6ac8eebe6dd734127cd88",
-    "glbio.tex": "255bd5c571c792f8d74b476a107158ee8ecf9ba2c4dc0ac8a1578af1fa58f649",
+    "glbio.pdf": "5a0655f0e2b6981410a366013d7d0162259ba8519309de6cce766475ba07c881",
+    "glbio.tex": "79fc54ea497443cb6b014fe4a768a9ddea3fcc2148a5fd689c8ebf864648f852",
     "glbio_abstract.pdf": "e538986c0e6d3e971fcb41e29afdfe1b662a8121f30f04cb2475c18110357669",
     "glbio_abstract.tex": "56af7498d7456768998e01de5ab4c32180f8e40522b5ab8847ab5e1d34421872",
     "glbio_abstract.txt": "82ab902f8de22fade4aea8646d7f832f12400235a425ca1179f11fb7d01eb003",

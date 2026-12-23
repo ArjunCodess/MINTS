@@ -273,8 +273,8 @@ def test_round1_numbers_and_decisions_are_preserved():
 REQUIRED_SCOPE = {
     "paper/main.tex": ("No inference about the 372 unmatched scenarios", "not an estimate for unmatched scenarios", "effect of matching", "cannot set the power of the real study", "Strict mode was run on the Windows machine that generated the bundle and, for the committed state, once in a local Linux container"),
     "paper/supplement.tex": ("no interval or $p$-value", "unmatched", "Layout versus regime", "one local Linux container", "not recorded"),
-    "README.md": ("no interval or p-value", "372 unmatched scenarios", "local Linux Docker container", "no hosted run"),
-    "docs/round2_evidence.md": ("Not run, not established", "No inference about the 372 unmatched scenarios", "Unverified", "Rebuilt and verified locally", "Pending after push"),
+    "README.md": ("no interval or p-value", "372 unmatched scenarios", "local Linux Docker container", "Still not tested"),
+    "docs/round2_evidence.md": ("Not run, not established", "No inference about the 372 unmatched scenarios", "observed green on hosted Ubuntu 24.04", "Rebuilt and verified locally", "Not tested"),
     "docs/offline_cpu.md": ("Linux", "unverified", "hash-only"),
 }
 
@@ -319,7 +319,7 @@ def test_frozen_plan_and_design_are_unchanged_since_head():
 def test_plan_status_page_marks_unverified_work():
     content = text("docs/round2_evidence.md")
     for phrase in ("Hosted Ubuntu and Windows jobs on the integration SHA", "Linux execution of the Round 2 bundle",
-                   "tracked PDFs", "50828121507", "pending an integration commit and hosted checks",
+                   "tracked PDFs", "50828121507", "hosted checks ran on it", "51150084365", "51150084577",
                    "123d41214ee7620a92935b2095d549538cbe72dc"):
         assert phrase in content, phrase
 

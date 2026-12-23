@@ -189,7 +189,7 @@ All of these match unless marked.
 - **Location.** Discussion lineage paragraph; README; `docs/round2_evidence.md`; supplement §5.
 - **Problem. Reproducibility gap, internal inconsistency.**
   - **Single-machine byte-identity.** Strict byte-identical regeneration has been run only on one Windows machine (CPython 3.14.0, NumPy 2.4.4).
-  - **No hosted evidence for this revision.** There is no Linux run and no hosted run on the integration revision. The only recorded hosted run is the Round 1 baseline.
+  - **No hosted evidence for this revision.** (As written at review time. Update 2026-12-23: hosted `cpu checks` run [51150084577](https://github.com/ArjunCodess/MINTS/actions/runs/51150084577) and the hosted strict Linux run [51150084365](https://github.com/ArjunCodess/MINTS/actions/runs/51150084365) now exist for `a18b9b9`; see the resolution status.) There was no Linux run and no hosted run on the integration revision. The only recorded hosted run was the Round 1 baseline.
   - **Pins of limited portability.** CPython 3.14 and 2026-vintage library versions are hard for reviewers to match.
   - **Author-controlled deposit.** The Zenodo record (10.5281/zenodo.23267982) holds sequence-free data. I did not check that the DOI resolves.
   - **Typed-literal drift risk.** The abstract and results use typed literals rather than generated macros for the Round 1 and Round 2 numbers. Tests exist, but a PDF that is rebuilt from changed sources can drift.
@@ -198,7 +198,7 @@ All of these match unless marked.
 - **Severity.** Low-medium.
 - **Fix.**
   - FIXABLE-BY-TEXT: correct the three README / supplement statements.
-  - NOT-FIXABLE-HERE: a hosted Ubuntu and Windows run on the integration SHA and a Linux strict run need a push or hosted CI, which this review may not do (update 2026-12-22: a local Linux container run of the strict verifier and of the CPU route now exists, see [Linux reproduction](linux_reproduction.md); a hosted run still does not). Until then the abstract and Discussion should say "reproduced on one Windows machine".
+  - NOT-FIXABLE-HERE: a hosted Ubuntu and Windows run on the integration SHA and a Linux strict run need a push or hosted CI, which this review may not do (update 2026-12-22: a local Linux container run of the strict verifier and of the CPU route now exists, see [Linux reproduction](linux_reproduction.md); a hosted run still does not; update 2026-12-23: hosted Ubuntu and Windows `cpu checks` and a hosted strict Linux run in both zlib variants now exist for `a18b9b9`, see the resolution status). Until then the abstract and Discussion should say "reproduced on one Windows machine".
 
 ### Minor issues worth fixing (not ranked)
 - **Abstract density.** About 265 words, with eleven numerical results, 4-6 decimals and four seeds or tallies. The abstract of a 4-page workshop paper should have three or four numbers.
@@ -319,14 +319,14 @@ New computations (recorded commands, no model scoring):
 | 7 | Epistemic status blurred | **Fixed** | Paper adds an epistemic-status paragraph and a status table with git evidence (mapped protocol frozen in `78e783c`, outcomes in `6ec8431`; CTCF selection and outcomes in the single commit `6f9e4a0`, so no independent ordering exists; Round 2 design `bbbae8b` before the full grid). No external registration. "Pre-frozen/pre-specified" removed. |
 | 8 | One model, one tokenizer, two motifs vs title | **Fixed (scope text); open (evidence)** | Title and abstract scoped to DNABERT-2, CTCF and TATA, "case study". **Open:** a second checkpoint or tokenizer needs new inference. |
 | 9 | "Limited proofs" trivial | **Fixed (relabelled)** | Relabelled "observations" and described as consequences of the stated constraint sets; kept in the body (moving them changes numbering that tests check). |
-| 10 | Reproducibility and consistency gaps | **Mostly fixed; two items open** | README and docs corrected (see mismatches). **Open:** the hosted strict Linux job has not been observed to run (the verifier passed once in a local Linux container, [log](linux_container_run_2026-12-22.log)); typed numeric literals in prose are guarded by claim tests rather than generated. |
+| 10 | Reproducibility and consistency gaps | **Mostly fixed; one item open** | README and docs corrected (see mismatches). **Resolved 2026-12-23:** the hosted strict Linux job was observed green on hosted Ubuntu 24.04 at `a18b9b9` in both zlib variants in three runs ([run 51150084365](https://github.com/ArjunCodess/MINTS/actions/runs/51150084365); PDFs compared by decoded content, not by bytes, with the system zlib; the verifier also passed in a local Linux container, [log](linux_container_run_2026-12-22.log)). Still not tested: other Linux distributions or CPU architectures and Python patch releases other than the pinned 3.14.0. **Open:** typed numeric literals in prose are guarded by claim tests rather than generated. |
 
 ### Numeric and wording mismatches (items 1-7 of "Numeric verification")
 
 | # | Item | Status |
 | --- | --- | --- |
 | 1 | Leave-one-cluster-out range vs pilot mean | **Fixed in the supplement copy** (`tools/build_paper_artifacts.py` rewrites the sentence when it generates `paper/generated/supp_native_followup.tex`: "range from -0.0922 to +0.0163 nats around the pilot mean of -0.0568 nats"). **`paper/native_followup.tex` itself was not edited**: its hash is recorded in `results/native_followup/report_manifest.json` and asserted by `tests/test_native_followup.py`, and `results/` is preservation-checked. The archived source keeps the old sentence; the owner may choose to re-freeze the receipts. |
-| 2 | README line 28 Linux CI claim | **Fixed** (hosted run 51007500786 at `a5d8700` passed tests on Ubuntu and Windows with default tolerant checks; hosted strict Linux job new, non-blocking, not yet observed; a local-container Linux run of the same verifier passed on 2026-12-22). |
+| 2 | README line 28 Linux CI claim | **Fixed** (hosted `cpu checks` run [51150084577](https://github.com/ArjunCodess/MINTS/actions/runs/51150084577) at `a18b9b9` passed tests on Ubuntu and Windows with default tolerant checks, superseding run 51007500786 at `a5d8700`; the hosted strict Linux job was observed green at `a18b9b9` in both zlib variants in three runs, [run 51150084365](https://github.com/ArjunCodess/MINTS/actions/runs/51150084365); a local-container Linux run of the same verifier also passed on 2026-12-22). |
 | 3 | README "PDFs must be rebuilt" | **Fixed**; PDFs and venue files were rebuilt in the fix pass. |
 | 4 | Methods wording vs saved endpoint name | **Fixed**: `absolute` means unnormalised and signed. |
 | 5 | "this eligible population" | **Fixed**: 61 of 433 (14%) matched scenarios. |

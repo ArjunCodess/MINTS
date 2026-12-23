@@ -284,7 +284,7 @@
     "deposit_software_files_verified": 116,
     "round2_strict_check": "Support and full grid recomputed, including byte-identical figure regeneration on Windows",
     "sensitivity_strict_check": "Byte-identical regeneration on Windows",
-    "hosted_ci": "Ubuntu and Windows runs pending after push of the integration commit"
+    "hosted_ci": "Superseded by hosted_linux_documentation_update: hosted runs at a18b9b9 passed (cpu checks 51150084577; strict Linux regeneration 51150084365)."
   },
   "redteam_fix_pass_rebuild": {
     "pdfs": {
@@ -338,6 +338,57 @@
     "ordinary_tests_passed": 502,
     "artifact_tests_passed": 43,
     "gates": "python tools/reproduce_cpu.py exited 0 on Windows and, separately, on Linux (ruff, mypy over ten files, audits, round 2 bundle check, sensitivity check, 502 unit and 43 artifact tests on Windows; 499 and 43 on Linux in the saved CPU-route log, 502 and 43 in a later re-run without a log); tools/verify_linux_reports.py passed on Windows (its checks include build_round2.py check --full --strict and build_sensitivity.py --check --strict on the committed bundles) and tools/count_historical_correspondence.py --check passed on Windows; tools/verify_linux_reports.py also passed twice in a local Linux Docker container (Debian 12, CPython 3.14.0) on committed HEAD ef8e3d1 (docs/linux_container_run_2026-12-22.log; the second run used the committed Dockerfile.repro unchanged, docs/linux_container_run_2026-12-22_committed_dockerfile.log); the full synthetic benchmark comparison against paper/round2/benchmark.json was last run on Windows by an earlier pass (160 rows, 0 mismatches) and was not repeated here outside the verifier",
-    "hosted_ci": "Run 51007500786 at a5d8700 passed on Ubuntu and Windows (default checks); no hosted run on the current local revision; hosted strict Linux job not yet observed (a local container run passed, see above)"
+    "hosted_ci": "Superseded by hosted_linux_documentation_update: run 51007500786 at a5d8700 is outdated; hosted runs at a18b9b9 passed (cpu checks 51150084577; strict Linux regeneration 51150084365, observed green in 3 runs, both zlib variants)."
+  },
+  "hosted_linux_documentation_update": {
+    "checked_at_utc": "2026-12-22 (hosted runs); documentation rebuilt locally on Windows 2026-12-23",
+    "scope": "Text only: hosted CI observation recorded in README, docs, main.tex and supplement.tex; paper/round2/, paper/sensitivity/ and results/ unchanged.",
+    "pdfs": {
+      "paper/main.pdf": {
+        "pages": 13,
+        "sha256": "6a0856dd2801825ed0365c79e1652c7d6d9ab263c4cdf95046965457109d7360"
+      },
+      "paper/supplement.pdf": {
+        "pages": 23,
+        "sha256": "4539521a403e67acef1aaf25b2629b1382397dacc1dfc606b29c834e8db71c19"
+      },
+      "paper/venues/glbio.pdf": {
+        "pages": 9,
+        "sha256": "5a0655f0e2b6981410a366013d7d0162259ba8519309de6cce766475ba07c881"
+      },
+      "paper/venues/glbio_abstract.pdf": {
+        "pages": 1,
+        "sha256": "e538986c0e6d3e971fcb41e29afdfe1b662a8121f30f04cb2475c18110357669"
+      },
+      "paper/venues/cbm.pdf": {
+        "pages": 13,
+        "sha256": "fd09a85073e9774aece4d748c77c79d62c4e5a0200e9b9d079896d90ffd6f111"
+      }
+    },
+    "build_commands": [
+      "python tools/build_paper_artifacts.py (no change)",
+      "latexmk -pdf -cd -interaction=nonstopmode -halt-on-error -outdir=<scratch> main.tex supplement.tex (from paper/, BIBINPUTS set)",
+      "python tools/build_venue_materials.py --compile (BIBINPUTS set to paper/venues)"
+    ],
+    "pages_visually_reviewed": 0,
+    "visual_review": "Not repeated: only the scope paragraph text changed; page counts equal the previous build (13, 23, 9, 1, 13); no undefined reference or overfull box in the main and supplement logs.",
+    "hosted_ci": {
+      "commit": "a18b9b9",
+      "cpu_checks": {
+        "run": "https://github.com/ArjunCodess/MINTS/actions/runs/51150084577",
+        "result": "success on synthetic (ubuntu-latest) and synthetic (windows-latest); CPython 3.14.11; 500 non-artifact and 39 artifact tests on each OS; default tolerant checks"
+      },
+      "linux_strict_regeneration": {
+        "run": "https://github.com/ArjunCodess/MINTS/actions/runs/51150084365",
+        "result": "success, both matrix jobs (system zlib 1.3 and zlib-ng 2.2.4), on attempt 1 and two re-runs (attempts 2 and 3): observed green in 3 runs",
+        "platform": "Ubuntu 24.04 runner image 20261129.29.1, glibc 2.39, x86-64, CPython 3.14.0",
+        "pdf_comparison": "zlib-ng 2.2.4: byte-identical including PDFs; system zlib: PDFs identical by decoded content only (compressed bytes differ); rendered pages not compared"
+      },
+      "not_tested": "other Linux distributions, CPU architectures, Python patch releases other than the pinned 3.14.0 (default runners use 3.14.11)",
+      "job_blocking": "continue-on-error removed from linux-strict-regen after the three green runs"
+    },
+    "ordinary_tests_passed": 503,
+    "artifact_tests_passed": 43,
+    "gates": "python tools/reproduce_cpu.py exited 0 on Windows (ruff, mypy over ten files, audits, round 2 and sensitivity checks, 503 non-artifact and 43 artifact tests; the hosted runs count 500 and 39 because six local-only git-ignored tests are absent from a clean checkout)"
   }
 }

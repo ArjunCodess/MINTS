@@ -88,7 +88,8 @@ def test_readme_has_quickstart_citation_and_status_links():
     for phrase in ("## Quickstart", "## How to cite", "pip install -e .", "mints-benchmark", "CITATION.cff",
                    "10.5281/zenodo.23267982", "docs/model_data_card.md", "docs/linux_reproduction.md",
                    "docs/citation_audit.md", "docs/redteam_review.md",
-                   "new, non-blocking and has not yet been observed to run"):
+                   "linux strict regeneration", "observed green on hosted Ubuntu 24.04", "not by bytes",
+                   "Still not tested"):
         assert phrase in readme, phrase
     assert "must be rebuilt" not in readme
     assert "Linux CPU CI verify" not in readme
@@ -99,9 +100,35 @@ def test_redteam_review_has_a_resolution_table_with_open_items():
     assert "## Resolution status" in review and "**Open" in review and "UNVERIFIED" in review
 
 
+HOSTED_CPU_RUN = "51150084577"  # `cpu checks` at a18b9b9, Ubuntu and Windows
+HOSTED_STRICT_RUN = "51150084365"  # `linux strict regeneration` at a18b9b9, both zlib variants, three attempts
+HOSTED_DOCS = ("README.md", "docs/round2_evidence.md", "docs/offline_cpu.md", "docs/linux_reproduction.md",
+               "docs/model_data_card.md", "docs/sensitivity_evidence.md", "docs/redteam_review.md")
+
+
 def test_hosted_run_claim_is_the_recorded_one():
     for name in ("README.md", "docs/round2_evidence.md", "docs/offline_cpu.md"):
-        assert "51007500786" in text(name), name
+        body = text(name)
+        assert HOSTED_CPU_RUN in body and HOSTED_STRICT_RUN in body, name
+        assert "a18b9b9" in body, name
+    for name in ("paper/main.tex", "paper/supplement.tex"):
+        body = text(name)
+        assert HOSTED_CPU_RUN in body and HOSTED_STRICT_RUN in body and "a18b9b9" in body, name
+
+
+def test_no_stale_not_yet_observed_hosted_claim_remains():
+    """The strict Linux job has been observed green on hosted Ubuntu 24.04 (a18b9b9, both zlib variants, three runs)."""
+    stale = ("not yet been observed", "not yet observed", "has not been observed to run", "new, non-blocking",
+             "Not yet observed", "no hosted run exercised")
+    for name in HOSTED_DOCS + ("paper/main.tex", "paper/supplement.tex", "paper/venues/cbm.tex", "paper/venues/glbio.tex"):
+        body = text(name)
+        for phrase in stale:
+            assert phrase not in body, (name, phrase)
+    linux = text("docs/linux_reproduction.md")
+    assert "observed green in 3 runs" in linux
+    for limit in ("other Linux distributions", "other CPU architectures", "3.14.0", "3.14.11"):
+        assert limit in linux, limit
+    assert "decoded content, not by bytes" in linux
 
 
 LINUX_LOG = "docs/linux_container_run_2026-12-22.log"
@@ -124,8 +151,9 @@ def test_recorded_linux_container_run_is_a_pass_and_is_cited(log_name):
     assert digest in text("docs/linux_reproduction.md")
     for name in ("paper/main.tex", "paper/supplement.tex", "README.md"):
         assert "linux_container_run_2026-12-22.log" in text(name), name
-    # the hosted job is a separate, still unobserved claim
-    assert "has not yet been observed to run" in text("README.md")
+    # the hosted job is a separate claim, recorded by run id and limited to what the hosted logs show
+    assert HOSTED_STRICT_RUN in text("README.md")
+    assert "has not yet been observed" not in text("README.md")
 
 
 def test_recorded_linux_cpu_route_run_is_a_pass_and_is_cited():
