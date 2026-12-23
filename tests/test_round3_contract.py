@@ -12,6 +12,7 @@ from src import round3_contract as contract
 from tools import freeze_round3 as freeze
 
 ROOT = Path(__file__).resolve().parents[1]
+FROZEN_DESIGN_SHA256 = "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f"
 GIT_ENV = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
 
 
@@ -36,7 +37,6 @@ def test_real_design_structure_and_frozen_numbers(real_design: contract.Design) 
     assert data["protocol"]["bootstrap_draws"] == 10000
     assert data["protocol"]["randomization_draws"] == 9999
     assert data["protocol"]["label_permutations"] == 999
-    assert data["amendments"] == []
     memberships = data["memberships"]
     assert memberships["ctcf_cohort"]["partition_sizes"] == {"test": 256, "train": 1024, "validation": 256}
     assert memberships["confirmation"]["edits"] == 135
@@ -57,6 +57,39 @@ def test_real_design_structure_and_frozen_numbers(real_design: contract.Design) 
     assert heads["estimands"]["head_effect"]["patched_examples"]["value"] == 144 * 135 * 2 == 38880
     assert data["inputs"]["models"]["dnabert2"]["revision"] == "7bce263b15377fc15361f52cfab88f8b586abda0"
     assert data["inputs"]["models"]["nt_v2_100m"]["revision"] == "f34324c6fde36a4f635f0f1f06cac5d25acd6798"
+
+
+def test_real_design_carries_the_one_heads_replay_amendment(real_design: contract.Design) -> None:
+    entries = real_design.data["amendments"]
+    assert [(e["package"], e["date"]) for e in entries] == [("heads", "2026-12-23")]
+    assert entries[0]["parent_design_sha256"] == FROZEN_DESIGN_SHA256
+    text = entries[0]["text"]
+    for phrase in ("failure_0000.json", "e54ae86", "198cd4e4d822a76add39ea075fb69339518d34c52311882470ebe453dfc33309"):
+        assert phrase in text
+    replay = real_design.package("heads")["tolerances"]["archived_replay"]
+    assert replay["hard_ceiling_abs"] == 2e-4  # the numeric ceiling is unchanged by the amendment
+    assert set(replay["checked_quantities"]) == {"edit_contrast", "raw_scores", "row_endpoint"}
+
+
+def test_real_amendment_changes_only_the_heads_package_and_chains_to_the_frozen_design(
+    real_design: contract.Design,
+) -> None:
+    try:
+        freeze_commit = contract.find_freeze_commit(ROOT, contract.BASE_SHA, "HEAD")
+        frozen = contract.load_design(contract.git_show(ROOT, freeze_commit, contract.DESIGN_RELPATH))
+    except contract.Round3Error:
+        pytest.skip("the freeze commit is not in this checkout's history")
+    assert frozen.sha256 == FROZEN_DESIGN_SHA256 and frozen.data["amendments"] == []
+    for key in frozen.data:
+        if key not in {"amendments", "packages"}:
+            assert real_design.data[key] == frozen.data[key], key
+    for name in contract.PACKAGES:
+        if name != "heads":
+            assert real_design.data["packages"][name] == frozen.data["packages"][name], name
+    assert real_design.data["packages"]["heads"] != frozen.data["packages"]["heads"]
+    # The failure receipt of the first run is part of the record the amendment cites.
+    receipt = ROOT / "paper/round3/heads/receipts/failed/failure_0000.json"
+    assert contract.sha256_file(receipt) in real_design.data["amendments"][0]["text"]
 
 
 def test_design_bytes_are_canonical_lf(real_design: contract.Design) -> None:
@@ -311,6 +344,7 @@ class Repo:
             relpath: contract.file_digests(path / relpath) for relpath in ("src/__init__.py", "src/mod.py", "tools/tool.py")
         }
         data["inputs"]["ignored_local_tools"] = []
+        data["amendments"] = []  # the synthetic repository freezes the design before any amendment
         self.design = contract.load_design(contract.encode_design(data))
 
     def git(self, *args: str) -> str:
@@ -755,10 +789,11 @@ def test_amendment_entry_structure_is_validated(real_design: contract.Design) ->
         {"date": "2026-12-24", "package": "native", "parent_design_sha256": "a" * 64, "text": " "},
         {"date": "2026-12-24", "package": "native"},
     ):
-        with pytest.raises(contract.Round3Error, match="amendment 0"):
+        with pytest.raises(contract.Round3Error, match="amendment 1"):  # entry 0 is the committed heads amendment
             contract.load_design(_mutated(real_design, lambda d, bad=bad: d["amendments"].append(bad)))
     good = {"date": "2026-12-24", "package": "native", "parent_design_sha256": "a" * 64, "text": "t"}
-    assert contract.load_design(_mutated(real_design, lambda d: d["amendments"].append(good))).data["amendments"] == [good]
+    appended = contract.load_design(_mutated(real_design, lambda d: d["amendments"].append(good)))
+    assert appended.data["amendments"] == [*real_design.data["amendments"], good]
 
 
 def test_design_on_disk_must_be_the_last_amendment(repo: Repo) -> None:
