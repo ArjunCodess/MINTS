@@ -335,11 +335,13 @@ def test_module_runs_from_any_directory() -> None:
     assert v.ROOT == ROOT
 
 
-def test_verifier_is_linted_and_the_linux_job_is_non_blocking() -> None:
+def test_verifier_is_linted_and_the_linux_job_is_blocking_and_pins_the_recorded_interpreter() -> None:
     from tools import reproduce_cpu
 
     assert "tools/verify_linux_reports.py" in reproduce_cpu.NEW_MODULES
     workflow = (ROOT / ".github/workflows/linux-strict-regen.yml").read_text(encoding="utf-8")
     job = workflow.split("jobs:", 1)[1]
-    assert "\n    continue-on-error: true\n" in job
+    # observed green on hosted Ubuntu 24.04 in both zlib variants in three runs (run 51150084365 at a18b9b9)
+    assert not any("continue-on-error" in line for line in job.splitlines() if not line.lstrip().startswith("#"))
+    assert "python-version: '3.14.0'" in job
     assert "python tools/verify_linux_reports.py" in job

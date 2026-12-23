@@ -22,10 +22,10 @@ jobs:
         # produced the committed bundles (zlib.ZLIB_RUNTIME_VERSION == '1.3.1.zlib-ng').
         zlib: [system, zlib-ng-2.2.4]
     runs-on: ubuntu-24.04
-    # Non-blocking until a hosted Linux run of this job has been observed green: no Linux run of either bundle exists
-    # yet, so a failure here is a finding to diagnose from the per-file classification in the log, not a gate.
-    # Remove continue-on-error once a run on the committed bundles passes.
-    continue-on-error: true
+    # Blocking. The job was non-blocking until it had been observed green: run 51150084365 at a18b9b9 passed in both
+    # matrix entries on its first attempt and on two re-runs (three runs). A failure is diagnosed from the per-file
+    # classification in the log; the zlib-ng entry byte-matches the committed PDFs, the system entry matches them by
+    # decoded content.
     timeout-minutes: 60
     env:
       PYTHONUTF8: '1'
