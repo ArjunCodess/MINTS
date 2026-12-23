@@ -196,14 +196,16 @@ def test_redteam_ledger_marks_what_round_three_closed_and_keeps_the_rest_open():
         assert phrase in section, phrase
 
 
-def test_ci_statements_do_not_claim_hosted_runs_for_unpushed_commits():
+def test_ci_statements_cite_the_hosted_runs_of_the_round3_commits():
+    """Round 3 was pushed after these statements were first written; every hosted claim must now name its run."""
     readme = text("README.md")
     assert "51240710558" in readme and "51240710607" in readme and "f81cb89" in readme
     assert "51235179047" in readme and "5dd6e43" in readme
-    assert re.search(r"hosted CI (?:for|on) the Round 3 commits[^.]*not (?:yet )?been observed", readme, re.IGNORECASE), "README must say Round 3 hosted CI is not observed"
+    # the failed first run, and the green runs after the fixes (run ids are the evidence for any hosted claim)
+    assert "51319958271" in readme and "51341991655" in readme and "51341991598" in readme
     for name in ("README.md", "docs/round3_evidence.md", "docs/linux_reproduction.md", "docs/offline_cpu.md"):
         content = text(name)
-        assert not re.search(r"Round 3[^.\n]*hosted[^.\n]*(?:passed|green|succeeded)", content), name
+        assert not re.search(r"Round 3[^.\n]*hosted[^.\n]*(?:passed|green|succeeded)(?![^.\n]*actions/runs/)", content), name
 
 
 def test_readme_documents_round3_commands_and_results():
