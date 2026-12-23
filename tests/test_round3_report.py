@@ -32,6 +32,30 @@ HEAD = {"head": "a" * 40, "generator_status": []}
 Verified = tuple[b.Inputs, dict[str, list[dict[str, Any]]], b.Comparator]
 
 
+def _pinned_environment_gap() -> str | None:
+    """Why the interpreter and packages differ from lineage.json, or ``None`` when they are exactly the pinned ones.
+
+    The strict regeneration and the byte comparison of lineage.json are meaningful only in the recorded environment
+    (CPython 3.14.0 with the numpy, scipy and matplotlib pins). Elsewhere those tests are skipped with this reason; the
+    pinned-environment jobs (linux-strict-regen, and cpu checks wherever the pinned CPython is installable) run them.
+    """
+    recorded = json.loads((BUNDLE / "lineage.json").read_text(encoding="utf-8"))["package_versions"]
+    here = b.package_versions()
+    gap = {k: (recorded[k], here.get(k)) for k in recorded if recorded[k] != here.get(k)}
+    return None if not gap else "environment differs from lineage.json package_versions (recorded, here): " + repr(gap)
+
+
+PINNED_GAP = _pinned_environment_gap()
+needs_pinned_environment = pytest.mark.skipif(PINNED_GAP is not None, reason=PINNED_GAP or "pinned environment")
+
+
+def test_pinned_environment_gap_is_reported_exactly() -> None:
+    """The skip condition is the strict check's own condition, so a skipped test is never one that would have run."""
+    problems = b.check_bundle(BUNDLE, strict=True)
+    strict_gap = "strict check needs the pinned package versions and Python implementation in lineage.json" in problems
+    assert strict_gap == (PINNED_GAP is not None)
+
+
 # --------------------------------------------------------------------------- fixtures and helpers
 
 
@@ -131,6 +155,7 @@ def recompress(pdf: bytes, level: int = 1, change: bool = False) -> bytes:
 # --------------------------------------------------------------------------- the committed bundle
 
 
+@needs_pinned_environment
 def test_committed_bundle_passes_the_strict_check() -> None:
     assert b.check_bundle(BUNDLE, strict=True) == []
 
@@ -622,6 +647,7 @@ def test_a_pdf_that_does_not_match_its_recorded_hashes_is_reported(work: Path, v
     assert any("not a complete PDF" in p for p in problems_of(work, verified))
 
 
+@needs_pinned_environment
 def test_recompressed_pdfs_pass_by_decoded_content_but_changed_content_does_not(work: Path, verified: Verified) -> None:
     bundle = bundle_of(work)
     for name in b.PDF_NAMES:
@@ -652,6 +678,7 @@ def test_strict_needs_the_pinned_package_versions(work: Path, verified: Verified
     assert not any("pinned package versions" in p for p in default)
 
 
+@needs_pinned_environment
 def test_strict_regeneration_compares_each_pdf(work: Path, verified: Verified, monkeypatch: pytest.MonkeyPatch) -> None:
     real = b.render_pdf
     monkeypatch.setattr(b, "render_pdf", lambda name, rows: recompress(real(name, rows), 6, change=True))
@@ -664,6 +691,7 @@ def test_strict_regeneration_compares_each_pdf(work: Path, verified: Verified, m
 # --------------------------------------------------------------------------- build
 
 
+@needs_pinned_environment
 def test_build_reproduces_the_committed_deterministic_files(work: Path, tmp_path: Path) -> None:
     out = tmp_path / "out"
     lineage = read_json(BUNDLE / "lineage.json")
