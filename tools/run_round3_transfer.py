@@ -150,7 +150,20 @@ def load_model(design: contract.Design) -> dict[str, Any]:
 _STAGE = {"value": "gate"}
 
 
-def run_full(wait: bool = True) -> int:
+def gate_with_retries(retry_seconds: float, poll_seconds: float = 60.0) -> dict[str, Any]:
+    """The gate, retried while it refuses (for example while another package's files are being committed)."""
+    deadline = time.time() + retry_seconds
+    while True:
+        try:
+            return gate()
+        except Exception as exc:  # noqa: BLE001
+            if time.time() >= deadline:
+                raise
+            log(f"gate refused ({type(exc).__name__}: {str(exc).splitlines()[0][:200]}); retrying in {poll_seconds:g} s")
+            time.sleep(poll_seconds)
+
+
+def run_full(wait: bool = True, gate_retry_minutes: float = 30.0) -> int:
     design = contract.load_design_path(ROOT / contract.DESIGN_RELPATH, expected_sha256=DESIGN_SHA256)
     started_wall = time.time()
     started_utc = now_utc()
@@ -159,7 +172,7 @@ def run_full(wait: bool = True) -> int:
     with transfer.inference_lock(ROOT / LOCK_PATH, PACKAGE_ID, log=log) as lock_info:
         log("inference lock acquired; verifying the execution gate")
         try:
-            receipt = gate()
+            receipt = gate_with_retries(gate_retry_minutes * 60)
         except Exception as exc:  # noqa: BLE001 - any gate refusal is recorded; no outcome was generated
             path = contract.write_failure_receipt(
                 ROOT, design, PACKAGE,
@@ -235,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--gate-only", action="store_true")
     group.add_argument("--run", action="store_true")
     parser.add_argument("--smoke-dir", type=Path, default=None, help="directory for smoke outputs (default: a temporary one)")
+    parser.add_argument("--gate-retry-minutes", type=float, default=30.0, help="keep retrying a refused gate this long")
     parser.add_argument("--no-wait-for-earlier", action="store_true", help="do not wait for packages A and B (deliberate override)")
     args = parser.parse_args(argv)
     if args.smoke:
@@ -244,7 +258,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.gate_only:
         print(json.dumps(gate(), indent=2, sort_keys=True, default=str))
         return 0
-    return run_full(wait=not args.no_wait_for_earlier)
+    return run_full(wait=not args.no_wait_for_earlier, gate_retry_minutes=args.gate_retry_minutes)
 
 
 if __name__ == "__main__":
