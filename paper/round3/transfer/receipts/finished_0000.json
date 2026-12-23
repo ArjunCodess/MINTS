@@ -1,0 +1,23 @@
+{
+  "artifacts_sha256": {
+    "prediction_metrics.csv": "30fa127f99870949842be461be7f402fc32dee52e5abb4df9a0e398d6b6d1d05",
+    "prediction_paired_comparisons.csv": "c649f521c7131db70b3988a1c84da23bdbd8de598cfe742de4ac660e478ae7a4",
+    "prediction_selection.json": "508794525daa743145d6df05d1dec4f023042347685ddfa4e1c4828ac68cf9a4",
+    "prediction_test_predictions.csv": "45f44c4ee7da673b39844dcd426d7fd3fe68339f695302ad7f2fb25788cc02db",
+    "replay_dnabert2.json": "1bb156be6fe6b7f232a98d9783aaf206efbc1de8576d82f7bd7e6e2931c3f5a2",
+    "representation_audit.json": "f223ac62aa94bfd5406e508e143d3b53e02b553082f849cd7b6ad9416e1dfab7",
+    "results.json": "22a80ed86c294f2fe7034673c8a874d6dfa8fb0e9f214bdca8b14d8da9eae057",
+    "run_metadata.json": "5f0eac3a18b51b4848efa3b0c3da2c1f287da77f587518960e97d834dc24ed11",
+    "singleton_vs_batched.json": "2218ff9562c9a1577c0aeaad7f2ef7a5cdefd61bdc851fa94a12e07e8882efda",
+    "summary.md": "252a5b2e37f42c835cd99e7ae807e1f0e1db779327776308be5146d6dfc631a0",
+    "tokenizer_pairs.csv": "5d8c59bb76ecbb8299f8b38149a4c3c819c3e30ceea7e826b9d4dfd393932cac",
+    "tokenizer_summary.json": "de3f293126416400e1d52039b8d384b70527e2bebfeb6628af27ff2368c47684",
+    "tokenizer_transitions.csv": "473075f93ddca9abd62ea0a92377084a4f95eeb9e861d99995f1663d82c99e75"
+  },
+  "elapsed_seconds": 766.4529292583466,
+  "ended_utc": "2026-12-23T08:28:27.983179+00:00",
+  "prediction_status": "run",
+  "result_status": "complete",
+  "run": 0,
+  "status": "success"
+}

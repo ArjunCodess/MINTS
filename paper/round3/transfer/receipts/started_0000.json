@@ -1,0 +1,33 @@
+{
+  "command": [
+    "tools/run_round3_transfer.py",
+    "--run"
+  ],
+  "design_sha256": "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+  "gate": {
+    "amendments_applied": 0,
+    "archive_unchanged_since_base": true,
+    "base_commit": "f81cb89e1f5df5ff4ace48af309c5c78ffbc990f",
+    "checks": {
+      "environment": true,
+      "import_closure": [
+        "tools/run_round3_transfer.py",
+        "src/round3_transfer.py"
+      ],
+      "memberships": true,
+      "scorer": true
+    },
+    "design_sha256": "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+    "freeze_commit": "dbca6f1e26baef972a7d6bc6ac0cc381964da386",
+    "head_commit": "1ca21dc1d5ac2ec586afc7c3dabaedc2cffd52f3",
+    "note": "timestamps live only in run metadata, never in the design",
+    "package": "transfer",
+    "source_clean": true,
+    "src_tree": "8a509be7f3aff15addfe4359f6320fbcddf3c39f",
+    "tools_tree": "f40add2d0d88e77a963b66be491ce013d848d3a9",
+    "verified_inputs_for": [
+      "transfer"
+    ]
+  },
+  "started_utc": "2026-12-23T08:15:41.530285+00:00"
+}
