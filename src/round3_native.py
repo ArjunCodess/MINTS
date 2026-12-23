@@ -27,6 +27,7 @@ import io
 import json
 import math
 import os
+import subprocess
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
@@ -1018,6 +1019,52 @@ class InferenceLock:
 
     def __exit__(self, *exc: object) -> None:
         self.release()
+
+
+# --------------------------------------------------------------------------- readiness before the gate
+
+
+def package_finished(root: Path, package: str) -> bool:
+    """True once ``package`` has written any finished receipt (a success or a recorded failure)."""
+    directory = root / "paper" / "round3" / package / "receipts"
+    return directory.is_dir() and any(directory.glob("finished_[0-9][0-9][0-9][0-9].json"))
+
+
+def dirty_source(root: Path) -> list[str]:
+    """Uncommitted or untracked entries under ``src`` and ``tools`` (the gate refuses a run while any exist)."""
+    done = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all", "--", "src", "tools"],
+        cwd=root, capture_output=True, text=True, check=True,
+    )
+    return [line for line in done.stdout.splitlines() if line.strip()]
+
+
+def wait_until_ready(
+    root: Path,
+    after: Sequence[str],
+    *,
+    poll_seconds: float = 30.0,
+    max_wait_seconds: float | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+    log: Callable[[str], None] | None = None,
+) -> None:
+    """Block until every package in ``after`` has finished and the scientific source is clean.
+
+    This only delays the start. It neither relaxes nor replaces the execution gate, which is verified again
+    after the inference lock is held.
+    """
+    waited = 0.0
+    while True:
+        pending = [name for name in after if not package_finished(root, name)]
+        dirty = dirty_source(root)
+        if not pending and not dirty:
+            return
+        if max_wait_seconds is not None and waited >= max_wait_seconds:
+            raise TimeoutError(f"not ready after {waited:g} s: waiting for {pending}, dirty source {dirty[:5]}")
+        if log is not None:
+            log(f"waiting {poll_seconds:g} s: packages not finished {pending}; dirty source entries {len(dirty)}")
+        sleep(poll_seconds)
+        waited += poll_seconds
 
 
 # --------------------------------------------------------------------------- run metadata and timing

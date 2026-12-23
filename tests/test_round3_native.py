@@ -435,6 +435,47 @@ def test_pid_alive_recognizes_this_process_and_rejects_nonsense():
     assert not native.pid_alive(0)
 
 
+# --------------------------------------------------------------------------- readiness
+
+
+def _git_repo(path: Path) -> None:
+    import subprocess
+
+    subprocess.run(["git", "init", "-q"], cwd=path, check=True)
+    (path / "src").mkdir()
+    (path / "src" / "a.py").write_text("x = 1\n", encoding="utf-8")
+    subprocess.run(["git", "add", "."], cwd=path, check=True)
+    subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "x"],
+        cwd=path, check=True,
+    )
+
+
+def test_package_finished_needs_a_finished_receipt(tmp_path):
+    receipts = tmp_path / "paper" / "round3" / "heads" / "receipts"
+    receipts.mkdir(parents=True)
+    (receipts / "started_0000.json").write_text("{}", encoding="utf-8")
+    assert not native.package_finished(tmp_path, "heads") and not native.package_finished(tmp_path, "transfer")
+    (receipts / "finished_0000.json").write_text("{}", encoding="utf-8")
+    assert native.package_finished(tmp_path, "heads")
+
+
+def test_wait_until_ready_blocks_on_unfinished_packages_and_dirty_source(tmp_path):
+    _git_repo(tmp_path)
+    sleeps: list[float] = []
+    receipts = tmp_path / "paper" / "round3" / "heads" / "receipts"
+    with pytest.raises(TimeoutError):
+        native.wait_until_ready(tmp_path, ["heads"], poll_seconds=5, max_wait_seconds=10, sleep=sleeps.append)
+    assert sleeps == [5, 5]
+    receipts.mkdir(parents=True)
+    (receipts / "finished_0000.json").write_text("{}", encoding="utf-8")
+    native.wait_until_ready(tmp_path, ["heads"], sleep=sleeps.append)
+    (tmp_path / "src" / "b.py").write_text("y = 2\n", encoding="utf-8")
+    assert native.dirty_source(tmp_path) == ["?? src/b.py"]
+    with pytest.raises(TimeoutError, match="dirty source"):
+        native.wait_until_ready(tmp_path, ["heads"], poll_seconds=1, max_wait_seconds=0, sleep=sleeps.append)
+
+
 # --------------------------------------------------------------------------- runner and contract wiring
 
 

@@ -153,8 +153,12 @@ def run_timing_only() -> int:
     return 0
 
 
-def run_full() -> int:
+def run_full(after: list[str], poll_seconds: float, max_wait_hours: float | None) -> int:
     design = contract.load_design_path(ROOT / contract.DESIGN_RELPATH, expected_sha256=DESIGN_SHA256)
+    native.wait_until_ready(
+        ROOT, after, poll_seconds=poll_seconds,
+        max_wait_seconds=None if max_wait_hours is None else max_wait_hours * 3600.0, log=log,
+    )
     started_wall = time.time()
     started_utc = now_utc()
     with native.InferenceLock(ROOT / LOCK_PATH, PACKAGE_ID, log=log):
@@ -282,6 +286,10 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--gate-only", action="store_true")
     group.add_argument("--timing-only", action="store_true")
     group.add_argument("--run", action="store_true")
+    parser.add_argument("--after", action="append", default=[], choices=["heads", "transfer", "prediction"],
+                        help="with --run: wait until this package has a finished receipt (repeatable); the order is A, B, C")
+    parser.add_argument("--poll-seconds", type=float, default=30.0)
+    parser.add_argument("--max-wait-hours", type=float, default=None)
     parser.add_argument("--smoke-dir", type=Path, default=None, help="directory for smoke outputs (default: a temporary one)")
     args = parser.parse_args(argv)
     if args.smoke:
@@ -293,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.timing_only:
         return run_timing_only()
-    return run_full()
+    return run_full(args.after, args.poll_seconds, args.max_wait_hours)
 
 
 if __name__ == "__main__":
