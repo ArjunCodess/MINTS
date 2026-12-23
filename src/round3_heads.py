@@ -596,14 +596,29 @@ def working_tolerance(max_discrepancy: float, ceiling: float = HARD_CEILING_ABS)
 def compare_replay(
     ours: Mapping[tuple[str, int, str], Mapping[str, float]], archived: Mapping[tuple[str, int, str], Mapping[str, float]]
 ) -> dict[str, Any]:
-    """Maximum absolute discrepancy of clean, corrupted and patched scores against the archive."""
+    """Maximum absolute discrepancy of clean, corrupted and patched scores against the archive.
+
+    Also reports (descriptively, not as the frozen rule) the discrepancy of the per-row endpoint
+    ``patched - corrupted`` and the five worst score rows, so a failed replay leaves a full record.
+    """
     require(set(ours) == set(archived), "replayed and archived (sequence, candidate, role) keys differ")
     worst = {name: 0.0 for name in ("clean_score", "corrupted_score", "patched_score")}
+    rows: list[tuple[float, str, str]] = []
+    effect_worst = 0.0
     for key, row in ours.items():
         for name, current in worst.items():
-            worst[name] = max(current, abs(float(row[name]) - float(archived[key][name])))
+            gap = abs(float(row[name]) - float(archived[key][name]))
+            worst[name] = max(current, gap)
+            rows.append((gap, f"{key[0]}#{key[1]}/{key[2]}", name))
+        ours_effect = float(row["patched_score"]) - float(row["corrupted_score"])
+        archived_effect = float(archived[key]["patched_score"]) - float(archived[key]["corrupted_score"])
+        effect_worst = max(effect_worst, abs(ours_effect - archived_effect))
     overall = max(worst.values())
-    return {"rows": len(ours), "max_abs_by_score": worst, "max_abs": overall}
+    top = sorted(rows, reverse=True)[:5]
+    return {
+        "rows": len(ours), "max_abs_by_score": worst, "max_abs": overall, "max_abs_patched_minus_corrupted": effect_worst,
+        "worst_score_rows": [{"abs_difference": gap, "row": label, "score": name} for gap, label, name in top],
+    }
 
 
 def timing_projection(median_seconds_per_edit_pair: float, heads: int = 144, edits: int = 135) -> float:

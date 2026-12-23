@@ -208,13 +208,13 @@ def execute(root: Path, design: contract.Design, stages: dict[str, float], state
     rh.check_role_pairing([(str(r["sequence_id"]), int(r["candidate_index"]), str(r["role"])) for r in single_rows])
     archived = rh.archived_primary_rows(root)
     replay = rh.compare_replay(ours_by_key(single_rows), archived)
-    tolerance = rh.working_tolerance(replay["max_abs"])  # stops here above the hard ceiling
-    replay["working_tolerance"] = tolerance
     replay["hard_ceiling_abs"] = rh.HARD_CEILING_ABS
     replay["device"] = "cpu"
     replay["archived_primary_mean_effect"] = read_archived_summary_effect(root)
+    state["replay"] = replay  # recorded before the check, so a stop leaves the full replay in the failure receipt
+    tolerance = rh.working_tolerance(replay["max_abs"])  # stops here above the hard ceiling
+    replay["working_tolerance"] = tolerance
     done("replay_5_8")
-    state["replay"] = replay
 
     stage("validate_optimized")
     extra_rows = rh.single_example_rows(bundle, readout.model, config, pairs, [h for h in rh.VALIDATION_HEADS if h != rh.SELECTED_HEAD], progress=log)

@@ -410,6 +410,11 @@ def test_compare_replay_reports_maximum_and_requires_equal_keys() -> None:
     archived = {key: {"clean_score": 1.0 + 1e-6, "corrupted_score": 2.0, "patched_score": 3.0 - 3e-6}}
     report = rh.compare_replay(ours, archived)
     assert report["max_abs"] == pytest.approx(3e-6, rel=1e-3)
+    assert report["max_abs_patched_minus_corrupted"] == pytest.approx(3e-6, rel=1e-3)
+    assert report["worst_score_rows"][0]["score"] == "patched_score"
+    common_mode = {key: {"clean_score": 1.0, "corrupted_score": 2.0 + 5e-4, "patched_score": 3.0 + 5e-4}}
+    shifted = rh.compare_replay(common_mode, {key: {"clean_score": 1.0, "corrupted_score": 2.0, "patched_score": 3.0}})
+    assert shifted["max_abs"] == pytest.approx(5e-4) and shifted["max_abs_patched_minus_corrupted"] < 1e-12
     with pytest.raises(rh.HeadsError):
         rh.compare_replay(ours, {("t", 0, "motif"): archived[key]})
 
