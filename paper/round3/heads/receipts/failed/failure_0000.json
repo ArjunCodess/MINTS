@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "tools/run_round3_heads.py",
+    "--run"
+  ],
+  "elapsed_seconds": 91.02753110000049,
+  "error_type": "HeadsError",
+  "head": "0846e9cf99bfb17c7ef1d3dede62f39a9e387326",
+  "message": "replay discrepancy 2.582e-04 exceeds the hard ceiling 2.0e-04",
+  "optimized_vs_single": null,
+  "replay": null,
+  "run": 0,
+  "stage": "replay_5_8",
+  "timing": {
+    "fallback_triggered": false,
+    "median_seconds_per_edit_pair": 0.42362990000037826,
+    "note": "synthetic sequences only; the frozen complement and transition edits fail the original alignment check, so the clean sequence stands in as its own corrupted sequence for the roles counted above (same forwards, no outcome)",
+    "projected_hours_full_grid": 2.2876014600020427,
+    "roles_with_identity_substitute": 32,
+    "timed_passes": 48,
+    "trigger_hours": 12.0
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\USER\\Desktop\\code\\MINTS\\tools\\run_round3_heads.py\", line 296, in run_full\n    files, results, _record = execute(root, design, stages, state)\n                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USER\\Desktop\\code\\MINTS\\tools\\run_round3_heads.py\", line 211, in execute\n    tolerance = rh.working_tolerance(replay[\"max_abs\"])  # stops here above the hard ceiling\n  File \"C:\\Users\\USER\\Desktop\\code\\MINTS\\src\\round3_heads.py\", line 590, in working_tolerance\n    require(max_discrepancy <= ceiling, f\"replay discrepancy {max_discrepancy:.3e} exceeds the hard ceiling {ceiling:.1e}\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\USER\\Desktop\\code\\MINTS\\src\\round3_heads.py\", line 51, in require\n    raise HeadsError(message)\nsrc.round3_heads.HeadsError: replay discrepancy 2.582e-04 exceeds the hard ceiling 2.0e-04\n"
+}
