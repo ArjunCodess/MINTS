@@ -1,5 +1,7 @@
 import copy
 import json
+import platform
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -257,6 +259,46 @@ def test_outputs_are_byte_deterministic(cohort: dict[str, Any]) -> None:
 
     assert render() == render()
     assert "run_metadata.json" not in render()  # timing and memory stay out of the deterministic content
+
+
+def l2_replay_record() -> dict[str, Any]:
+    """Refit the archived L2 procedure and return the unrounded fitted quantities, for portability diagnostics.
+
+    The record is what the classifier digest hashes (scaler mean and scale, coefficients, intercept) plus the test
+    probabilities, together with the BLAS build in use, so a refit on another machine can be compared with the archive
+    numerically instead of only by digest.
+    """
+    from threadpoolctl import threadpool_info
+
+    data = rp.load_cohort(ROOT)
+    record: dict[str, Any] = {
+        "platform": platform.platform(),
+        "python": sys.version,
+        "numpy": np.__version__,
+        "blas": [{k: d.get(k) for k in ("internal_api", "version", "architecture", "filepath")} for d in threadpool_info()],
+        "sets": {},
+    }
+    with threadpool_limits(limits=1):
+        for name in rp.FEATURE_SETS:
+            replay = rp.replay_archived(data["features"][name], data["labels"])
+            model = replay["model"]
+            scaler, clf = model.steps[0][1], model.steps[-1][1]
+            record["sets"][name] = {
+                "c": replay["c"],
+                "classifier_sha256": replay["classifier_sha256"],
+                "scaler_mean": scaler.mean_.tolist(),
+                "scaler_scale": scaler.scale_.tolist(),
+                "coef": clf.coef_.ravel().tolist(),
+                "intercept": clf.intercept_.tolist(),
+                "n_iter": np.asarray(clf.n_iter_).tolist(),
+                "test_proba": model.predict_proba(data["features"][name]["test"])[:, 1].tolist(),
+            }
+    return record
+
+
+def write_l2_replay_record(path: str) -> None:
+    """Entry point for the CI diagnostic step: ``python -c`` imports this module and writes the record as JSON."""
+    Path(path).write_text(json.dumps(l2_replay_record()), encoding="utf-8")
 
 
 def test_archived_l2_replays_to_frozen_digests() -> None:
