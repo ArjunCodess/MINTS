@@ -1817,7 +1817,7 @@ def render_tables(inp: Inputs, values: Mapping[str, Mapping[str, Any]]) -> str:
     parts.append(booktabs(
         "tab:r3-heads-contrasts",
         "Specificity contrasts with a paired block bootstrap (10{,}000 draws) and Holm adjustment over the two contrasts.",
-        "lcccc", ["Contrast", "Estimate", "95\\% interval", "Add-one $p$", "Holm $p$"], contrast_rows,
+        "p{0.36\\linewidth}cccc", ["Contrast", "Estimate", "95\\% interval", "Add-one $p$", "Holm $p$"], contrast_rows,
     ))
     # 4. readout nulls
     null_rows = []
@@ -1835,7 +1835,7 @@ def render_tables(inp: Inputs, values: Mapping[str, Mapping[str, Any]]) -> str:
     parts.append(booktabs(
         "tab:r3-heads-null",
         "Readout-null tails: statistics recomputed through readouts refit to shuffled labels (999 draws each). The tail "
-        "fraction is $(1+\\#\\{\\text{null}\\geq\\text{observed}\\})/(1+\\text{draws})$.",
+        "fraction is $(1+\\#\\{\\mathrm{null}\\geq\\mathrm{observed}\\})/(1+\\mathrm{draws})$.",
         "llcccc", ["Null", "Statistic", "Observed", "Null 95th pct.", "Exceed.", "Tail fraction"], null_rows,
         "Both nulls concern dependence on learned label structure, not biological randomization.",
     ))
