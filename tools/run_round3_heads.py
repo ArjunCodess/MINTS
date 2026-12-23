@@ -40,7 +40,7 @@ from src import round3_contract as contract
 from src import round3_heads as rh
 
 PACKAGE = "heads"
-DESIGN_PIN = "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f"
+DESIGN_PIN = "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc"
 ENTRY_POINTS = ["tools/run_round3_heads.py", "src/round3_heads.py"]
 RETAINED = "paper/round3/heads"
 TEMPORARY = ".round3-tmp/heads"
