@@ -735,7 +735,8 @@ def test_quick_check_and_cli(
     original = contract.verify_inputs
 
     def verify_inputs(design: contract.Design, *args: Any, **kwargs: Any) -> list[str]:
-        return original(_live_design_for_post_run_check(design), *args, **kwargs)
+        # The local-only genome files and model snapshots are absent on a clean checkout; see LOCAL_ONLY_INPUTS.
+        return [p for p in original(_live_design_for_post_run_check(design), *args, **kwargs) if not _tolerated_absence(p)]
 
     monkeypatch.setattr(contract, "verify_inputs", verify_inputs)
     freeze.check(ROOT / contract.DESIGN_RELPATH, quick=True)
