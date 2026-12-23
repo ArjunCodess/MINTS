@@ -5,14 +5,15 @@ Commands::
     python tools/freeze_round3.py build --out paper/round3/design.json
     python tools/freeze_round3.py check [--quick]
     python tools/freeze_round3.py hash
-    python tools/freeze_round3.py verify --package heads --freeze-commit SHA
+    python tools/freeze_round3.py verify --package heads --design-sha256 HASH --entry-point tools/run_round3_heads.py
 
 ``build`` inventories the real archived inputs and the local Hugging Face cache (no network,
 no download), recomputes memberships, replays the archived CTCF scorer, and writes the
 design deterministically. It refuses to overwrite. ``check`` regenerates the design in
 memory and requires it to equal the file byte for byte; ``--quick`` instead verifies the
 structure, the inputs smaller than 64 MB, the legacy source and the memberships. ``verify``
-is the gate that every runner calls: see ``src.round3_contract.verify_run``.
+is the gate that every runner calls: see ``src.round3_contract.verify_run``. The design pin is required, the
+membership, scorer and environment checks are on by default and the freeze commit is derived from history.
 
 Only synthetic timing and numerical replay of already published numbers happen here. No
 model is run and no new scientific outcome is produced.
@@ -86,26 +87,15 @@ CORRESPONDENCE_FILES = [
     f"{HELDOUT}/promoter_tata_batch_activation_patching_pairs.tsv",
     "paper/figures/historical_correspondence.json",
 ]
-LEGACY_SOURCE = [
-    "src/activations.py",
-    "src/assay_stats.py",
-    "src/config.py",
-    "src/controlled_edits.py",
-    "src/data_ingestion.py",
-    "src/inference.py",
-    "src/incremental_prediction.py",
-    "src/integrity.py",
-    "src/intervention_study.py",
-    "src/mapped_variant.py",
-    "src/modeling.py",
-    "src/motif_scoring.py",
-    "src/patching.py",
-    "src/probing.py",
-    "src/query_correspondence.py",
-    "src/utils.py",
-    "src/variant_assay.py",
-    "tools/count_historical_correspondence.py",
-    "tools/run_hardened_assay.py",
+# Every ``src/*.py`` and ``tools/*.py`` that exists at the base commit is pinned (see ``base_source_files``).
+# These git-ignored local helpers exist on the planning machine only; Round 3 code never imports them.
+IGNORED_LOCAL_TOOLS = [
+    "tools/audit_headline_numbers.py",
+    "tools/audit_submission.py",
+    "tools/build_submission.py",
+    "tools/minimal_example.py",
+    "tools/package_submission.py",
+    "tools/verify_clean_package.py",
 ]
 MODELS: dict[str, dict[str, str]] = {
     "dnabert2": {
@@ -136,15 +126,29 @@ TRACKED_PACKAGES = [
     "mypy",
 ]
 PACKAGE_STREAMS = {
-    "heads": {"block_bootstrap": 0, "sign_flip": 1, "label_permutation": 2, "fallback_head_sampling": 3},
-    "native": {"block_bootstrap": 0},
+    "heads": {
+        "block_bootstrap": 0,
+        "sign_flip": 1,
+        "label_permutation": 2,
+        "fallback_head_sampling": 3,
+        "timing_sequences": 4,
+        "readout_swap": 5,
+    },
+    "native": {"block_bootstrap": 0, "timing_sequences": 1},
     "transfer": {"block_bootstrap": 0},
     "prediction": {"block_bootstrap": 0},
 }
 FALLBACK_STREAM_ID = PACKAGE_STREAMS["heads"]["fallback_head_sampling"]
+SYNTHETIC_TIMING_LENGTH = 204  # nt, the length of every archived confirmation sequence (chrN:start-end spans 204 bp)
 
 
 # --------------------------------------------------------------------------- inventory
+
+
+def base_source_files(root: Path) -> list[str]:
+    """Every ``src`` and ``tools`` Python file tracked at the base commit, from git, in sorted order."""
+    listing = contract.git(root, "ls-tree", "-r", "--name-only", contract.BASE_SHA, "--", "src", "tools").stdout
+    return sorted(line for line in listing.splitlines() if line.strip())
 
 
 def inventory_files(root: Path, relpaths: list[str]) -> dict[str, dict[str, Any]]:
@@ -212,7 +216,7 @@ def heads_spec(fallback_heads: list[list[int]]) -> dict[str, Any]:
         "claim_boundary": (
             "Effects on a trained frozen readout of the archived confirmation edits. No biological randomization, "
             "no native pretrained binding causality, no new confirmation cohort. A newly discovered winner is never "
-            "promoted to confirmation."
+            "promoted to confirmation. The sign-flip p-values are conditional on a symmetry assumption and are not design-based."
         ),
         "inputs": {
             "files": "inputs.package_inputs.heads",
@@ -246,28 +250,83 @@ def heads_spec(fallback_heads: list[list[int]]) -> dict[str, Any]:
                 "contrasts": {
                     "vs_other_143": "head_effect(selected) minus mean head_effect of the other 143 heads",
                     "vs_other_11_same_layer": "head_effect(selected) minus mean head_effect of the other 11 heads of layer 5",
-                    "paired_interval": "block bootstrap of the paired per-sequence difference, same block resamples for the head and its reference",
+                    "paired_interval": (
+                        "block bootstrap of the paired per-sequence difference (selected minus reference), using the same "
+                        "shared resample array as the head intervals"
+                    ),
+                    "p_value": (
+                        "two-sided add-one bootstrap p-value: with B = 10000 and theta*_k the paired contrast of resample k, "
+                        "p = min(1, 2 * min((1 + #{theta*_k <= 0}) / (B + 1), (1 + #{theta*_k >= 0}) / (B + 1))); "
+                        "Holm is applied to the two p-values (family A2)"
+                    ),
                 },
+            },
+            "bootstrap_recipe": {
+                "draws": 10000,
+                "resample_array": (
+                    "drawn once, before any other draw of the block_bootstrap stream: idx = rng.integers(0, 45, size=(10000, 45)) "
+                    "with the 45 blocks indexed in ascending block-code order (the codes of src.intervention_study."
+                    "intervention_clusters); the same array is reused for every head interval and both contrasts"
+                ),
+                "statistic": (
+                    "theta*_k = (sum over the 45 sampled blocks of the block sum of sequence values) / (sum of the sampled "
+                    "blocks' sequence counts), the mean over the sequences of the resampled blocks, as in "
+                    "src.assay_stats.cluster_draws"
+                ),
+                "interval": "percentile interval at 2.5% and 97.5% with numpy.percentile method='linear' (the default)",
+                "order": "head intervals in layer-major head order, then the contrast vs_other_143, then vs_other_11_same_layer; no additional draws",
             },
             "multiplicity_null": {
                 "statistic": (
-                    "t_h = mean of the 64 sequence values / cluster-robust standard error over genomic blocks "
-                    "(CR0: se^2 = sum_g (sum_{i in g} (y_i - ybar))^2 / n^2)"
+                    "For head h let y_h be its 64 sequence values in the fixed sorted sequence order, ybar_h their mean and "
+                    "CR0_h = sqrt(sum_g (sum_{i in g} (y_hi - ybar_h))^2) / 64 over the 45 genomic blocks g. "
+                    "t_h = ybar_h / CR0_h. CR1 is not used: it would multiply the standard error by sqrt(45/44) (+1.1% on "
+                    "the archived head 5/8 values), which is immaterial because the same statistic is recomputed per flip. "
+                    "A head with CR0_h < 1e-12 gets t_h = 0, is flagged in the output and is never dropped."
                 ),
                 "procedure": (
-                    "synchronized genomic-block sign flips: one Rademacher sign per block, shared by all 144 heads and "
-                    "applied to centered-at-zero sequence values; null distribution of max_h |t_h|; adjusted p = "
-                    "(1 + #{null >= observed}) / (1 + draws)"
+                    "synchronized genomic-block sign flips on the raw sequence values: signs = rng.integers(0, 2, "
+                    "size=(9999, 45)) * 2 - 1 drawn in one call from the sign_flip stream (a fresh generator, nothing drawn "
+                    "before), blocks in ascending block-code order, one sign per block shared by all 144 heads. For flip k "
+                    "every sequence value is multiplied by the sign of its block (no centering: the flip itself imposes the "
+                    "zero-effect null), t*_hk = mean(flipped y_h) / CR0(flipped y_h) is recomputed with CR0 taken around the "
+                    "flipped mean, and M*_k = max_h |t*_hk|."
+                ),
+                "adjusted_p": (
+                    "reported for every head: p_adj,h = (1 + #{k : M*_k >= |t_h|}) / 10000, where t_h is that head's own "
+                    "observed statistic; the selected head is one row of the table"
                 ),
                 "draws": 9999,
                 "stream": "sign_flip",
-                "assumptions": "symmetry of block-level effects about zero under the zero-effect hypothesis; exchangeable blocks; dependence across heads preserved by the shared signs",
+                "assumptions": (
+                    "These p-values are conditional on the assumption that block-level motif-minus-sham effects are "
+                    "symmetric about zero under the zero-effect hypothesis, with exchangeable blocks; the shared signs "
+                    "preserve dependence across heads. They are not design-based: no randomization assigned motif and sham "
+                    "edits. The test is not a test that no head has any effect, and 64 sequences cannot establish symmetry."
+                ),
             },
             "readout_dependence": {
                 "permutations": 999,
-                "stream": "label_permutation",
-                "procedure": (
-                    "permute training labels within chromosome preserving the class counts of every training chromosome; "
+                "primary_null": {
+                    "stream": "readout_swap",
+                    "name": "within-pair label swap",
+                    "procedure": (
+                        "the 512 archived training pairs (pair_id; each has one label-1 and one label-0 row on the same chromosome and "
+                        "partition) are taken in ascending numeric order of the integer after the colon in pair_id (train:0, train:1, ..., train:10), each pair holding its two rows in cohort-file order; each of the 999 draws is one call "
+                        "rng.integers(0, 2, size=512), and a pair whose draw is 1 has the two labels swapped. Class counts "
+                        "per chromosome and the matching are preserved exactly."
+                    ),
+                },
+                "sensitivity_null": {
+                    "stream": "label_permutation",
+                    "name": "unrestricted within-chromosome label permutation",
+                    "procedure": (
+                        "permute training labels within each training chromosome (chromosomes in plain Python string order, rows of a chromosome in cohort-file order, one "
+                        "rng.permutation of the label vector per chromosome per draw), preserving every chromosome's class "
+                        "counts but not the matched pairs; 999 draws; pre-declared sensitivity analysis, reported beside the primary null"
+                    ),
+                },
+                "refit": (
                     "refit the original StandardScaler + LogisticRegression(C=0.01, class_weight=balanced, max_iter=3000, "
                     "random_state=1729) at the frozen C without re-selection; project the cached pooled residual "
                     "differences (patched minus corrupted, motif and sham) through each shuffled readout"
@@ -275,10 +334,16 @@ def heads_spec(fallback_heads: list[list[int]]) -> dict[str, Any]:
                 "statistics": {
                     "selected_head": "head_effect of layer 5 / head 8 under the shuffled readout (signed)",
                     "across_head_maximum": "max over the 144 heads of the signed head_effect under the shuffled readout",
+                    "studentized_maximum": "scale-free companion: max over the 144 heads of the signed t_h (CR0 studentized as above) under the shuffled readout",
                     "secondary": "max over the 144 heads of |head_effect| is reported as a descriptive companion",
                 },
-                "tail_fraction": "(1 + #{shuffled >= observed}) / (1 + 999), one-sided upper tail",
-                "reported": ["convergence flag per fit", "quantiles 0.5, 0.9, 0.95, 0.99, 1.0 of each shuffled distribution", "empirical tail fractions"],
+                "tail_fraction": "(1 + #{shuffled >= observed}) / (1 + 999), one-sided upper tail, for each null and each statistic",
+                "reported": [
+                    "convergence flag per fit",
+                    "readout norm of every shuffled fit beside the true readout norm",
+                    "quantiles 0.5, 0.9, 0.95, 0.99, 1.0 of each shuffled distribution",
+                    "empirical tail fractions",
+                ],
                 "scope": "tests dependence on learned label structure only",
             },
         },
@@ -294,15 +359,15 @@ def heads_spec(fallback_heads: list[list[int]]) -> dict[str, Any]:
                 {
                     "id": "A1_all_heads_zero_effect",
                     "members": 144,
-                    "procedure": "max |t| synchronized block sign flip, FWER control at 0.05",
+                    "procedure": "max |t| synchronized block sign flip (estimands.multiplicity_null), per-head adjusted p, FWER control at 0.05, conditional on the symmetry assumption",
                 },
                 {
                     "id": "A2_selected_head_contrasts",
                     "members": ["vs_other_143", "vs_other_11_same_layer"],
-                    "procedure": "Holm over the two paired-block bootstrap p-values (add-one two-sided, 10000 draws); report adjusted p and the unadjusted 95% intervals",
+                    "procedure": "Holm over the two add-one two-sided paired-block bootstrap p-values defined in estimands.specificity.contrasts.p_value (B = 10000); report adjusted p and the unadjusted 95% intervals",
                 },
             ],
-            "readout_null": "two separate comparisons, each against its own shuffled distribution; no further adjustment, reported descriptively",
+            "readout_null": "the selected-head statistic and the across-head maximum, each against its own shuffled distribution under the primary within-pair swap null and the pre-declared sensitivity null; no further adjustment, reported descriptively",
         },
         "tolerances": {
             "archived_replay": {
@@ -315,13 +380,21 @@ def heads_spec(fallback_heads: list[list[int]]) -> dict[str, Any]:
                     "working tolerance is that maximum rounded up to the next power of ten, never above the ceiling."
                 ),
             },
-            "optimized_vs_single_example": "same working tolerance as the archived replay",
+            "optimized_vs_single_example": {
+                "tolerance": "same working tolerance as the archived replay",
+                "frozen_examples": (
+                    "all 135 confirmation edits (motif and sham) for head 5/8, and the same 135 edits for head 0/0 and for "
+                    "head 11/0, chosen now and not after any result"
+                ),
+                "heads": [[5, 8], [0, 0], [11, 0]],
+            },
             "arithmetic_identity_abs": 1e-12,
             "cross_platform_float": {"rel_tol": 1e-9, "abs_tol": 1e-12},
         },
         "grids": {"layers": 12, "heads_per_layer": 12, "scheme": "edit", "direction": "denoise", "roles": ["motif", "sham"]},
         "fallback": {
-            "trigger": "synthetic timing on non-outcome sequences projects more than 12 hours for the full grid, decided before any new-head result is opened",
+            "trigger": "the frozen timing protocol (protocol.timing_protocol.heads) projects more than 12 hours for the full grid, decided before any new-head result is opened",
+            "expectation": "the planner expects about 0.6 to 1.5 hours for the 38,880-pass grid (one idle-machine estimate, not a benchmark), so the fallback is expected to be unused",
             "action": "freeze the reduced grid by dated design amendment before opening results",
             "reduced_grid": {
                 "heads": 45,
@@ -329,7 +402,7 @@ def heads_spec(fallback_heads: list[list[int]]) -> dict[str, Any]:
                 "sampling": "numpy PCG64 stream 'fallback_head_sampling'; heads sorted within each layer",
                 "frozen_sample_excluding_layer_5": fallback_heads,
             },
-            "claims": "the reduced comparison is reported without an exhaustive rank; the selected head is never replaced",
+            "claims": "the reduced comparison is reported without an exhaustive rank; the selected head is never replaced; the reduced-grid contrast (12 of 45 heads from layer 5, so the other-heads mean is layer-5 heavy) is not comparable to the full-grid contrast",
             "multiplicity": "the max |t| family is recomputed over the 45 heads",
         },
         "outputs": _outputs("heads", 100, "1 GiB"),
@@ -350,9 +423,13 @@ def native_spec() -> dict[str, Any]:
         "title": "Native endpoint noise floor and responsiveness",
         "evidence_class": "newly_frozen_analysis_on_known_population",
         "claim_boundary": (
-            "A detectable context-ablation response establishes sensitivity to substantial context disruption only. "
-            "It cannot validate real CTCF binding or single-nucleotide sensitivity. The previously failed native gate "
-            "remains closed."
+            "A detectable context-ablation response (criterion in estimands.detectable) establishes sensitivity to "
+            "substantial context disruption only. It cannot validate real CTCF binding or single-nucleotide sensitivity. "
+            "The previously failed native gate remains closed. The numerical floors are expected to be at or near zero on "
+            "the archived CUDA numbers (archived maximum-logit repeat and identity errors are exactly 0.0 for all 438 "
+            "queries), so exceedance counts are a diagnostic and the headline comparison is the ablation response against "
+            "the archived sham scale. With about 42 non-special tokens per case and at least 9 on each side of every "
+            "query, nearest-8 masking alters up to about 16 context tokens (about 38% of the sequence) and is expected to be clipped for no query; clipping is recorded."
         ),
         "inputs": {
             "files": "inputs.package_inputs.native",
@@ -363,12 +440,22 @@ def native_spec() -> dict[str, Any]:
             "perturbation_input": "the archived reference sequence of each case, as in the archived scores",
             "numerical_floors": {
                 "repeat_forward": "JS between two independent forward passes of the unperturbed masked input",
-                "identity_hook": "JS between an unhooked pass and a pass with an identity hook on the studied component",
+                "identity_hook": (
+                    "JS between an unhooked pass and a pass with an identity hook that replays the pass's own cached head "
+                    "output; reported for head 0/0 (the component the archived identity control used) and for head 5/8 "
+                    "(layer 5), separately"
+                ),
             },
             "context_ablation": {
                 "weak": {"id": "mask_nearest_2", "tokens_each_side": 2},
                 "strong": {"id": "mask_nearest_8", "tokens_each_side": 8},
-                "rule": "mask the nearest k non-special context tokens on each side of the query, preserving token positions; record clipping at sequence ends and the actual masked count per query",
+                "rule": (
+                    "starting from the archived reference input of the case with the query position already masked as in "
+                    "the archive, replace the token id of each of the nearest k non-special context tokens on each side of "
+                    "the query by tokenizer.mask_token_id, positions preserved (adjacent masks are expected and allowed); "
+                    "the query position is left as in the archive; special tokens are never replaced; record clipping at "
+                    "sequence ends and the actual masked count per query"
+                ),
             },
             "aggregation": {
                 "width_weights": "archived query-width weights within a case",
@@ -380,9 +467,25 @@ def native_spec() -> dict[str, Any]:
             "paired_contrast": {
                 "definition": "strong minus weak (mask_nearest_8 minus mask_nearest_2), case then cluster aggregation as above",
                 "interval": _bootstrap("archived cluster (60)"),
+                "resample_array": (
+                    "drawn once from the block_bootstrap stream: idx = rng.integers(0, 60, size=(10000, 60)) with the 60 "
+                    "clusters in ascending archived cluster id; reused for every interval below in the order weak, strong, "
+                    "archived sham, strong minus weak, weak minus archived sham, strong minus archived sham; "
+                    "percentile method 'linear'"
+                ),
+            },
+            "detectable": {
+                "definition": (
+                    "An ablation strength is detectable iff the 95% paired cluster interval of (ablation cluster-mean JS "
+                    "minus archived sham cluster-mean JS) has a lower bound above 0. Dose ordering is consistent iff the "
+                    "lower bound of the strong-minus-weak interval is above 0. Both are descriptive criteria, not tests."
+                ),
+                "headline": "the ablation-minus-archived-sham intervals, with the archived variant and sham cluster means (about 0.0290 and 0.0131) and their contrast stated alongside",
+                "otherwise": "if either criterion fails, the result is reported as not detectable or as inconsistent dose ordering, as observed",
             },
             "floor_exceedance": {
                 "floor": "maximum over all 438 queries of max(repeat_forward JS, identity_hook JS)",
+                "role": "diagnostic only; the floor is expected to be 0 or about 1e-16, so every nonzero response will exceed it",
                 "counts": "number of queries and of cases whose perturbation JS exceeds the floor; same counts for the archived variant and sham JS",
                 "no_ratios": "no ratio is formed when the denominator is below 1e-12; report counts and differences only",
             },
@@ -398,19 +501,29 @@ def native_spec() -> dict[str, Any]:
             "note": "estimation only: two perturbation distributions and one paired contrast with unadjusted 95% intervals; no hypothesis test and no significance claim",
         },
         "tolerances": {
-            "archived_divergence_replay_abs": 2e-4,
+            "archived_js_replay": {
+                "rule": "|JS_replay - JS_archived| <= 1e-6 + 1e-3 * JS_archived, for every one of the 438 variant and 438 sham archived JS values",
+                "separate_from": "the 2e-4 maximum-logit tolerance, which is an absolute bound on logits and is not applied to JS",
+                "weak_check": (
+                    "an archived JS below 1e-5 is counted and reported as weakly checked (the absolute term dominates); it "
+                    "must still satisfy the rule and is never dropped; the maximum of |difference| / (1e-6 + 1e-3 * "
+                    "JS_archived) is reported; a value above 1 stops the run"
+                ),
+                "basis": "JS is second order in the logit error, so a bound relative to the archived value is attainable; the rule is fixed now and chosen from no outcome",
+            },
             "maximum_logit_implementation_check_abs": 2e-4,
             "js_independent_recompute_abs": 1e-12,
             "precision": "float32 forward, float64 JS, TF32 off, gradients disabled",
         },
         "grids": {"tokens_each_side": [2, 8]},
         "fallback": {
-            "trigger": "synthetic timing projects more than 3 hours",
+            "trigger": "the frozen timing protocol (protocol.timing_protocol.native) projects more than 3 hours",
+            "expectation": "about 3,066 forwards, minutes of compute; the fallback is expected to be unused",
             "action": "process cases in archived order and report the completed prefix only after a dated design amendment; never subsample after seeing results",
         },
         "outputs": _outputs("native", 30, "400 MB"),
         "acceptance_checks": [
-            "replay archived divergences within the frozen tolerance",
+            "replay archived variant and sham divergences within the frozen JS rule (tolerances.archived_js_replay)",
             "validate query identity and special-token exclusion",
             "independent recomputation of JS from sampled logits",
             "retain the existing 2e-4 maximum-logit implementation check",
@@ -439,12 +552,30 @@ def transfer_spec() -> dict[str, Any]:
                     "strict_correspondence",
                 ],
                 "paired_transitions": "cross-tabulate each pair's DNABERT-2 category against its NT category",
-                "edit_local": "mismatches restricted to the tokens overlapping the edit",
+                "edit_local": (
+                    "mismatches restricted to the tokens overlapping the edit; the edit-local token width (the number of "
+                    "tokens whose nucleotide interval overlaps the edit) is reported per tokenizer and is the informative "
+                    "quantity. The interval definition and the category semantics follow tools/count_historical_correspondence.py "
+                    "(pinned) exactly."
+                ),
+                "expectation": (
+                    "Declared before the run: the NT v2 tokenizer tiles non-overlapping 6-mers plus <cls>, so a "
+                    "single-nucleotide substitution of equal length changes exactly one token and keeps the token count. "
+                    "Strict correspondence for NT is therefore expected to be about 100% by construction, except around "
+                    "ambiguous bases and terminal fragments. A near-100% NT result is not a finding about robustness."
+                ),
                 "held_out": "the 10 held-out TATA pairs are reported separately and never pooled",
                 "span_reconstruction": "nucleotide spans are rebuilt from the tokens actually emitted; verify complete coverage, ambiguous bases, special tokens and terminal fragments; report the affected denominator when reconstruction fails",
             },
             "prediction_transfer": {
-                "representation": "final-layer hidden state of the NT v2 100M encoder, mean-pooled over attention-mask tokens (special tokens included, padding excluded), for the 1,536 archived cohort rows",
+                "representation": (
+                    "outputs.hidden_states[-1] of the NT v2 100M encoder (output_hidden_states=True; the last tuple element, "
+                    "which includes the final emb_layer_norm_after; it is not hidden_states[-2] and not an unnormalized layer "
+                    "output), mean-pooled over attention_mask tokens, for the 1,536 archived cohort rows. The NT tokenizer "
+                    "emits only <cls> as a special token; it is included in the pool and padding is excluded. DNABERT-2 "
+                    "reference: the archived probe_layer=11 of 12 layer outputs is already the last layer, so 'last layer' "
+                    "means the same relative depth for both checkpoints."
+                ),
                 "classifiers": ["residual_only", "baseline_plus_residual"],
                 "procedure": "the original select_regularization: StandardScaler + LogisticRegression(class_weight=balanced, max_iter=3000, random_state=1729), grid C in {0.01, 0.1, 1.0}, selection on validation AUROC, fit on train only",
                 "reported": "held-out (chr20, chr21) AUROC and AUPRC per classifier",
@@ -472,7 +603,7 @@ def transfer_spec() -> dict[str, Any]:
             "auroc_replay_abs": 1e-12,
             "dnabert2_count_replay": "exact",
         },
-        "grids": {"C": [0.01, 0.1, 1.0], "pooling": "mean", "layer": "last"},
+        "grids": {"C": [0.01, 0.1, 1.0], "pooling": "mean", "layer": "hidden_states[-1]"},
         "fallback": {
             "model_load_failure": "retain the tokenizer comparison and report the prediction transfer as not run",
             "span_reconstruction_failure": "report the affected denominator and mark the comparison unavailable",
@@ -502,9 +633,23 @@ def prediction_spec(scorer_digests: dict[str, str]) -> dict[str, Any]:
                 "archived_classifier_sha256": scorer_digests,
             },
             "elastic_net": {
-                "model": "StandardScaler + LogisticRegression(penalty=elasticnet, solver=saga, l1_ratio=0.5, class_weight=balanced, tol=1e-5, max_iter=10000, random_state=20261223)",
+                "model": (
+                    "StandardScaler + LogisticRegression(solver='saga', l1_ratio=0.5, C=C, class_weight='balanced', "
+                    "tol=1e-5, max_iter=10000, random_state=20261223) with no penalty argument: in scikit-learn 1.8.0 "
+                    "penalty='elasticnet' is deprecated (FutureWarning, removal in 1.10) and l1_ratio in (0, 1) alone selects "
+                    "the identical elastic-net objective (checked on synthetic data before the freeze)"
+                ),
+                "solver_policy": (
+                    "Solver, tolerance, iteration cap and grid are fixed here and are never tuned. Warnings do not change "
+                    "behavior. Nonconvergence (n_iter_ == max_iter) is reported, not repaired. Nonconvergence at C = 1 is "
+                    "expected because saga did not converge at 10,000 iterations on the archived residual features in a "
+                    "pre-freeze convergence-only check. If the selected model is unconverged it is reported as provisional "
+                    "and a pre-declared companion selection among converged fits only is reported beside it."
+                ),
+                "ties": "a tie is exact float equality of validation AUROC; the smallest C wins",
+                "budget": "about 10 to 15 minutes of fitting for the three feature sets",
                 "grid_C": [0.01, 0.1, 1.0],
-                "selection": "highest validation AUROC; ties go to the smallest C; the grid is never expanded after inspection",
+                "selection": "highest validation AUROC; ties (exact float equality) go to the smallest C; the grid is never expanded after inspection",
                 "feature_sets": ["motif_position_composition", "residual", "baseline_plus_residual"],
                 "partitions": "archived train, validation and test membership unchanged",
             },
@@ -533,7 +678,9 @@ def prediction_spec(scorer_digests: dict[str, str]) -> dict[str, Any]:
             "max_iter": 10000,
         },
         "grids": {"C": [0.01, 0.1, 1.0], "l1_ratio": 0.5, "solver": "saga"},
-        "fallback": {"nonconvergence": "report the flag and the unconverged result; no change of solver, tolerance or grid"},
+        "fallback": {
+            "nonconvergence": "report the flag and the unconverged result as provisional, plus the converged-only companion selection; no change of solver, tolerance, iteration cap or grid"
+        },
         "outputs": _outputs("prediction", 100, "100 MB"),
         "acceptance_checks": [
             "archived classifiers replayed to their frozen digests",
@@ -564,7 +711,7 @@ def build_design_data(root: Path, hf_cache: Path) -> dict[str, Any]:
     }
     files = inventory_files(root, all_files)
     models = {name: inventory_model(hf_cache, spec) for name, spec in MODELS.items()}
-    legacy = inventory_files(root, LEGACY_SOURCE)
+    legacy = inventory_files(root, base_source_files(root))
     memberships = contract.compute_memberships(root)
     scorer = contract.reconstruct_scorer(root)
     selection = json.loads((root / f"{HARDENED}/ctcf_accessible_peak_overlap_selection.json").read_text(encoding="utf-8"))
@@ -606,6 +753,7 @@ def build_design_data(root: Path, hf_cache: Path) -> dict[str, Any]:
                 "package_ids": dict(contract.PACKAGE_INDEX),
             },
             "streams": PACKAGE_STREAMS,
+            "sign_flip_symmetry": "A1 sign-flip p-values are conditional on symmetry about zero of block-level effects; they are not design-based.",
             "bootstrap_draws": 10000,
             "randomization_draws": 9999,
             "label_permutations": 999,
@@ -626,7 +774,35 @@ def build_design_data(root: Path, hf_cache: Path) -> dict[str, Any]:
                 "ctcf_validation_gate": "validation AUROC >= 0.6, passed in the archive (0.68585205078125)",
                 "rule": "Round 3 reopens none of these gates; any outcome-informed change is a separately labeled exploratory analysis.",
             },
-            "amendment_policy": "A resource amendment needs a new dated design commit before the affected results are examined. Outcome-informed changes are labeled exploratory.",
+            "amendment_policy": (
+                "A resource amendment needs a new dated design commit before the affected results are examined. "
+                "Outcome-informed changes are labeled exploratory. An amendment is one commit that appends exactly one "
+                "entry {date, package, parent_design_sha256, text} to design.amendments, changes nothing outside "
+                "packages[<that package>] and amendments (every other package, protocol, inputs, memberships, scorer and "
+                "environment subtree stays byte-equal), carries reviews.md with Status: FROZEN and the new design SHA-256, "
+                "and is made before that package has any retained output other than receipts. The runner of the touched "
+                "package pins the new design SHA-256."
+            ),
+            "timing_protocol": {
+                "rule": "timing uses synthetic sequences only and its projection is the only input to the fallback triggers",
+                "heads": {
+                    "sequences": 16,
+                    "sequence_source": f"{SYNTHETIC_TIMING_LENGTH} nt sequences: rng.integers(0, 4, size=(16, {SYNTHETIC_TIMING_LENGTH})) from stream timing_sequences mapped to ACGT (the archived confirmation sequences are 204 nt); the corrupted sequence differs at the 19 nt positions 3 to 22 by the complement base, the sham edit by the transition base at the same positions (timing only, no outcome)",
+                    "unit": "evaluate_pair of the original single-example code path for head 5/8, motif and sham roles, CPU, torch threads 8",
+                    "repeats": "1 untimed warm-up pass over the 16 sequences, then 3 timed passes; the median over the 48 timed per-sequence times",
+                    "projection": "projected_hours = median_seconds_per_edit_pair * 144 * 135 / 3600, where one edit pair is the motif and sham patched pass of one head",
+                    "trigger_hours": 12,
+                    "planner_expectation": "about 0.6 to 1.5 hours (single idle-machine estimate, not a benchmark)",
+                },
+                "native": {
+                    "sequences": 16,
+                    "sequence_source": f"{SYNTHETIC_TIMING_LENGTH} nt sequences: rng.integers(0, 4, size=(16, {SYNTHETIC_TIMING_LENGTH})) from stream timing_sequences mapped to ACGT",
+                    "unit": "one masked-position forward of DNABERT-2 on CPU, torch threads 8",
+                    "repeats": "1 untimed warm-up pass over the 16 sequences, then 3 timed passes; the median over the 48 timed per-sequence times",
+                    "projection": "projected_hours = median_seconds_per_forward * 438 * 7 / 3600 (baseline, repeat, identity hook, weak, strong, archived variant and sham replay)",
+                    "trigger_hours": 3,
+                },
+            },
             "offline": {"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "downloads": "forbidden"},
         },
         "environment": {
@@ -649,6 +825,8 @@ def build_design_data(root: Path, hf_cache: Path) -> dict[str, Any]:
             "files": files,
             "models": models,
             "legacy_source": legacy,
+            "legacy_source_policy": "every src/*.py and tools/*.py tracked at base_sha is pinned (including src/__init__.py); the gate rejects any modification, deletion, type change or replacement of them after the base; additions such as src/round3_*.py are allowed",
+            "ignored_local_tools": IGNORED_LOCAL_TOOLS,
             "package_inputs": {
                 name: {"files": sorted(set(paths)), "models": package_models[name]} for name, paths in package_files.items()
             },
@@ -679,19 +857,24 @@ def build_design_data(root: Path, hf_cache: Path) -> dict[str, Any]:
             "prediction": prediction_spec(scorer_digests),
         },
         "verification": {
-            "runner_gate": "src.round3_contract.verify_run(package, freeze_commit) before any outcome is generated",
+            "runner_gate": "src.round3_contract.verify_run(package, expected_design_sha256=...) before any outcome is generated; the design pin is required and the membership, scorer and environment checks are on by default",
             "checks": [
-                "design bytes hash to the pinned SHA-256 (CRLF read as LF) and validate structurally",
-                "freeze commit descends from base_sha, is an ancestor of HEAD and carries byte-identical design bytes",
-                "reviews.md at the freeze commit is marked FROZEN, not DRAFT",
-                "the freeze commit contains no Round 3 output directory",
-                "src, tools, design, plan and pinned requirement files are clean (no uncommitted or untracked change)",
+                "design bytes hash to the pinned SHA-256 (CRLF read as LF; the runner must supply the pin) and validate structurally",
+                "reviews.md carries exactly one structured line 'Status: DRAFT|FROZEN', the FROZEN status, an approved verdict on every reviewer row and the design SHA-256 of its own commit",
+                "the freeze commit is derived as the first commit after the base whose tree holds design.json and a FROZEN reviews.md with the matching hash; a caller-supplied commit must equal it",
+                "freeze commit descends from base_sha, is an ancestor of HEAD, and contains no Round 3 output directory",
+                "every later design.json commit is a valid one-package amendment of its parent (amendments list, parent hash, other subtrees byte-equal, FROZEN reviews with the new hash, no retained output of the touched package)",
+                "src, tools, design, plan and pinned requirement files are clean, with no uncommitted, untracked or ignored (outside the declared local tools) file in src or tools",
+                "every src and tools file tracked at the base commit is pinned and unmodified, undeleted and unreplaced since the base (additions such as round3 modules are allowed)",
+                "the gate files (src/round3_contract.py, tools/freeze_round3.py) are unchanged since the freeze commit",
                 "results/, paper/sensitivity/ and paper/round2/ are byte-identical to the base commit",
-                "every input the package reads, and the legacy modules it imports, hash to their frozen SHA-256",
-                "memberships and counts recompute to the frozen values",
+                "every input the package reads, and every pinned source file, hash to their frozen SHA-256",
+                "the optional runner entry points import only pinned or Round 3 modules (AST import closure)",
+                "memberships and counts recompute to the frozen values; the archived scorer replays to its frozen digest",
                 "installed package versions equal the frozen versions",
-                "outputs are allowlisted and none exists yet",
+                "outputs are allowlisted, none exists yet, no earlier run of the package is unfinished, and no committed output was deleted since the freeze",
             ],
+            "gate_files": list(contract.GATE_FILES),
             "timing_before_freeze": "synthetic sequences only",
             "replay_before_freeze": "archived published numbers only",
         },
@@ -739,9 +922,10 @@ def main(argv: list[str] | None = None) -> int:
     hash_parser.add_argument("--design", type=Path, default=ROOT / contract.DESIGN_RELPATH)
     verify_parser = sub.add_parser("verify", help="the gate every runner passes before generating outcomes")
     verify_parser.add_argument("--package", required=True, choices=contract.PACKAGES)
-    verify_parser.add_argument("--freeze-commit", required=True)
-    verify_parser.add_argument("--design-sha256", default=None)
-    verify_parser.add_argument("--scorer", action="store_true", help="also refit and compare the archived scorer")
+    verify_parser.add_argument("--freeze-commit", default=None, help="optional; must equal the commit derived from history")
+    verify_parser.add_argument("--design-sha256", required=True, help="the design SHA-256 the runner pins")
+    verify_parser.add_argument("--no-scorer", action="store_true", help="skip the scorer refit (diagnostics only; recorded in the receipt)")
+    verify_parser.add_argument("--entry-point", action="append", required=True, help="runner file whose import closure is checked (required)")
     args = parser.parse_args(argv)
     try:
         if args.command == "build":
@@ -757,7 +941,8 @@ def main(argv: list[str] | None = None) -> int:
                 args.package,
                 args.freeze_commit,
                 expected_design_sha256=args.design_sha256,
-                check_scorer=args.scorer,
+                check_scorer=not args.no_scorer,
+                entry_points=args.entry_point,
             )
             print(json.dumps(receipt, indent=2, sort_keys=True))
     except contract.Round3Error as error:

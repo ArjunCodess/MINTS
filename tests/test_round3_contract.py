@@ -297,6 +297,8 @@ class Repo:
         self.path = path
         path.mkdir(parents=True)
         self.git("init", "-q", "-b", "main")
+        self.write(".gitignore", "src/ignored_*.py\n__pycache__/\n")
+        self.write("src/__init__.py", "")
         self.write("src/mod.py", "X = 1\n")
         self.write("tools/tool.py", "Y = 1\n")
         self.write("results/archive.csv", "a,b\n1,2\n")
@@ -305,6 +307,10 @@ class Repo:
         self.base = self.git("rev-parse", "HEAD")
         data = copy.deepcopy(real.data)
         data["base_sha"] = self.base
+        data["inputs"]["legacy_source"] = {
+            relpath: contract.file_digests(path / relpath) for relpath in ("src/__init__.py", "src/mod.py", "tools/tool.py")
+        }
+        data["inputs"]["ignored_local_tools"] = []
         self.design = contract.load_design(contract.encode_design(data))
 
     def git(self, *args: str) -> str:
@@ -323,10 +329,47 @@ class Repo:
         self.git("commit", "-q", "-m", message)
         return self.git("rev-parse", "HEAD")
 
-    def freeze(self, reviews: str = "# R\n\nStatus: FROZEN\n", design: bytes | None = None) -> str:
+    def reviews_text(
+        self, design: contract.Design | None = None, *, status: str = "FROZEN", verdict: str = "approved"
+    ) -> str:
+        digest = (design or self.design).sha256
+        return (
+            f"# R\n\nStatus: {status}\n\nFrozen design SHA-256 (CRLF read as LF): `{digest}`\n\n"
+            "## Reviewers\n\n| Reviewer | Package | Scope | Status |\n| --- | --- | --- | --- |\n"
+            f"| A | A | scope | {verdict} |\n| B | B | scope | approved |\n\n"
+            "## Checklist\n\n- [ ] flipped to `Status: FROZEN` and not `Status: DRAFT`\n"
+        )
+
+    def freeze(self, reviews: str | None = None, design: bytes | None = None) -> str:
         self.write(contract.DESIGN_RELPATH, self.design.raw if design is None else design)
-        self.write(contract.REVIEWS_RELPATH, reviews)
+        self.write(contract.REVIEWS_RELPATH, self.reviews_text() if reviews is None else reviews)
         return self.commit("freeze")
+
+    def amend(
+        self,
+        package: str,
+        edit: Any,
+        *,
+        status: str = "FROZEN",
+        parent: str | None = None,
+        entries: int = 1,
+    ) -> tuple[contract.Design, str]:
+        current = contract.load_design_path(self.path / contract.DESIGN_RELPATH)
+        data = copy.deepcopy(current.data)
+        edit(data)
+        for _ in range(entries):
+            data["amendments"].append(
+                {
+                    "date": "2026-12-24",
+                    "package": package,
+                    "parent_design_sha256": parent or current.sha256,
+                    "text": "dated resource amendment",
+                }
+            )
+        new = contract.load_design(contract.encode_design(data))
+        self.write(contract.DESIGN_RELPATH, new.raw)
+        self.write(contract.REVIEWS_RELPATH, self.reviews_text(new, status=status))
+        return new, self.commit(f"amend {package}")
 
 
 @pytest.fixture
@@ -344,23 +387,54 @@ def test_git_gate_accepts_a_proper_freeze(repo: Repo) -> None:
     assert receipt["source_clean"] is True
 
 
-def test_git_gate_rejects_draft_reviews(repo: Repo) -> None:
-    freeze_commit = repo.freeze(reviews="# R\n\nStatus: DRAFT\n")
+def test_git_gate_derives_the_freeze_commit(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    assert contract.verify_git(repo.path, repo.design)["freeze_commit"] == freeze_commit
+    repo.write(contract.REVIEWS_RELPATH, repo.reviews_text() + "\nAn added sentence.\n")
+    later = repo.commit("reviews edited later")
+    with pytest.raises(contract.Round3Error, match="first qualifying commit"):
+        contract.verify_git(repo.path, repo.design, later)
+    assert contract.verify_git(repo.path, repo.design, freeze_commit)["freeze_commit"] == freeze_commit
+
+
+def test_git_gate_rejects_draft_reviews_and_unstructured_markers(repo: Repo) -> None:
+    draft = repo.freeze(reviews=repo.reviews_text(status="DRAFT"))
     with pytest.raises(contract.Round3Error, match="still marked DRAFT"):
-        contract.verify_git(repo.path, repo.design, freeze_commit)
-    other = repo.freeze(reviews="# R\n\nnothing\n")
+        contract.verify_git(repo.path, repo.design, draft)
+    with pytest.raises(contract.Round3Error, match="no commit after the base"):
+        contract.verify_git(repo.path, repo.design)
+    # The words in prose or in a checklist item never count as a status.
+    prose = "# R\n\n- [ ] flipped to `Status: FROZEN`\nSee Status: FROZEN in prose.\n"
+    nothing = repo.freeze(reviews=prose)
     with pytest.raises(contract.Round3Error, match="lack the FROZEN marker"):
-        contract.verify_git(repo.path, repo.design, other)
+        contract.verify_git(repo.path, repo.design, nothing)
+    twice = repo.freeze(reviews=repo.reviews_text() + "\nStatus: DRAFT\n")
+    with pytest.raises(contract.Round3Error, match="more than one 'Status:' line"):
+        contract.verify_git(repo.path, repo.design, twice)
 
 
-def test_git_gate_rejects_design_changed_after_freeze(repo: Repo) -> None:
+def test_git_gate_rejects_unrecorded_design_hash_and_unapproved_reviewers(repo: Repo) -> None:
+    wrong = repo.reviews_text().replace(repo.design.sha256, "0" * 64)
+    freeze_commit = repo.freeze(reviews=wrong)
+    with pytest.raises(contract.Round3Error, match="record design SHA-256"):
+        contract.verify_git(repo.path, repo.design, freeze_commit)
+    pending = repo.freeze(reviews=repo.reviews_text(verdict="pending"))
+    with pytest.raises(contract.Round3Error, match="without an approved verdict"):
+        contract.verify_git(repo.path, repo.design, pending)
+    empty = repo.reviews_text().split("## Reviewers")[0] + "## Reviewers\n\n| Reviewer | Status |\n| --- | --- |\n"
+    none_listed = repo.freeze(reviews=empty)
+    with pytest.raises(contract.Round3Error, match="list no reviewer"):
+        contract.verify_git(repo.path, repo.design, none_listed)
+
+
+def test_git_gate_rejects_design_changed_after_freeze_without_amendment(repo: Repo) -> None:
     freeze_commit = repo.freeze()
     data = copy.deepcopy(repo.design.data)
     data["protocol"]["bootstrap_draws"] = 5000
     edited = contract.load_design(contract.encode_design(data))
     repo.write(contract.DESIGN_RELPATH, edited.raw)
     repo.commit("edit design after freeze")
-    with pytest.raises(contract.Round3Error, match="hashes to"):
+    with pytest.raises(contract.Round3Error, match="without appending exactly one amendment"):
         contract.verify_git(repo.path, edited, freeze_commit)
 
 
@@ -420,13 +494,13 @@ def test_git_gate_rejects_uncommitted_archive_change(repo: Repo) -> None:
         contract.verify_git(repo.path, repo.design, freeze_commit)
 
 
-def test_real_repository_has_no_valid_freeze_yet(real_design: contract.Design) -> None:
-    head = contract.resolve_commit(ROOT, "HEAD")
-    # The draft is not frozen: reviews carry DRAFT and the design may not have been committed yet.
-    with pytest.raises(contract.Round3Error):
-        contract.verify_git(ROOT, real_design, head)
-    with pytest.raises(contract.Round3Error):
-        contract.verify_run("heads", head)
+def test_real_repository_gate_refuses_wrong_pins_and_non_freeze_commits(real_design: contract.Design) -> None:
+    with pytest.raises(contract.Round3Error, match="new commit after the base"):
+        contract.verify_git(ROOT, real_design, contract.BASE_SHA)
+    with pytest.raises(contract.Round3Error, match="expected_design_sha256 is required"):
+        contract.verify_run("heads")
+    with pytest.raises(contract.Round3Error, match="differs from the pinned"):
+        contract.verify_run("heads", expected_design_sha256="0" * 64)
 
 
 # --------------------------------------------------------------------------- outputs
@@ -478,7 +552,7 @@ def test_quick_check_and_cli(real_design: contract.Design, capsys: pytest.Captur
     freeze.check(ROOT / contract.DESIGN_RELPATH, quick=True)
     assert freeze.main(["hash"]) == 0
     assert capsys.readouterr().out.strip() == real_design.sha256
-    assert freeze.main(["verify", "--package", "native", "--freeze-commit", "HEAD"]) == 1
+    assert freeze.main(["verify", "--package", "native", "--design-sha256", real_design.sha256, "--entry-point", "src/round3_contract.py"]) == 1
     assert "error:" in capsys.readouterr().err
 
 
@@ -488,3 +562,328 @@ def test_plan_hash_matches_committed_plan(real_design: contract.Design) -> None:
     text = plan.decode("utf-8")
     assert "UNVERIFIED for the owner" in text
     assert "f81cb89e1f5df5ff4ace48af309c5c78ffbc990f" in text.splitlines()[0]
+
+
+# --------------------------------------------------------------------------- pinned source and gate (R1)
+
+
+def test_git_gate_pins_every_base_source_file(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    repo.write("src/round3_new.py", "Z = 1\n")  # an addition is allowed
+    repo.write("tools/run_round3_new.py", "W = 1\n")
+    repo.commit("additions")
+    assert contract.verify_git(repo.path, repo.design, freeze_commit)["source_clean"] is True
+
+
+@pytest.mark.parametrize("relpath", ["src/mod.py", "tools/tool.py", "src/__init__.py"])
+def test_git_gate_rejects_modified_pinned_source(repo: Repo, relpath: str) -> None:
+    freeze_commit = repo.freeze()
+    repo.write(relpath, "changed = 1\n")
+    repo.commit("modify pinned source")
+    with pytest.raises(contract.Round3Error, match="pinned source changed since the base"):
+        contract.verify_git(repo.path, repo.design, freeze_commit)
+
+
+def test_git_gate_rejects_deleted_pinned_source(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    (repo.path / "src/mod.py").unlink()
+    repo.commit("delete pinned source")
+    with pytest.raises(contract.Round3Error, match="pinned source changed since the base"):
+        contract.verify_git(repo.path, repo.design, freeze_commit)
+
+
+def test_git_gate_rejects_incomplete_source_pin(repo: Repo) -> None:
+    data = copy.deepcopy(repo.design.data)
+    data["inputs"]["legacy_source"].pop("src/__init__.py")
+    short = contract.load_design(contract.encode_design(data))
+    freeze_commit = repo.freeze(design=short.raw, reviews=repo.reviews_text(short))
+    with pytest.raises(contract.Round3Error, match="pinned source differs from the files tracked at the base"):
+        contract.verify_git(repo.path, short, freeze_commit)
+
+
+def test_git_gate_rejects_ignored_source_files(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    repo.write("src/ignored_helper.py", "H = 1\n")
+    repo.write("src/__pycache__/mod.cpython-314.pyc", b"x")
+    with pytest.raises(contract.Round3Error, match="ignored files in src or tools"):
+        contract.verify_git(repo.path, repo.design, freeze_commit)
+    data = copy.deepcopy(repo.design.data)
+    data["inputs"]["ignored_local_tools"] = ["src/ignored_helper.py"]
+    tolerant = contract.load_design(contract.encode_design(data))
+    repo.write(contract.DESIGN_RELPATH, tolerant.raw)
+    # A different design hash than the freeze commit's is not an amendment, so the freeze check itself must fail first.
+    with pytest.raises(contract.Round3Error):
+        contract.verify_git(repo.path, tolerant, freeze_commit)
+
+
+def test_git_gate_rejects_gate_change_after_freeze(repo: Repo) -> None:
+    repo.write("src/round3_contract.py", "GATE = 1\n")
+    repo.write("tools/freeze_round3.py", "TOOL = 1\n")
+    repo.commit("add gate")
+    freeze_commit = repo.freeze()
+    assert contract.verify_git(repo.path, repo.design, freeze_commit)["freeze_commit"] == freeze_commit
+    repo.write("src/round3_contract.py", "GATE = 2\n")
+    repo.commit("edit gate")
+    with pytest.raises(contract.Round3Error, match="the gate changed since the freeze commit"):
+        contract.verify_git(repo.path, repo.design, freeze_commit)
+
+
+def test_real_design_pins_every_base_source_file(real_design: contract.Design) -> None:
+    listing = contract.git(ROOT, "ls-tree", "-r", "--name-only", contract.BASE_SHA, "--", "src", "tools").stdout.split()
+    assert set(real_design.data["inputs"]["legacy_source"]) == set(listing)
+    assert "src/__init__.py" in listing and "src/assay_alignment.py" in listing and "src/native_assay.py" in listing
+    assert len(listing) == 96
+    # The git-ignored local helpers exist on the planning machine only and are declared, not hashed.
+    assert set(real_design.data["inputs"]["ignored_local_tools"]).isdisjoint(listing)
+
+
+def test_import_closure_of_round3_code_stays_inside_the_pinned_set(real_design: contract.Design) -> None:
+    entries = [
+        "src/round3_contract.py",
+        "tools/freeze_round3.py",
+        *sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "src").glob("round3_*.py")),
+        *sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "tools").glob("*round3*.py")),
+    ]
+    assert contract.verify_import_closure(real_design, ROOT, sorted(set(entries))) == []
+    closure = contract.import_closure(ROOT, ["src/round3_contract.py"])
+    assert {"src/__init__.py", "src/intervention_study.py", "src/incremental_prediction.py"} <= closure
+    # The native runner's alignment helpers are reached through the pinned modules and are therefore pinned.
+    assert "src/assay_alignment.py" in contract.import_closure(ROOT, ["src/mapped_variant.py"]) | set(
+        real_design.data["inputs"]["legacy_source"]
+    )
+
+
+def test_import_closure_flags_unpinned_and_non_round3_entries(tmp_path: Path, real_design: contract.Design) -> None:
+    root = tmp_path / "closure"
+    for relpath, body in {
+        "src/__init__.py": "",
+        "src/pinned.py": "import json\n",
+        "src/late.py": "Q = 1\n",
+        "src/round3_run.py": "from .pinned import json\nfrom . import late\n",
+        "tools/run_round3_x.py": "def go():\n    from src.round3_run import json\n",
+        "tools/helper.py": "H = 1\n",
+    }.items():
+        (root / relpath).parent.mkdir(parents=True, exist_ok=True)
+        (root / relpath).write_text(body, encoding="utf-8")
+    data = copy.deepcopy(real_design.data)
+    data["inputs"]["legacy_source"] = {p: {"bytes": 0, "sha256": "0" * 64} for p in ("src/__init__.py", "src/pinned.py")}
+    design = contract.load_design(contract.encode_design(data))
+    problems = contract.verify_import_closure(design, root, ["tools/run_round3_x.py"])
+    assert problems == ["src/late.py: imported by the runner but neither pinned nor a Round 3 module"]
+    assert any("not a Round 3 module name" in p for p in contract.verify_import_closure(design, root, ["tools/helper.py"]))
+    assert contract.import_closure(root, ["tools/run_round3_x.py"]) >= {"src/round3_run.py", "src/__init__.py", "src/pinned.py"}
+
+
+# --------------------------------------------------------------------------- amendments (R5)
+
+
+def _touch_native(data: dict[str, Any]) -> None:
+    data["packages"]["native"]["fallback"]["action"] = "amended action"
+
+
+def test_amendment_after_other_package_outputs_is_accepted(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    repo.write("paper/round3/heads/effects.csv", "a\n1\n")
+    repo.write("paper/round3/heads/receipts/started_0000.json", "{}")
+    repo.commit("package A outputs")
+    amended, _ = repo.amend("native", _touch_native)
+    receipt = contract.verify_git(repo.path, amended, freeze_commit)
+    assert receipt["amendments_applied"] == 1
+    assert receipt["freeze_commit"] == freeze_commit
+    assert amended.sha256 != repo.design.sha256
+
+
+def test_amendment_commit_adding_its_own_package_outputs_is_rejected(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    repo.write("paper/round3/native/summary.json", "{}")
+    amended, _ = repo.amend("native", _touch_native)
+    with pytest.raises(contract.Round3Error, match="comes after retained outputs of that package"):
+        contract.verify_git(repo.path, amended, freeze_commit)
+
+
+def test_uncommitted_deletion_does_not_reopen_a_package(repo: Repo) -> None:
+    repo.freeze()
+    repo.write("paper/round3/heads/effects.csv", "a\n1\n")
+    repo.commit("outputs")
+    assert contract._outputs_other_than_receipts(repo.path, "HEAD", "heads") == ["paper/round3/heads/effects.csv"]
+    (repo.path / "paper/round3/heads/effects.csv").unlink()
+    assert contract._outputs_other_than_receipts(repo.path, "HEAD", "heads") == ["paper/round3/heads/effects.csv"]
+    with pytest.raises(contract.Round3Error, match="entry_points is required"):
+        contract.verify_run("heads", expected_design_sha256=contract.load_design_path().sha256)
+
+
+def test_amendment_after_the_same_package_outputs_is_rejected(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    repo.write("paper/round3/native/summary.json", "{}")
+    repo.commit("package B outputs")
+    amended, _ = repo.amend("native", _touch_native)
+    with pytest.raises(contract.Round3Error, match="comes after retained outputs of that package"):
+        contract.verify_git(repo.path, amended, freeze_commit)
+
+
+def test_amendment_may_follow_failure_receipts_only(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    repo.write("paper/round3/native/receipts/failed/failure_0000.json", "{}")
+    repo.commit("a failed run")
+    amended, _ = repo.amend("native", _touch_native)
+    assert contract.verify_git(repo.path, amended, freeze_commit)["amendments_applied"] == 1
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "edit", "message"),
+    [
+        ({"parent": "1" * 64}, _touch_native, "names parent"),
+        ({"status": "DRAFT"}, _touch_native, "still marked DRAFT"),
+        ({"entries": 2}, _touch_native, "without appending exactly one amendment"),
+        ({}, lambda d: d["protocol"].update(bootstrap_draws=5000), "changes the protocol section"),
+        ({}, lambda d: d["packages"]["heads"]["fallback"].update(action="x"), "changes package heads"),
+        ({}, lambda d: d["inputs"].update(hash_policy="changed"), "changes the inputs section"),
+    ],
+)
+def test_invalid_amendments_are_rejected(repo: Repo, kwargs: dict[str, Any], edit: Any, message: str) -> None:
+    freeze_commit = repo.freeze()
+    amended, _ = repo.amend("native", edit, **kwargs)
+    with pytest.raises(contract.Round3Error, match=message):
+        contract.verify_git(repo.path, amended, freeze_commit)
+
+
+def test_amendment_entry_structure_is_validated(real_design: contract.Design) -> None:
+    for bad in (
+        {"date": "24 Dec", "package": "native", "parent_design_sha256": "a" * 64, "text": "t"},
+        {"date": "2026-12-24", "package": "zzz", "parent_design_sha256": "a" * 64, "text": "t"},
+        {"date": "2026-12-24", "package": "native", "parent_design_sha256": "bad", "text": "t"},
+        {"date": "2026-12-24", "package": "native", "parent_design_sha256": "a" * 64, "text": " "},
+        {"date": "2026-12-24", "package": "native"},
+    ):
+        with pytest.raises(contract.Round3Error, match="amendment 0"):
+            contract.load_design(_mutated(real_design, lambda d, bad=bad: d["amendments"].append(bad)))
+    good = {"date": "2026-12-24", "package": "native", "parent_design_sha256": "a" * 64, "text": "t"}
+    assert contract.load_design(_mutated(real_design, lambda d: d["amendments"].append(good))).data["amendments"] == [good]
+
+
+def test_design_on_disk_must_be_the_last_amendment(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    repo.amend("native", _touch_native)
+    with pytest.raises(contract.Round3Error, match="not the design of the last committed amendment"):
+        contract.verify_git(repo.path, repo.design, freeze_commit)
+
+
+# --------------------------------------------------------------------------- run receipts and deleted outputs (N10)
+
+
+def test_run_once_receipts(tmp_path: Path, real_design: contract.Design) -> None:
+    assert contract.pending_runs(tmp_path, real_design, "heads") == []
+    first = contract.begin_run(tmp_path, real_design, "heads", {"note": "start"})
+    assert first == 0
+    assert contract.pending_runs(tmp_path, real_design, "heads") == [0]
+    with pytest.raises(contract.Round3Error, match="unfinished runs"):
+        contract.begin_run(tmp_path, real_design, "heads", {})
+    with pytest.raises(contract.Round3Error, match="never started"):
+        contract.finish_run(tmp_path, real_design, "heads", 5, "success", {})
+    with pytest.raises(contract.Round3Error, match="unknown run status"):
+        contract.finish_run(tmp_path, real_design, "heads", 0, "maybe", {})
+    path = contract.finish_run(tmp_path, real_design, "heads", 0, "crashed", {"why": "oom"})
+    assert json.loads(path.read_text())["status"] == "crashed"
+    with pytest.raises(FileExistsError):
+        contract.finish_run(tmp_path, real_design, "heads", 0, "success", {})
+    assert contract.pending_runs(tmp_path, real_design, "heads") == []
+    assert contract.begin_run(tmp_path, real_design, "heads", {}) == 1
+    assert contract.pending_runs(tmp_path, real_design, "native") == []
+
+
+def test_only_exact_receipt_names_are_exempt_from_the_output_rule(repo: Repo) -> None:
+    repo.freeze()
+    for path in ("started_0000.json", "finished_0000.json", "failed/failure_0003.json"):
+        repo.write(f"paper/round3/heads/receipts/{path}", "{}")
+    repo.commit("receipts")
+    assert contract._outputs_other_than_receipts(repo.path, "HEAD", "heads") == []
+    repo.write("paper/round3/heads/receipts/effects.csv", "a\n")
+    repo.write("paper/round3/heads/x/receipts/started_0000.json", "{}")
+    repo.commit("disguised outputs")
+    assert contract._outputs_other_than_receipts(repo.path, "HEAD", "heads") == [
+        "paper/round3/heads/receipts/effects.csv",
+        "paper/round3/heads/x/receipts/started_0000.json",
+    ]
+
+
+def test_deleted_committed_outputs_are_detected(repo: Repo) -> None:
+    freeze_commit = repo.freeze()
+    repo.write("paper/round3/heads/effects.csv", "a\n1\n")
+    repo.commit("outputs")
+    contract.verify_no_deleted_outputs(repo.path, repo.design, "heads", freeze_commit)
+    (repo.path / "paper/round3/heads/effects.csv").unlink()
+    repo.commit("delete outputs")
+    with pytest.raises(contract.Round3Error, match="were deleted since the freeze"):
+        contract.verify_no_deleted_outputs(repo.path, repo.design, "heads", freeze_commit)
+    contract.verify_no_deleted_outputs(repo.path, repo.design, "native", freeze_commit)
+
+
+# --------------------------------------------------------------------------- frozen recipes (R2 to R4 and non-blocking items)
+
+
+def test_package_a_recipes_are_fully_specified(real_design: contract.Design) -> None:
+    heads = real_design.data["packages"]["heads"]
+    null = heads["estimands"]["multiplicity_null"]
+    assert "rng.integers(0, 2, size=(9999, 45)) * 2 - 1" in null["procedure"]
+    assert "raw sequence values" in null["procedure"] and "no centering" in null["procedure"]
+    assert "CR0 taken around the flipped mean" in null["procedure"]
+    assert "(1 + #{k : M*_k >= |t_h|}) / 10000" in null["adjusted_p"]
+    assert "CR0_h < 1e-12" in null["statistic"] and "t_h = 0" in null["statistic"]
+    assert "CR1 is not used" in null["statistic"]
+    assert "conditional on the assumption" in null["assumptions"] and "not design-based" in null["assumptions"]
+    boot = heads["estimands"]["bootstrap_recipe"]
+    assert "rng.integers(0, 45, size=(10000, 45))" in boot["resample_array"]
+    assert "method='linear'" in boot["interval"]
+    p_value = heads["estimands"]["specificity"]["contrasts"]["p_value"]
+    assert "min(1, 2 * min((1 + #{theta*_k <= 0}) / (B + 1), (1 + #{theta*_k >= 0}) / (B + 1)))" in p_value
+    dependence = heads["estimands"]["readout_dependence"]
+    assert dependence["primary_null"]["stream"] == "readout_swap" and "size=512" in dependence["primary_null"]["procedure"]
+    assert dependence["sensitivity_null"]["stream"] == "label_permutation"
+    assert "studentized_maximum" in dependence["statistics"]
+    assert "optimized_vs_single_example" in heads["tolerances"]
+    assert heads["tolerances"]["optimized_vs_single_example"]["heads"] == [[5, 8], [0, 0], [11, 0]]
+    assert "not comparable to the full-grid contrast" in heads["fallback"]["claims"]
+    assert "0.6 to 1.5 hours" in heads["fallback"]["expectation"]
+    streams = real_design.data["protocol"]["streams"]["heads"]
+    assert len(set(streams.values())) == len(streams)
+
+
+def test_package_b_recipes_are_fully_specified(real_design: contract.Design) -> None:
+    native = real_design.data["packages"]["native"]
+    assert "tokenizer.mask_token_id" in native["estimands"]["context_ablation"]["rule"]
+    detectable = native["estimands"]["detectable"]["definition"]
+    assert "lower bound above 0" in detectable and "strong-minus-weak" in detectable
+    assert "detectable" in native["claim_boundary"]
+    tolerances = native["tolerances"]
+    assert tolerances["maximum_logit_implementation_check_abs"] == 2e-4
+    assert "1e-6 + 1e-3 * JS_archived" in tolerances["archived_js_replay"]["rule"]
+    assert "archived_divergence_replay_abs" not in tolerances
+    assert "weakly checked" in tolerances["archived_js_replay"]["weak_check"]
+    assert "diagnostic" in native["estimands"]["floor_exceedance"]["role"]
+    assert "sham scale" in native["claim_boundary"] or "archived sham scale" in native["claim_boundary"]
+    assert "head 0/0" in native["estimands"]["numerical_floors"]["identity_hook"]
+    assert "5/8" in native["estimands"]["numerical_floors"]["identity_hook"]
+
+
+def test_package_c_and_d_recipes_are_fully_specified(real_design: contract.Design) -> None:
+    transfer = real_design.data["packages"]["transfer"]
+    representation = transfer["estimands"]["prediction_transfer"]["representation"]
+    assert "outputs.hidden_states[-1]" in representation and "emb_layer_norm_after" in representation
+    assert "probe_layer=11 of 12 layer outputs is already the last layer" in representation
+    assert transfer["grids"]["layer"] == "hidden_states[-1]"
+    expectation = transfer["estimands"]["tokenizer_correspondence"]["expectation"]
+    assert "about 100% by construction" in expectation
+    assert "edit-local token width" in transfer["estimands"]["tokenizer_correspondence"]["edit_local"]
+    elastic = real_design.data["packages"]["prediction"]["estimands"]["elastic_net"]
+    assert "penalty" in elastic["model"] and "penalty='elasticnet'" in elastic["model"]
+    assert "no penalty argument" in elastic["model"]
+    assert "never tuned" in elastic["solver_policy"] and "provisional" in elastic["solver_policy"]
+    assert "exact float equality" in elastic["ties"]
+
+
+def test_timing_protocol_is_frozen(real_design: contract.Design) -> None:
+    timing = real_design.data["protocol"]["timing_protocol"]
+    assert timing["heads"]["trigger_hours"] == 12 and timing["native"]["trigger_hours"] == 3
+    assert "144 * 135" in timing["heads"]["projection"] and "438 * 7" in timing["native"]["projection"]
+    streams = real_design.data["protocol"]["streams"]
+    assert "timing_sequences" in streams["heads"] and "timing_sequences" in streams["native"]

@@ -53,3 +53,8 @@ paper/round2/** -text whitespace=cr-at-eol
 # Recorded Linux run logs are cited by SHA-256 in docs and tests; the frozen Round 2 plan is compared byte for byte with its committed prefix.
 docs/linux_container_run_*.log -text
 docs/IMPROVEMENT_PLAN_R2.md text eol=lf
+
+# Round 3 design, review record and outputs carry recorded SHA-256 hashes and must survive checkout byte for byte.
+paper/round3/** -text whitespace=cr-at-eol
+# The frozen Round 3 plan is hashed after LF normalization and compared with its committed bytes.
+docs/IMPROVEMENT_PLAN_R3.md text eol=lf

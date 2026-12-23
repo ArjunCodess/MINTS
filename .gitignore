@@ -273,3 +273,6 @@ paper/mapped-build/
 /example-output/
 /.github/workflows/raw-audit.yml
 /.github/workflows/distribution-audit.yml
+
+# Round 3 temporary inference caches (never committed; allowlisted by the freeze contract)
+/.round3-tmp/

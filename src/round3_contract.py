@@ -5,20 +5,24 @@ The frozen design lives in ``paper/round3/design.json`` and is written by
 Round 3 runner calls :func:`verify_run` before it generates any outcome. The check
 refuses to continue unless all of the following hold:
 
-* the design on disk has the pinned SHA-256 (over its LF-normalized UTF-8 bytes) and a
-  valid structure;
-* a named *freeze commit* is a descendant of the design's base commit, an ancestor of
-  ``HEAD``, carries byte-identical design bytes, records finished design reviews and
-  contains no Round 3 outcome directory;
-* the scientific source (``src``, ``tools``, the design, the plan, the pinned
-  requirement files) has no uncommitted or untracked change, and the archived
-  evidence (``results/``, ``paper/sensitivity/``, ``paper/round2/``) is byte-identical to
-  the base commit;
-* every input file the package reads still has its recorded SHA-256, the legacy
-  modules it imports are unchanged, and the archived memberships recompute to the
-  recorded counts;
-* the requested package has not already written outputs, and every output path is on
-  the package's allowlist.
+* the design on disk has the SHA-256 the runner pinned (over its LF-normalized UTF-8
+  bytes) and a valid structure;
+* the *freeze commit* is derived from history as the first commit after the base whose
+  tree holds the design and a structured ``Status: FROZEN`` review record that names the
+  design's SHA-256 and carries an approved verdict on every reviewer row; a caller-supplied
+  commit must equal it. It descends from the base, is an ancestor of ``HEAD`` and contains
+  no Round 3 outcome directory;
+* every later change to the design is a valid dated amendment of one package (see
+  :func:`verify_amendments`);
+* the scientific source (``src``, ``tools``, the design, the plan, the pinned requirement
+  files) has no uncommitted, untracked or (outside the declared local tools) ignored change,
+  every ``src`` and ``tools`` file tracked at the base commit is pinned and unmodified, and
+  the archived evidence (``results/``, ``paper/sensitivity/``, ``paper/round2/``) is
+  byte-identical to the base commit;
+* every input file the package reads still has its recorded SHA-256, the memberships
+  recompute to the recorded counts and the archived scorer replays to its digest;
+* the requested package has no unfinished earlier run and no output yet, no committed
+  output of it was deleted, and every output path is on the package's allowlist.
 
 Nothing in this module produces a scientific outcome. The only model-free numerical
 replay is :func:`reconstruct_scorer`, which refits the archived CTCF residual readout
@@ -27,6 +31,7 @@ from the archived residual cache and compares the result with the frozen digest.
 
 from __future__ import annotations
 
+import ast
 import csv
 import hashlib
 import json
@@ -35,7 +40,7 @@ import os
 import re
 import subprocess
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -65,8 +70,12 @@ SCIENTIFIC_PATHSPECS: tuple[str, ...] = (
     "requirements-quality.txt",
 )
 ARCHIVE_PATHSPECS: tuple[str, ...] = ("results", "paper/sensitivity", "paper/round2")
-DRAFT_MARKER = "Status: DRAFT"
-FROZEN_MARKER = "Status: FROZEN"
+# The gate itself must not change between the freeze commit and any run.
+GATE_FILES: tuple[str, ...] = ("src/round3_contract.py", "tools/freeze_round3.py")
+STATUS_LINE = re.compile(r"^Status: (DRAFT|FROZEN)$", re.MULTILINE)
+DESIGN_HASH_LINE = re.compile(r"^Frozen design SHA-256 \(CRLF read as LF\): `([0-9a-f]{64})`$", re.MULTILINE)
+AMENDMENT_KEYS = frozenset({"date", "package", "parent_design_sha256", "text"})
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 TOP_LEVEL_KEYS = frozenset(
     {
         "schema_version",
@@ -277,8 +286,26 @@ def validate_structure(data: Any) -> list[str]:
             missing_models = sorted(set(selected.get("models", {})) - known_models)
             if missing_models:
                 problems.append(f"package {name} names unknown models: {missing_models}")
-    if not isinstance(data["amendments"], list):
-        problems.append("amendments must be a list")
+    problems.extend(_amendment_problems(data["amendments"]))
+    return problems
+
+
+def _amendment_problems(amendments: Any) -> list[str]:
+    if not isinstance(amendments, list):
+        return ["amendments must be a list"]
+    problems: list[str] = []
+    for index, entry in enumerate(amendments):
+        if not isinstance(entry, dict) or set(entry) != AMENDMENT_KEYS:
+            problems.append(f"amendment {index} must have exactly the keys {sorted(AMENDMENT_KEYS)}")
+            continue
+        if not isinstance(entry["date"], str) or not _DATE.fullmatch(entry["date"]):
+            problems.append(f"amendment {index} date must be YYYY-MM-DD")
+        if entry["package"] not in PACKAGES:
+            problems.append(f"amendment {index} package must be one of {list(PACKAGES)}")
+        if not isinstance(entry["parent_design_sha256"], str) or not _SHA256.fullmatch(entry["parent_design_sha256"]):
+            problems.append(f"amendment {index} parent_design_sha256 is not a SHA-256")
+        if not isinstance(entry["text"], str) or not entry["text"].strip():
+            problems.append(f"amendment {index} text must be a non-empty string")
     return problems
 
 
@@ -652,32 +679,182 @@ def git_show(root: Path, revision: str, relpath: str) -> bytes:
     return process.stdout
 
 
+@dataclass(frozen=True)
+class ReviewRecord:
+    status: str
+    design_sha256: str | None
+    reviewer_statuses: tuple[str, ...] = field(default_factory=tuple)
+
+
+def parse_reviews(text: str) -> ReviewRecord:
+    """Parse the structured parts of ``reviews.md``: one status line, the design hash line and the reviewer table.
+
+    Only lines that start with ``Status: `` count as a status, so the words DRAFT and FROZEN in prose, code spans
+    or checklist items never decide the status.
+    """
+    text = text.replace("\r\n", "\n")
+    statuses = STATUS_LINE.findall(text)
+    require(len(statuses) <= 1, "reviews carry more than one 'Status:' line")
+    require(len(statuses) == 1, "reviews lack the FROZEN marker: no 'Status: DRAFT|FROZEN' line")
+    hashes = DESIGN_HASH_LINE.findall(text)
+    require(len(hashes) <= 1, "reviews carry more than one frozen design SHA-256 line")
+    rows: list[str] = []
+    in_table = False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            in_table = line.strip() == "## Reviewers"
+            continue
+        if in_table and line.startswith("|"):
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if cells and not set("".join(cells)) <= set("-: "):
+                rows.append(cells[-1])
+    return ReviewRecord(status=statuses[0], design_sha256=hashes[0] if hashes else None, reviewer_statuses=tuple(rows[1:]))
+
+
+def check_frozen_reviews(reviews: bytes, design_digest: str, where: str) -> None:
+    """A FROZEN review record: status, the design's own hash and an approved verdict on every reviewer row."""
+    record = parse_reviews(reviews.decode("utf-8"))
+    require(record.status != "DRAFT", f"reviews at {where} are still marked DRAFT")
+    require(record.design_sha256 == design_digest, f"reviews at {where} record design SHA-256 {record.design_sha256}, not {design_digest}")
+    require(bool(record.reviewer_statuses), f"reviews at {where} list no reviewer")
+    unresolved = [status for status in record.reviewer_statuses if not status.lower().startswith("approved")]
+    require(not unresolved, f"reviews at {where} have reviewer rows without an approved verdict: {unresolved}")
+
+
+def _design_at(root: Path, revision: str) -> Design:
+    return load_design(git_show(root, revision, DESIGN_RELPATH))
+
+
+def find_freeze_commit(root: Path, base: str, head: str) -> str:
+    """The first commit after ``base`` whose tree holds the design and matching FROZEN reviews."""
+    candidates = git(
+        root, "rev-list", "--topo-order", "--reverse", f"{base}..{head}", "--", DESIGN_RELPATH, REVIEWS_RELPATH
+    ).stdout.split()
+    for commit in candidates:
+        try:
+            raw = git_show(root, commit, DESIGN_RELPATH)
+            reviews = git_show(root, commit, REVIEWS_RELPATH)
+            check_frozen_reviews(reviews, design_sha256(raw), commit)
+        except Round3Error:
+            continue
+        return commit
+    raise Round3Error("no commit after the base holds the design together with FROZEN, fully approved reviews")
+
+
+def _outputs_other_than_receipts(root: Path, revision: str, package: str) -> list[str]:
+    listing = git(root, "ls-tree", "-r", "--name-only", revision, "--", f"paper/round3/{package}").stdout.split()
+    receipt = re.compile(
+        rf"paper/round3/{re.escape(package)}/receipts/((started|finished)_\d{{4}}\.json|failed/failure_\d{{4}}\.json)"
+    )
+    return [path for path in listing if not receipt.fullmatch(path)]
+
+
+def verify_amendments(root: Path, freeze: str, head: str, expected: Design) -> list[dict[str, Any]]:
+    """Every design commit after the freeze must be a valid one-package amendment of its parent.
+
+    An amendment appends exactly one ``{date, package, parent_design_sha256, text}`` entry whose parent hash is the
+    design it amends, changes nothing outside ``packages[package]`` and ``amendments``, carries FROZEN approved
+    reviews that name the new design hash, and is made before the touched package has any output other than
+    receipts. The design at ``head`` must equal the design of the last amendment (or the frozen design).
+    """
+    previous = _design_at(root, freeze)
+    require(not previous.data["amendments"], "the frozen design must start with an empty amendments list")
+    applied: list[dict[str, Any]] = []
+    commits = git(
+        root, "rev-list", "--topo-order", "--reverse", f"{freeze}..{head}", "--", DESIGN_RELPATH
+    ).stdout.split()
+    for commit in commits:
+        current = _design_at(root, commit)
+        if current.sha256 == previous.sha256:
+            continue
+        amendments = current.data["amendments"]
+        require(
+            len(amendments) == len(previous.data["amendments"]) + 1 and amendments[:-1] == previous.data["amendments"],
+            f"design changed in {commit} without appending exactly one amendment entry",
+        )
+        entry = amendments[-1]
+        require(
+            entry["parent_design_sha256"] == previous.sha256,
+            f"amendment in {commit} names parent {entry['parent_design_sha256']}, not {previous.sha256}",
+        )
+        for key in sorted(set(current.data) | set(previous.data)):
+            if key in {"amendments", "packages"}:
+                continue
+            require(current.data.get(key) == previous.data.get(key), f"amendment in {commit} changes the {key} section")
+        for name in PACKAGES:
+            if name != entry["package"]:
+                require(
+                    current.data["packages"][name] == previous.data["packages"][name],
+                    f"amendment in {commit} for {entry['package']} changes package {name}",
+                )
+        check_frozen_reviews(git_show(root, commit, REVIEWS_RELPATH), current.sha256, commit)
+        touched = _outputs_other_than_receipts(root, commit, entry["package"])
+        require(
+            not touched,
+            f"amendment in {commit} for {entry['package']} comes after retained outputs of that package: {touched[:3]}",
+        )
+        applied.append(entry)
+        previous = current
+    require(previous.sha256 == expected.sha256, "the design on disk is not the design of the last committed amendment")
+    return applied
+
+
+def _ignored_source_files(root: Path) -> list[str]:
+    listing = git(root, "ls-files", "--others", "--ignored", "--exclude-standard", "--", "src", "tools").stdout.split("\n")
+    return sorted(
+        line.strip()
+        for line in listing
+        if line.strip() and "__pycache__" not in line and not line.strip().endswith(".pyc")
+    )
+
+
 def verify_git(
     root: Path,
     design: Design,
-    freeze_commit: str,
+    freeze_commit: str | None = None,
     *,
     pathspecs: Sequence[str] = SCIENTIFIC_PATHSPECS,
     archive_pathspecs: Sequence[str] = ARCHIVE_PATHSPECS,
 ) -> dict[str, Any]:
-    """Check freeze ancestry, committed design bytes, review status, clean source and untouched archive."""
-    freeze = resolve_commit(root, freeze_commit)
+    """Check freeze derivation, amendments, review status, pinned and clean source, untouched archive and gate."""
     head = resolve_commit(root, "HEAD")
     base = design.base_sha
-    require(is_ancestor(root, base, freeze), f"base commit {base} is not an ancestor of freeze commit {freeze}")
-    require(freeze != base, "the freeze commit must be a new commit after the base")
-    require(is_ancestor(root, freeze, head), f"freeze commit {freeze} is not an ancestor of HEAD {head}")
-    committed = git_show(root, freeze, DESIGN_RELPATH)
+    supplied = resolve_commit(root, freeze_commit) if freeze_commit else None
+    if supplied is not None:
+        require(is_ancestor(root, base, supplied), f"base commit {base} is not an ancestor of freeze commit {supplied}")
+        require(supplied != base, "the freeze commit must be a new commit after the base")
+        require(is_ancestor(root, supplied, head), f"freeze commit {supplied} is not an ancestor of HEAD {head}")
+        frozen_raw = git_show(root, supplied, DESIGN_RELPATH)
+        check_frozen_reviews(git_show(root, supplied, REVIEWS_RELPATH), design_sha256(frozen_raw), supplied)
+    freeze = find_freeze_commit(root, base, head)
     require(
-        design_sha256(committed) == design.sha256,
-        f"design at freeze commit {freeze} hashes to {design_sha256(committed)}, not {design.sha256}",
+        supplied is None or supplied == freeze,
+        f"commit {supplied} is not the freeze commit; the first qualifying commit is {freeze}",
     )
-    reviews = git_show(root, freeze, REVIEWS_RELPATH).decode("utf-8")
-    require(DRAFT_MARKER not in reviews, "reviews at the freeze commit are still marked DRAFT")
-    require(FROZEN_MARKER in reviews, "reviews at the freeze commit lack the FROZEN marker")
+    require(is_ancestor(root, base, freeze) and freeze != base, f"freeze commit {freeze} does not follow the base {base}")
     outcome_paths = [f"paper/round3/{name}" for name in PACKAGES]
     present = git(root, "ls-tree", "-r", "--name-only", freeze, "--", *outcome_paths).stdout.split()
     require(not present, f"the freeze commit already contains Round 3 outputs: {present[:5]}")
+    amendments = verify_amendments(root, freeze, head, design)
+    require(
+        design_sha256(git_show(root, "HEAD", DESIGN_RELPATH)) == design.sha256,
+        "the design on disk differs from the design at HEAD",
+    )
+    pinned = {line for line in git(root, "ls-tree", "-r", "--name-only", base, "--", "src", "tools").stdout.split()}
+    frozen_source = set(design.data["inputs"]["legacy_source"])
+    require(
+        pinned == frozen_source,
+        f"pinned source differs from the files tracked at the base commit: {sorted(pinned ^ frozen_source)[:5]}",
+    )
+    changed = git(
+        root, "diff", "--name-only", "--no-renames", "--diff-filter=MDT", base, "HEAD", "--", "src", "tools"
+    ).stdout.split()
+    require(not changed, f"pinned source changed since the base commit: {changed[:5]}")
+    allowed_ignored = set(design.data["inputs"].get("ignored_local_tools", []))
+    ignored = [path for path in _ignored_source_files(root) if path not in allowed_ignored]
+    require(not ignored, f"ignored files in src or tools are not allowed: {ignored[:5]}")
+    gate_changed = git(root, "diff", "--name-only", "--no-renames", freeze, "HEAD", "--", *GATE_FILES).stdout.split()
+    require(not gate_changed, f"the gate changed since the freeze commit: {gate_changed}")
     dirty = git(root, "status", "--porcelain", "--untracked-files=all", "--", *pathspecs).stdout.strip()
     require(not dirty, "scientific source is not clean:\n" + dirty)
     drift = git(root, "diff", "--name-only", base, "HEAD", "--", *archive_pathspecs).stdout.split()
@@ -693,9 +870,84 @@ def verify_git(
         "src_tree": git(root, "rev-parse", "HEAD:src").stdout.strip(),
         "tools_tree": git(root, "rev-parse", "HEAD:tools").stdout.strip(),
         "design_sha256": design.sha256,
+        "amendments_applied": len(amendments),
         "source_clean": True,
         "archive_unchanged_since_base": True,
     }
+
+
+# --------------------------------------------------------------------------- import closure
+
+
+def _module_files(root: Path, dotted: str) -> list[str]:
+    parts = dotted.split(".")
+    if not parts or parts[0] not in {"src", "tools"}:
+        return []
+    found = []
+    for candidate in ("/".join(parts) + ".py", "/".join(parts) + "/__init__.py"):
+        if (root / candidate).is_file():
+            found.append(candidate)
+    return found
+
+
+def import_closure(root: Path, entry_points: Iterable[str]) -> set[str]:
+    """Repo-relative ``src`` and ``tools`` files reachable from ``entry_points`` through ``import`` statements.
+
+    Every import statement anywhere in a file counts, including imports inside functions. Imports of other
+    top-level packages (standard library, third party) are ignored. Importing a ``src`` module also loads
+    ``src/__init__.py``.
+    """
+    seen: set[str] = set()
+    queue = [entry for entry in entry_points]
+    while queue:
+        relpath = queue.pop()
+        if relpath in seen:
+            continue
+        seen.add(relpath)
+        tree = ast.parse((root / relpath).read_text(encoding="utf-8"), filename=relpath)
+        package = PurePosixPath(relpath).parent.as_posix().replace("/", ".")
+        for node in ast.walk(tree):
+            targets: list[str] = []
+            if isinstance(node, ast.Import):
+                targets = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                if node.level:
+                    parts = package.split(".")
+                    anchor = ".".join(parts[: len(parts) - (node.level - 1)])
+                    module = f"{anchor}.{node.module}" if node.module else anchor
+                else:
+                    module = node.module or ""
+                targets = [module] + [f"{module}.{alias.name}" for alias in node.names]
+            for target in targets:
+                for found in _module_files(root, target):
+                    if found not in seen:
+                        queue.append(found)
+                    top = found.split("/")[0]
+                    init = f"{top}/__init__.py"
+                    if init not in seen and (root / init).is_file():
+                        queue.append(init)
+    return seen
+
+
+def is_round3_module(relpath: str) -> bool:
+    pure = PurePosixPath(relpath)
+    return (pure.parts[0] == "src" and pure.name.startswith("round3_")) or (
+        pure.parts[0] == "tools" and "round3" in pure.name
+    )
+
+
+def verify_import_closure(design: Design, root: Path, entry_points: Iterable[str]) -> list[str]:
+    """Problems for runner entry points whose import closure leaves the pinned files plus the Round 3 modules."""
+    pinned = set(design.data["inputs"]["legacy_source"])
+    problems: list[str] = []
+    entries = list(entry_points)
+    for entry in entries:
+        if not is_round3_module(entry):
+            problems.append(f"{entry}: not a Round 3 module name")
+    closure = import_closure(root, entries)
+    outside = sorted(path for path in closure if path not in pinned and not is_round3_module(path))
+    problems.extend(f"{path}: imported by the runner but neither pinned nor a Round 3 module" for path in outside)
+    return problems
 
 
 # --------------------------------------------------------------------------- outputs
@@ -742,6 +994,57 @@ def write_failure_receipt(root: Path, design: Design, package: str, payload: Map
         return path
 
 
+def _receipt_dir(root: Path, design: Design, package: str) -> Path:
+    return root / design.package(package)["outputs"]["retained_dir"] / "receipts"
+
+
+def _receipt_indices(directory: Path, prefix: str) -> set[int]:
+    if not directory.is_dir():
+        return set()
+    return {int(path.stem.rsplit("_", 1)[1]) for path in directory.glob(f"{prefix}_[0-9][0-9][0-9][0-9].json")}
+
+
+def pending_runs(root: Path, design: Design, package: str) -> list[int]:
+    """Indices of runs that wrote a started receipt but no finished receipt (for example a crashed run)."""
+    directory = _receipt_dir(root, design, package)
+    return sorted(_receipt_indices(directory, "started") - _receipt_indices(directory, "finished"))
+
+
+def _exclusive_json(path: Path, payload: Mapping[str, Any]) -> None:
+    body = (json.dumps(dict(payload), indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as handle:  # exclusive creation: an earlier receipt is never replaced
+        handle.write(body)
+
+
+def begin_run(root: Path, design: Design, package: str, payload: Mapping[str, Any]) -> int:
+    """Write the next ``started_NNNN.json`` receipt before any inference; refuse while an earlier run is unfinished."""
+    pending = pending_runs(root, design, package)
+    require(not pending, f"package {package} has unfinished runs {pending}; record them with finish_run first")
+    directory = _receipt_dir(root, design, package)
+    index = max(_receipt_indices(directory, "started"), default=-1) + 1
+    _exclusive_json(directory / f"started_{index:04d}.json", payload)
+    return index
+
+
+def finish_run(root: Path, design: Design, package: str, index: int, status: str, payload: Mapping[str, Any]) -> Path:
+    """Write ``finished_NNNN.json`` for a started run. ``status`` is success, failed or crashed."""
+    require(status in {"success", "failed", "crashed"}, f"unknown run status {status!r}")
+    directory = _receipt_dir(root, design, package)
+    require((directory / f"started_{index:04d}.json").is_file(), f"run {index} of {package} was never started")
+    path = directory / f"finished_{index:04d}.json"
+    _exclusive_json(path, {**dict(payload), "status": status, "run": index})
+    return path
+
+
+def verify_no_deleted_outputs(root: Path, design: Design, package: str, freeze: str) -> None:
+    retained = design.package(package)["outputs"]["retained_dir"]
+    deleted = git(
+        root, "log", "--diff-filter=D", "--name-only", "--format=", f"{freeze}..HEAD", "--", retained
+    ).stdout.split()
+    require(not deleted, f"committed outputs of {package} were deleted since the freeze: {deleted[:5]}")
+
+
 # --------------------------------------------------------------------------- run gate
 
 
@@ -763,19 +1066,27 @@ def verify_environment(design: Design) -> list[str]:
 
 def verify_run(
     package: str,
-    freeze_commit: str,
+    freeze_commit: str | None = None,
     *,
     root: Path = ROOT,
     expected_design_sha256: str | None = None,
     hf_cache: Path | None = None,
     check_memberships: bool = True,
-    check_scorer: bool = False,
+    check_scorer: bool = True,
     check_packages: bool = True,
     outputs: Iterable[str] = (),
+    entry_points: Sequence[str] = (),
 ) -> dict[str, Any]:
-    """The gate every Round 3 runner passes before generating outcomes. Returns a receipt fragment."""
+    """The gate every Round 3 runner passes before generating outcomes. Returns a receipt fragment.
+
+    ``expected_design_sha256`` is required: a runner pins the exact design it was written against. The membership,
+    scorer and environment checks are on by default. ``freeze_commit`` is optional and, when given, must equal the
+    commit derived from history. ``entry_points`` lists the runner's own files whose import closure is checked.
+    """
     require(package in PACKAGES, f"unknown package {package!r}")
+    require(expected_design_sha256 is not None, "expected_design_sha256 is required: the runner must pin the design")
     design = load_design_path(root / DESIGN_RELPATH, expected_sha256=expected_design_sha256)
+    require(bool(entry_points), "entry_points is required: the runner must list its own files for the import-closure check")
     plan = (root / PLAN_RELPATH).read_bytes()
     require(
         sha256_lf_bytes(plan) == design.data["plan_sha256_lf"],
@@ -784,6 +1095,8 @@ def verify_run(
     receipt = verify_git(root, design, freeze_commit)
     problems = verify_inputs(design, root, [package], hf_cache=hf_cache)
     require(not problems, "input verification failed:\n" + "\n".join(problems))
+    closure_problems = verify_import_closure(design, root, entry_points)
+    require(not closure_problems, "import closure check failed:\n" + "\n".join(closure_problems))
     if check_memberships:
         member_problems = verify_memberships(design, root)
         require(not member_problems, "membership verification failed:\n" + "\n".join(member_problems))
@@ -799,6 +1112,25 @@ def verify_run(
     assert_no_overwrite(root, wanted)
     retained = root / design.package(package)["outputs"]["retained_dir"]
     stray = [p.name for p in retained.iterdir() if p.name != "receipts"] if retained.is_dir() else []
+    if (retained / "receipts").is_dir():
+        stray += [p.name for p in (retained / "receipts").iterdir() if p.name != "failed" and not re.fullmatch(r"(started|finished)_\d{4}\.json", p.name)]
     require(not stray, f"package {package} already has outputs in {retained}: {stray[:5]}")
-    receipt.update({"package": package, "verified_inputs_for": [package], "note": _FIXED_UTC})
+    committed = _outputs_other_than_receipts(root, "HEAD", package)
+    require(not committed, f"package {package} has committed outputs at HEAD (a deleted working copy does not reopen it): {committed[:5]}")
+    unfinished = pending_runs(root, design, package)
+    require(not unfinished, f"package {package} has unfinished earlier runs {unfinished}")
+    verify_no_deleted_outputs(root, design, package, str(receipt["freeze_commit"]))
+    receipt.update(
+        {
+            "package": package,
+            "verified_inputs_for": [package],
+            "checks": {
+                "memberships": check_memberships,
+                "scorer": check_scorer,
+                "environment": check_packages,
+                "import_closure": list(entry_points),
+            },
+            "note": _FIXED_UTC,
+        }
+    )
     return receipt
