@@ -237,12 +237,94 @@ def test_model_inventory_detects_missing_snapshot_and_changed_file(tmp_path: Pat
     assert any("absent" in p for p in contract.verify_inputs(pinned, root, ["heads"], hf_cache=tmp_path / "none"))
 
 
+# The design pins ``tools/reproduce_cpu.py`` and ``tools/verify_linux_reports.py`` by hash. The pin is a run-time
+# guarantee: it proves that the code that ran Packages A-D was the frozen source. Package E (the evidence builder)
+# wired the Round 3 bundle check into CI by editing exactly these two tools after all four runs had finished, so the
+# live tree can no longer equal the pin for them. They are verified at the freeze commit and at every run commit
+# instead; every other pinned file must still match the pin in the live tree.
+POST_RUN_EDITABLE = frozenset({"tools/reproduce_cpu.py", "tools/verify_linux_reports.py"})
+
+
+def _lf_hash(data: bytes) -> str:
+    return contract.sha256_bytes(contract.lf_normalize(data))
+
+
+def _entry_accepts(entry: dict[str, Any], data: bytes) -> bool:
+    """The pin accepts the bytes exactly or, when it records an LF hash, after LF normalization."""
+    if len(data) == entry["bytes"] and contract.sha256_bytes(data) == entry["sha256"]:
+        return True
+    return "sha256_lf" in entry and _lf_hash(data) == entry["sha256_lf"]
+
+
+def _live_design_for_post_run_check(design: contract.Design) -> contract.Design:
+    """The design with the post-run-editable pins replaced by the live files' own digests.
+
+    Only used for the live-tree comparison; those two files are checked against the real pins in git history by
+    ``test_post_run_editable_tools_match_the_pins_in_history``. Every other pin is untouched.
+    """
+    data = copy.deepcopy(design.data)
+    for relpath in sorted(POST_RUN_EDITABLE):
+        live = contract.file_digests(ROOT / relpath, text="sha256_lf" in data["inputs"]["legacy_source"][relpath])
+        data["inputs"]["legacy_source"][relpath] = live
+    return contract.Design(raw=design.raw, sha256=design.sha256, data=data)
+
+
+def test_post_run_editable_is_exactly_two_pinned_tools(real_design: contract.Design) -> None:
+    pinned = set(real_design.data["inputs"]["legacy_source"])
+    assert POST_RUN_EDITABLE == {"tools/reproduce_cpu.py", "tools/verify_linux_reports.py"}
+    assert POST_RUN_EDITABLE <= pinned
+    # No other pinned file (nor any pinned input file) may be exempt from the live-tree comparison.
+    exempt = _live_design_for_post_run_check(real_design).data["inputs"]["legacy_source"]
+    changed = {p for p, entry in exempt.items() if entry != real_design.data["inputs"]["legacy_source"][p]}
+    assert changed <= POST_RUN_EDITABLE
+    assert not (POST_RUN_EDITABLE & set(real_design.data["inputs"]["files"]))
+
+
 def test_real_inputs_match_frozen_hashes(real_design: contract.Design) -> None:
+    # Everything except the two post-run-editable tools is compared with the pin in the live tree.
     problems = contract.verify_inputs(
-        real_design, ROOT, contract.PACKAGES, hf_cache=tmp_cache_absent(), max_bytes=64 * 1024 * 1024
+        _live_design_for_post_run_check(real_design),
+        ROOT,
+        contract.PACKAGES,
+        hf_cache=tmp_cache_absent(),
+        max_bytes=64 * 1024 * 1024,
     )
     # Only the model snapshots may be missing on a machine without the cache; every tracked file must match.
     assert [p for p in problems if "absent" not in p] == []
+    # The live-tree comparison must still catch a changed pinned file that is not allowlisted.
+    legacy = real_design.data["inputs"]["legacy_source"]
+    victim = min(set(legacy) - POST_RUN_EDITABLE)
+    data = copy.deepcopy(real_design.data)
+    data["inputs"]["legacy_source"][victim] = {**legacy[victim], "sha256": "0" * 64, "sha256_lf": "0" * 64}
+    tampered = contract.Design(raw=real_design.raw, sha256=real_design.sha256, data=data)
+    caught = contract.verify_inputs(
+        _live_design_for_post_run_check(tampered), ROOT, [], hf_cache=tmp_cache_absent(), max_bytes=64 * 1024 * 1024
+    )
+    assert any(victim in p for p in caught)
+
+
+def test_post_run_editable_tools_match_the_pins_in_history(real_design: contract.Design) -> None:
+    """The two tools equal the frozen pin at the freeze commit and at every Package A-D run commit."""
+    try:
+        freeze_commit = contract.find_freeze_commit(ROOT, contract.BASE_SHA, "HEAD")
+    except contract.Round3Error:
+        pytest.skip("the freeze commit is not in this checkout's history")
+    legacy = real_design.data["inputs"]["legacy_source"]
+    for relpath in sorted(POST_RUN_EDITABLE):
+        assert _entry_accepts(legacy[relpath], contract.git_show(ROOT, freeze_commit, relpath)), f"{relpath} at the freeze commit"
+    receipts = sorted((ROOT / "paper/round3").glob("*/receipts/started_*.json"))
+    if not receipts:
+        pytest.skip("no run receipts in this checkout")
+    commits: set[str] = set()
+    for receipt in receipts:
+        gate = json.loads(receipt.read_text(encoding="utf-8")).get("gate", {})
+        head = str(gate.get("head_commit", ""))
+        assert head, f"{receipt.name} records no run commit"
+        commits.add(contract.resolve_commit(ROOT, head))
+    assert len(commits) >= 1
+    for commit in sorted(commits):
+        for relpath in sorted(POST_RUN_EDITABLE):
+            assert _entry_accepts(legacy[relpath], contract.git_show(ROOT, commit, relpath)), f"{relpath} at run commit {commit}"
 
 
 def tmp_cache_absent() -> Path:
@@ -582,8 +664,19 @@ def test_build_refuses_to_overwrite(tmp_path: Path) -> None:
 
 
 @pytest.mark.artifact
-def test_quick_check_and_cli(real_design: contract.Design, capsys: pytest.CaptureFixture[str]) -> None:
+def test_quick_check_and_cli(
+    real_design: contract.Design, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # ``check --quick`` compares the live tree with every pin; the two post-run-editable tools are verified against
+    # their real pins in git history instead (test_post_run_editable_tools_match_the_pins_in_history).
+    original = contract.verify_inputs
+
+    def verify_inputs(design: contract.Design, *args: Any, **kwargs: Any) -> list[str]:
+        return original(_live_design_for_post_run_check(design), *args, **kwargs)
+
+    monkeypatch.setattr(contract, "verify_inputs", verify_inputs)
     freeze.check(ROOT / contract.DESIGN_RELPATH, quick=True)
+    monkeypatch.undo()
     assert freeze.main(["hash"]) == 0
     assert capsys.readouterr().out.strip() == real_design.sha256
     assert freeze.main(["verify", "--package", "native", "--design-sha256", "0" * 64, "--entry-point", "src/round3_contract.py"]) == 1
