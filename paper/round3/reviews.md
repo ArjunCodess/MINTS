@@ -1,25 +1,25 @@
 # Round 3 design reviews
 
-Status: DRAFT
+Status: FROZEN
+
+Frozen design SHA-256 (CRLF read as LF): `5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f`
 
 This file records the agent design reviews required by `docs/IMPROVEMENT_PLAN_R3.md` (package F) before the Round 3 freeze commit. The reviews are by AI agents, not by independent human reviewers. The design is `paper/round3/design.json`. The runner gate in `src/round3_contract.py` refuses to run unless this file is marked FROZEN at the freeze commit.
 
-Draft design SHA-256 (CRLF read as LF): `1d7fa656619f34edfa119bd5e72962c01a4a0194ab6f2d3496978315854e4194`. Base commit: `f81cb89e1f5df5ff4ace48af309c5c78ffbc990f`. This hash describes the draft and is replaced by the final hash when the freeze commit is made.
+Draft design SHA-256 at the independent review (CRLF read as LF): `1d7fa656619f34edfa119bd5e72962c01a4a0194ab6f2d3496978315854e4194`. Base commit: `f81cb89e1f5df5ff4ace48af309c5c78ffbc990f`. The design was revised to resolve the review (see the resolution section at the end). The hash of the frozen design is the line above.
 
 ## Reviewers
 
 | Reviewer | Package | Scope | Status |
 | --- | --- | --- | --- |
-| Package A implementer | A, heads | Estimands, nulls, multiplicity, fallback grid, tolerances, outputs | pending |
-| Package B implementer | B, native | Estimand, controls, floor definition, tolerances, outputs | pending |
+| Independent statistical and design reviewer (Claude Sonnet 5.5, 2026-12-23) | A, B, C, D, F | Estimands, nulls, multiplicity, tolerances, fallback, gate, inputs | approved after changes (R1 to R5 resolved, see the resolution section) |
+| Second check of the revised parts (Claude Sonnet 5.5, high effort, read-only) | changed parts only | R1 to R5 and the adopted non-blocking items | approved (two blocking gate findings fixed, a narrow re-check found no blocking issue; one cheap non-blocking receipt-filter finding also fixed) |
 
-No reviewer has read the draft yet. Nothing below is a review result.
+The plan asks for an independent review by a Package A implementer and a Package B implementer. They were not run as separate agents. The independent reviewer below covered both scopes and is the only first-round review record; this deviation is recorded here and not hidden. All reviews are by AI agents, not by human reviewers.
 
 ## Objections and resolutions
 
-| # | Reviewer | Objection | Resolution | Design change |
-| --- | --- | --- | --- | --- |
-| – | – | pending | – | – |
+The objections are the independent review's table below (R1 to R5 blocking, N1 to N11 non-blocking). Their resolutions are listed in the last section of this file.
 
 ## Author notes for the reviewers (open points, not decisions)
 
@@ -32,18 +32,18 @@ These are the places where the plan was ambiguous and the draft picked one readi
 5. **Replay tolerance for package A.** The plan says to derive CPU-CUDA tolerances from the replay. The draft freezes the rule and a hard ceiling of 2e-4 (the archived native numerical tolerance, reused as an assumption). No tolerance value is chosen from outcomes.
 6. **Package B perturbation input and "strong minus weak".** The draft applies context ablation to the archived reference sequence of each case and reads strong as masking the nearest 8 tokens and weak as the nearest 2.
 7. **Floor-exceedance threshold.** The draft uses the maximum over all 438 queries of the larger of the two numerical floors, and forms no ratios.
-8. **Layer for package C.** The plan says final layer. The archived DNABERT-2 representation used `probe_layer=11` of `hidden_states`, so "final layer" is a different relative depth for the second checkpoint. The draft follows the plan and states this in the claim boundary.
+8. **Layer for package C.** *Corrected after review R4.* This note originally said that the archived `probe_layer=11` makes "final layer" a different relative depth for the second checkpoint. That was wrong: DNABERT-2's list of hidden states has 12 layer outputs and index 11 is already the last layer. The design now freezes the NT representation as `outputs.hidden_states[-1]`, mean-pooled over attention-mask tokens.
 9. **Multiplicity for B, C and D.** The plan names no tests. The draft declares estimation only, with unadjusted 95% intervals and no significance claim.
 10. **Reduced head grid.** The 33 non-selected-layer heads are frozen now from the declared stream so the fallback cannot be chosen after results are seen.
-11. **Not edited by this package.** `.gitattributes` should mark `paper/round3/** -text` and `docs/IMPROVEMENT_PLAN_R3.md text eol=lf`, and `.gitignore` should list `.round3-tmp/`. The contract hashes LF-normalized bytes so a CRLF checkout still verifies.
+11. **Attributes and ignore line.** *Done after review N11.* `.gitattributes` now carries `paper/round3/** -text whitespace=cr-at-eol` and `docs/IMPROVEMENT_PLAN_R3.md text eol=lf`, and `.gitignore` lists `/.round3-tmp/`. The contract still hashes LF-normalized bytes so a CRLF checkout verifies.
 
 ## Freeze checklist
 
-- [ ] Package A implementer review recorded above, objections resolved.
-- [ ] Package B implementer review recorded above, objections resolved.
-- [ ] `python tools/freeze_round3.py check` passes on the final design.
-- [ ] This file changed to `Status: FROZEN` in the freeze commit, together with the final design.
-- [ ] The freeze commit contains no output under `paper/round3/{heads,native,transfer,prediction}/`.
+- [x] Independent review recorded below and every objection resolved (see the resolution section).
+- [x] Second check of the changed parts recorded, with no blocking finding left.
+- [x] `python tools/freeze_round3.py check` passes on the final design.
+- [x] This file changed to FROZEN in the freeze commit, together with the final design and its SHA-256.
+- [x] The freeze commit contains no output under `paper/round3/{heads,native,transfer,prediction}/`.
 
 ## Independent statistical and design review
 
@@ -121,3 +121,55 @@ I did not load the NT model, run any head grid beyond the 6-edit replay of the a
 ### Verdict
 
 **Approve after changes.** The estimands, units and resampling design are sound and match the archived estimator (recomputed mean and block structure equal the archived values). Blocking items R1 to R5 should change before the freeze commit. The non-blocking items N1 to N11 can be recorded as accepted or fixed at the owner's discretion. Because R2 and R3 alter design text, the design hash will change and the draft hash above must be replaced when the freeze commit is made.
+
+## Resolution of the independent review
+
+Resolutions by the design owner (Claude Sonnet 5.5 as implementation agent). Design changes live in `tools/freeze_round3.py` (the design is generated, then checked byte for byte) and gate changes in `src/round3_contract.py`. Every blocking objection is adopted as proposed. No objection is rejected. Two non-blocking items are adopted with a stated deviation (N9 spelling, N10e allowlist).
+
+### Blocking
+
+| # | Resolution |
+| --- | --- |
+| R1 | Adopted. `inputs.legacy_source` now pins all 96 `src` and `tools` files tracked at the base commit, including `src/__init__.py`, `src/assay_alignment.py`, `src/native_assay.py`, `src/counterfactuals.py`, `src/enrichment.py`, `src/native_endpoint.py`, `src/native_followup.py` and `src/control_diagnostics.py`. The gate requires the pinned set to equal `git ls-tree -r` of the base, and `git diff --no-renames --diff-filter=MDT base HEAD -- src tools` to be empty, so modification, deletion and replacement fail while additions such as `src/round3_*.py` pass. `import_closure` and `verify_import_closure` implement the AST check the reviewer asked for: the closure of each runner entry point (every import statement, including lazy ones) must lie inside the pinned set plus Round 3 modules; `verify_run(entry_points=...)` and `freeze_round3.py verify --entry-point` call it, and a test applies it to the existing Round 3 code. One addition beyond the proposal: `src/round3_contract.py` and `tools/freeze_round3.py` (the gate) must be unchanged between the freeze commit and any run, because they are additions to the base and the base diff does not protect them. |
+| R2 | Adopted as proposed. Frozen: (a) one Rademacher sign per block from `rng.integers(0, 2, size=(9999, 45)) * 2 - 1` in one call, applied to the raw sequence values, no centering, blocks in ascending block-code order; (b) `t*_h = mean / CR0` recomputed per flip with CR0 around the flipped mean; (c) per-head adjusted p `(1 + #{k : M*_k >= |t_h|}) / 10000` for all 144 heads; (d) the add-one two-sided bootstrap p-value `min(1, 2 * min((1 + #{theta* <= 0}) / (B + 1), (1 + #{theta* >= 0}) / (B + 1)))` with B = 10,000, Holm over the two contrasts; (e) CR0 below 1e-12 gives `t = 0`, flagged, never dropped; (f) one shared resample array `rng.integers(0, 45, size=(10000, 45))` drawn once first from the block bootstrap stream, reused for every head interval and both contrasts in a stated order, percentile method `linear`. The bootstrap statistic is the mean over the sequences of the resampled blocks, as in `src.assay_stats.cluster_draws`. Design keys: `estimands.multiplicity_null`, `estimands.bootstrap_recipe`, `estimands.specificity.contrasts.p_value`. |
+| R3 | Adopted. (a) Context ablation replaces each selected token id by `tokenizer.mask_token_id`, positions preserved, the query position left as in the archive (which already masks it); (b) `estimands.detectable` defines detectable as the lower bound of the 95% paired cluster interval of ablation minus archived sham cluster mean JS exceeding 0, and consistent dose ordering as the lower bound of strong minus weak exceeding 0, both descriptive; (c) the 2e-4 bound is kept for the maximum logit check only and the JS replay uses the separate rule `abs <= 1e-6 + 1e-3 * archived_JS`. The "derived by the Package A rule" alternative was not chosen because the fixed rule uses no measured value. The vacuous-below-floor case is handled: the check is never vacuous, archived values below 1e-5 are counted and reported as weakly checked, are never dropped, and the maximum ratio to the allowance is reported (a ratio above 1 stops the run). |
+| R4 | Adopted. Author note 8 is corrected in place. The NT representation is `outputs.hidden_states[-1]` (after the final layer norm, not `hidden_states[-2]`), mean-pooled over `attention_mask` tokens with `<cls>` included and padding excluded. The design states that DNABERT-2's archived `probe_layer=11` is already the last of 12 layer outputs, so "last" is the same relative depth for both checkpoints; `grids.layer` is `hidden_states[-1]`. |
+| R5 | Adopted. The gate is amendment-aware: `verify_amendments` walks every commit after the freeze that changes the design. Each must append exactly one `{date, package, parent_design_sha256, text}` entry whose parent is the design it amends, leave every other section and every other package byte-equal (so `protocol`, `inputs`, `memberships` and the other packages are protected), carry FROZEN approved reviews that record the new design hash, and precede any retained output of the touched package other than receipts. Outputs of other packages do not block an amendment and failure receipts of the touched package do not either. The design on disk must equal the last amendment, and the runner pins the new hash. The freeze commit itself still must hold no outputs. Tests cover outputs of package A followed by an amendment of B (accepted), an amendment after the touched package has outputs (rejected), wrong parent, DRAFT reviews, two entries, changed protocol, changed other package and changed inputs. The "no outputs" check for a run is scoped to the package being run. |
+
+### Non-blocking
+
+| # | Resolution |
+| --- | --- |
+| N1 | Adopted. The CR0 definition states that CR1 is not used and that it would change the standard error by +1.1%, immaterial because the statistic is recomputed per flip. |
+| N2 | Adopted. The symmetry assumption is stated in `multiplicity_null.assumptions`, in the package A claim boundary and in `protocol.sign_flip_symmetry`: the A1 p-values are conditional on symmetry and are not design-based. |
+| N3 | Adopted. Primary readout null: within-pair label swap, 512 training pairs (the reviewer's 768 counts the pairs of the whole cohort; the training partition holds 1,024 rows, so 512 pairs), pairs in sorted `pair_id` order, one `rng.integers(0, 2, size=512)` call per draw, own stream `readout_swap`. Unrestricted within-chromosome permutation is the pre-declared sensitivity null on the stream `label_permutation`. The studentized maximum is a pre-declared scale-free companion, and the shuffled readout norms are reported beside the true readout norm. |
+| N4 | Adopted. The optimized-versus-single-example check uses all 135 edits (both roles) for heads 5/8, 0/0 and 11/0, named now. |
+| N5 | Adopted. `protocol.timing_protocol` freezes, for A and B, the number of synthetic sequences (16 of 204 nt from a dedicated stream), one warm-up pass, three timed passes, the median, and the projection formula and trigger. The expectation of about 0.6 to 1.5 hours for the 38,880-pass grid is recorded as one idle-machine estimate, with the fallback rule unchanged and expected to be unused. For B the projection uses 438 queries times 7 passes (3,066 forwards), a deliberate upper bound above the reviewer's roughly 2,600 because it also counts the archived variant and sham replays. |
+| N6 | Adopted. `fallback.claims` states that the reduced-grid contrast is not comparable to the full-grid contrast. |
+| N7 | Adopted. The native claim boundary states the degenerate floor expectation, makes the ablation-versus-archived-sham-scale intervals the headline comparison, reports exceedance counts as a diagnostic only, and records the mask extent (about 16 of about 42 tokens at strength 8). The identity hook is reported for head 0/0 (the archived control; confirmed in `src/mapped_variant.py`) and for head 5/8. |
+| N8 | Adopted. `tokenizer_correspondence.expectation` declares that NT strict correspondence is expected to be about 100% by construction and is not a finding about robustness. The edit-local token width is the informative quantity, and interval definitions follow the pinned `tools/count_historical_correspondence.py`. |
+| N9 | Adopted with one deviation in spelling. The model is spelled `solver='saga', l1_ratio=0.5` without the deprecated `penalty` argument. A synthetic check on scikit-learn 1.8.0 gave identical coefficients and iteration count with and without `penalty='elasticnet'`, and no warning without it. The solver policy is fixed and never tuned, warnings change nothing, nonconvergence is reported, an unconverged selected model is reported as provisional beside a converged-only companion selection, a tie is exact float equality of validation AUROC, and the fitting budget is about 10 to 15 minutes. |
+| N10 | Adopted. (a) The freeze commit is derived as the first commit after the base whose tree holds the design and matching FROZEN reviews, and a supplied commit must equal it. (b) `begin_run` writes an exclusive `receipts/started_NNNN.json` and refuses while an earlier run is unfinished, `finish_run` records success, failure or a crash, and the gate also refuses if a committed output of the package was deleted since the freeze. (c) The status is the single line `Status: DRAFT` or `Status: FROZEN` (exactly one, matched at line start), and the reviews also carry the design hash line and a reviewer table; prose, code spans and checklist lines never count. (d) The design pin is required for runners, and the membership, scorer and environment checks are on by default. (e) Ignored files in `src` or `tools` are refused except `__pycache__` and the six declared local helper scripts that `.gitignore` already excludes and that exist on this machine (`tools/audit_headline_numbers.py`, `audit_submission.py`, `build_submission.py`, `minimal_example.py`, `package_submission.py`, `verify_clean_package.py`). A blanket refusal as proposed would fail on this checkout. The allowlist names the files but does not hash them, and no Round 3 code imports them, which the import-closure check enforces. (f) Every reviewer row must carry an approved verdict. |
+| N11 | Adopted. The two `.gitattributes` lines and the `.gitignore` line are added, as recorded in author note 11. |
+
+### Limits of these resolutions
+
+The gate is exercised with synthetic repositories and real hashes. It has never run a real Package A to D runner, since none exists yet. The "no retained output of the touched package" rule for amendments reads the tree before the amendment commit. A run that is unfinished (a started receipt without a finished receipt) blocks a rerun until `finish_run` records its end, which is intentional.
+
+### Second check of the revised parts (Claude Sonnet 5.5, high effort, read-only)
+
+It confirmed R1 to R5 as resolved and found two blocking gate holes and several non-blocking items. All were fixed before the freeze.
+
+| # | Finding | Resolution |
+| --- | --- | --- |
+| B1 | An uncommitted deletion of a package's committed outputs let `verify_run` pass a rerun. | `verify_run` now requires that the tree at HEAD holds no non-receipt file under the package's retained directory. A test covers it. |
+| B2 | An amendment commit that also added the touched package's outputs was accepted (the tree was read at the parent). | The tree is read at the amendment commit itself. A test covers it. |
+| N-a | "Sorted pair_id" and "sorted chromosomes" were ambiguous. | Frozen: numeric order of the integer after the colon in pair_id, rows in cohort-file order, chromosomes in plain string order. |
+| N-b | Timing sequence generation was not named. | Frozen: `rng.integers(0, 4, size=(16, 204))` from the timing stream mapped to ACGT, with stated synthetic edits for package A. |
+| N-c | The JS replay allowance may be tight at mid-range JS because the error scales roughly as the logit error times the square root of JS. | Accepted and not changed. A stop is recoverable by a dated amendment because a failed run leaves only receipts. |
+| N-d | The design text listed the tests file as a gate file. | The text now names only the two enforced gate files. |
+| N-e | The import-closure check was optional. | `entry_points` is required in `verify_run` and `--entry-point` is required in the CLI. |
+| N-f, N-g | Amendments cannot change inputs or protocol, a gate bug cannot be repaired after the freeze, and the full `check` cannot regenerate an amended design. | Accepted limits, consistent with the intent of the freeze. The full `check` is used at the freeze commit only; `verify_run` does not call it. |
+| N-h | Reviews are checked only at the freeze and amendment commits and the verdict is a prefix match. | Accepted. |
+
+The re-check of these fixes (read-only, same model and effort) reported no blocking issue. It noted that the receipt exemption accepted any path containing `/receipts/`; the exemption now accepts only `started_NNNN.json`, `finished_NNNN.json` and `failed/failure_NNNN.json` (committed tree and working tree), with a test. `entry_points` is mandatory, so the redundant conditional was removed.

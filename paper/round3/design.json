@@ -228,31 +228,119 @@
       }
     },
     "hash_policy": "sha256 over raw bytes; sha256_lf (text files) over bytes with CRLF read as LF and accepted on checkouts that convert line endings. Models live in the local Hugging Face cache and are found through HF_HUB_CACHE, HF_HOME or ~/.cache/huggingface/hub.",
+    "ignored_local_tools": [
+      "tools/audit_headline_numbers.py",
+      "tools/audit_submission.py",
+      "tools/build_submission.py",
+      "tools/minimal_example.py",
+      "tools/package_submission.py",
+      "tools/verify_clean_package.py"
+    ],
     "legacy_source": {
+      "src/__init__.py": {
+        "bytes": 332,
+        "sha256": "b302666b2ac4e447fde4029c6c5f9a57ce3a11bd85a6ad2fdcd70d853977b974",
+        "sha256_lf": "b302666b2ac4e447fde4029c6c5f9a57ce3a11bd85a6ad2fdcd70d853977b974"
+      },
       "src/activations.py": {
         "bytes": 8766,
         "sha256": "39464cd9b2b85f6ce18f3d1a6edfb5ebd40ba68ff8754378a3c8fe9643e2cf31",
         "sha256_lf": "39464cd9b2b85f6ce18f3d1a6edfb5ebd40ba68ff8754378a3c8fe9643e2cf31"
+      },
+      "src/adastra_candidates.py": {
+        "bytes": 6688,
+        "sha256": "4fd2b92d4938e6d74a4a032cda659ddcddd9312dfdaa07c88c000157a2f4144e",
+        "sha256_lf": "4fd2b92d4938e6d74a4a032cda659ddcddd9312dfdaa07c88c000157a2f4144e"
+      },
+      "src/assay_alignment.py": {
+        "bytes": 5489,
+        "sha256": "cc193663f2f40a37173c113ced0f4d5e56c4d26f5c55c933df2edfffe89cce5e",
+        "sha256_lf": "cc193663f2f40a37173c113ced0f4d5e56c4d26f5c55c933df2edfffe89cce5e"
+      },
+      "src/assay_calibration.py": {
+        "bytes": 9404,
+        "sha256": "3b105d1cab2fb5a1d2bb3caaf5123b3a80ee4de09a42d839b8217e95f03542b7",
+        "sha256_lf": "3b105d1cab2fb5a1d2bb3caaf5123b3a80ee4de09a42d839b8217e95f03542b7"
       },
       "src/assay_stats.py": {
         "bytes": 8588,
         "sha256": "fafa7b4e78fdabf1fd26b46fe2152089468146467bd5f1a0177fd3b9240f2979",
         "sha256_lf": "fafa7b4e78fdabf1fd26b46fe2152089468146467bd5f1a0177fd3b9240f2979"
       },
+      "src/benchmark_cli.py": {
+        "bytes": 9057,
+        "sha256": "81a8e36646cfdb352b2f6edf0c170dcc2f2004875aa96d570da11d9acc7a6ea1",
+        "sha256_lf": "81a8e36646cfdb352b2f6edf0c170dcc2f2004875aa96d570da11d9acc7a6ea1"
+      },
+      "src/circuits.py": {
+        "bytes": 14742,
+        "sha256": "518c6c3d09e09df13f929dc805d1a530728b99d560534f3f2a1a0d1b91ae117e",
+        "sha256_lf": "518c6c3d09e09df13f929dc805d1a530728b99d560534f3f2a1a0d1b91ae117e"
+      },
+      "src/cli.py": {
+        "bytes": 8986,
+        "sha256": "ab383083b8dc28fd5b44ec8d95252cbda1ab2a2fa3af86d16f4f7f9618971bf9",
+        "sha256_lf": "ab383083b8dc28fd5b44ec8d95252cbda1ab2a2fa3af86d16f4f7f9618971bf9"
+      },
       "src/config.py": {
         "bytes": 5381,
         "sha256": "59515a9a8be06fe617b065a449788861196894d7fb2a4474009185167a6d2afb",
         "sha256_lf": "59515a9a8be06fe617b065a449788861196894d7fb2a4474009185167a6d2afb"
+      },
+      "src/control_diagnostics.py": {
+        "bytes": 4979,
+        "sha256": "5ffdbb4e6b0251f1b3d96c8f0002a753238515e423b44b2b83f2afcf1a8a612b",
+        "sha256_lf": "5ffdbb4e6b0251f1b3d96c8f0002a753238515e423b44b2b83f2afcf1a8a612b"
       },
       "src/controlled_edits.py": {
         "bytes": 8297,
         "sha256": "a3d91083a3e7e5a664a61de2ab4924a1f473771d6d6d2741ae7cdc39741a6282",
         "sha256_lf": "a3d91083a3e7e5a664a61de2ab4924a1f473771d6d6d2741ae7cdc39741a6282"
       },
+      "src/counterfactuals.py": {
+        "bytes": 9312,
+        "sha256": "3b55cf763f0296ccfdd8ef4ee040fcd14023f6b7f9143e991ad10a80703a272f",
+        "sha256_lf": "3b55cf763f0296ccfdd8ef4ee040fcd14023f6b7f9143e991ad10a80703a272f"
+      },
+      "src/cross_model.py": {
+        "bytes": 10602,
+        "sha256": "fd261bc7765eee9353f0c1890f1ba8465707f3586538e45edaff0055e4282a51",
+        "sha256_lf": "fd261bc7765eee9353f0c1890f1ba8465707f3586538e45edaff0055e4282a51"
+      },
+      "src/ctcf.py": {
+        "bytes": 5568,
+        "sha256": "59dc7a7af064dbc1b0029bced27ac4c3945b907df797643ef5835db26ce17955",
+        "sha256_lf": "59dc7a7af064dbc1b0029bced27ac4c3945b907df797643ef5835db26ce17955"
+      },
+      "src/ctcf_controls.py": {
+        "bytes": 8505,
+        "sha256": "55dce313755d788812150718e6e0b6dbbee3e1f74667f5c89a6ca5d486ba4418",
+        "sha256_lf": "55dce313755d788812150718e6e0b6dbbee3e1f74667f5c89a6ca5d486ba4418"
+      },
       "src/data_ingestion.py": {
         "bytes": 11146,
         "sha256": "f55ee58b37c65f11962aa7e7ddd991775f6d12ceaf3861c31bd403fea4237378",
         "sha256_lf": "f55ee58b37c65f11962aa7e7ddd991775f6d12ceaf3861c31bd403fea4237378"
+      },
+      "src/distributed_features.py": {
+        "bytes": 20168,
+        "sha256": "278f4ada65684fbaef9967ac250f531171c02b0f733b6dc78754406516915c12",
+        "sha256_lf": "278f4ada65684fbaef9967ac250f531171c02b0f733b6dc78754406516915c12"
+      },
+      "src/enrichment.py": {
+        "bytes": 11114,
+        "sha256": "380593eda4179f32247884c0b67e31776a6c121aee313b02cdc0aba60bfd6c05",
+        "sha256_lf": "380593eda4179f32247884c0b67e31776a6c121aee313b02cdc0aba60bfd6c05"
+      },
+      "src/hardened_diagnostics.py": {
+        "bytes": 4098,
+        "sha256": "2c5b4d5aa9455af8218595b3e8ba52bd49f104064721df1f8b27a6f09c36d621",
+        "sha256_lf": "2c5b4d5aa9455af8218595b3e8ba52bd49f104064721df1f8b27a6f09c36d621"
+      },
+      "src/hardened_genomic.py": {
+        "bytes": 9626,
+        "sha256": "96ff8d5598d1240537af2c9595f559c98f376be708f274a44ba89c6cc5f571e4",
+        "sha256_lf": "96ff8d5598d1240537af2c9595f559c98f376be708f274a44ba89c6cc5f571e4"
       },
       "src/incremental_prediction.py": {
         "bytes": 8387,
@@ -274,10 +362,20 @@
         "sha256": "fa6dba6729560c4fb441e9205ee49d51d5e2fe6ee94b1de6072fd30e20292ef0",
         "sha256_lf": "fa6dba6729560c4fb441e9205ee49d51d5e2fe6ee94b1de6072fd30e20292ef0"
       },
+      "src/mapped_robustness.py": {
+        "bytes": 8997,
+        "sha256": "38ae248dbf3f4d7ab4ef6e9deef3027a9c8d70b3c6216266b34e923963f42fe4",
+        "sha256_lf": "38ae248dbf3f4d7ab4ef6e9deef3027a9c8d70b3c6216266b34e923963f42fe4"
+      },
       "src/mapped_variant.py": {
         "bytes": 7294,
         "sha256": "b4e2f1b70c715571f711b16edb90f1ef465e956a89902d1154773a3c54b28108",
         "sha256_lf": "b4e2f1b70c715571f711b16edb90f1ef465e956a89902d1154773a3c54b28108"
+      },
+      "src/mechanistic_proofs.py": {
+        "bytes": 9290,
+        "sha256": "11c2db2c006f05376cc4b3cf484262450dc83b9fc1cdeef0e3b51ea59f09d5ca",
+        "sha256_lf": "11c2db2c006f05376cc4b3cf484262450dc83b9fc1cdeef0e3b51ea59f09d5ca"
       },
       "src/modeling.py": {
         "bytes": 18839,
@@ -289,6 +387,26 @@
         "sha256": "e6f265a22d434d59448220c47d9593ce714b673b8376ba191ec18bc0697e905c",
         "sha256_lf": "e6f265a22d434d59448220c47d9593ce714b673b8376ba191ec18bc0697e905c"
       },
+      "src/native_alleles.py": {
+        "bytes": 2809,
+        "sha256": "53631c34bb46d1a060372efd9669c74226fb8d23c4fe861f7999b61a28ac6a42",
+        "sha256_lf": "53631c34bb46d1a060372efd9669c74226fb8d23c4fe861f7999b61a28ac6a42"
+      },
+      "src/native_assay.py": {
+        "bytes": 3954,
+        "sha256": "6ce826f44e70765c8527c1f2d0337c928c7eb5b088ace0db781c9e1b9e3b1a4c",
+        "sha256_lf": "6ce826f44e70765c8527c1f2d0337c928c7eb5b088ace0db781c9e1b9e3b1a4c"
+      },
+      "src/native_endpoint.py": {
+        "bytes": 10608,
+        "sha256": "3bbae34a71f4731a249f809363f3ff178c961e7d42db0e0a252ea68171b32255",
+        "sha256_lf": "3bbae34a71f4731a249f809363f3ff178c961e7d42db0e0a252ea68171b32255"
+      },
+      "src/native_followup.py": {
+        "bytes": 11341,
+        "sha256": "4fe9a51b851dd009044c92b0f8bdc868ad7c966a5e6fa5d00ce245caa2769fb9",
+        "sha256_lf": "4fe9a51b851dd009044c92b0f8bdc868ad7c966a5e6fa5d00ce245caa2769fb9"
+      },
       "src/patching.py": {
         "bytes": 41632,
         "sha256": "3cf9c23adab8ae4ebb6a3ba62c610baee6a957a0b9974688b063e9e1178dc79d",
@@ -299,10 +417,55 @@
         "sha256": "47f8b6becc207feacaecbbe6eeb4509f89c74b9c364837afbef50193c6f12e8a",
         "sha256_lf": "47f8b6becc207feacaecbbe6eeb4509f89c74b9c364837afbef50193c6f12e8a"
       },
+      "src/provenance.py": {
+        "bytes": 6859,
+        "sha256": "2f9d18d820e045426d135649458f548ea1838edfca9d7e15d88a649d681e7976",
+        "sha256_lf": "2f9d18d820e045426d135649458f548ea1838edfca9d7e15d88a649d681e7976"
+      },
+      "src/qk_alignment.py": {
+        "bytes": 29360,
+        "sha256": "d564bfceabda46f7665c51cff567482359345d68729e56c1acdf5cdae71f344c",
+        "sha256_lf": "d564bfceabda46f7665c51cff567482359345d68729e56c1acdf5cdae71f344c"
+      },
       "src/query_correspondence.py": {
         "bytes": 6138,
         "sha256": "ec99ec0a96b86889fa6bebe0056a9dcc9db1963a24f832ee26a73386bec0da1f",
         "sha256_lf": "ec99ec0a96b86889fa6bebe0056a9dcc9db1963a24f832ee26a73386bec0da1f"
+      },
+      "src/reproduce.py": {
+        "bytes": 26963,
+        "sha256": "5ff4363d57d5c0740170543dafa13b2001ab20c1a674790284dd6467d06f523e",
+        "sha256_lf": "5ff4363d57d5c0740170543dafa13b2001ab20c1a674790284dd6467d06f523e"
+      },
+      "src/reviewer_diagnostics.py": {
+        "bytes": 29705,
+        "sha256": "8662fa350bb79826efb978dbe6972ba50ed576145615a47f50fe461db10b13a5",
+        "sha256_lf": "8662fa350bb79826efb978dbe6972ba50ed576145615a47f50fe461db10b13a5"
+      },
+      "src/round2_benchmark.py": {
+        "bytes": 20518,
+        "sha256": "56743339974af880812376bf8c6d87e4cbb4262ede566703dcde5561185c931f",
+        "sha256_lf": "56743339974af880812376bf8c6d87e4cbb4262ede566703dcde5561185c931f"
+      },
+      "src/round2_support.py": {
+        "bytes": 10937,
+        "sha256": "4346cc092f1379fc38f7b23c81786170dc143e6b3c04b0e63f7619cf6ca10112",
+        "sha256_lf": "4346cc092f1379fc38f7b23c81786170dc143e6b3c04b0e63f7619cf6ca10112"
+      },
+      "src/selection_bounds.py": {
+        "bytes": 3676,
+        "sha256": "9af8958ffe33e7d5bb023b8ee858f12e7ec484575f5c0877409607a5fb4598be",
+        "sha256_lf": "9af8958ffe33e7d5bb023b8ee858f12e7ec484575f5c0877409607a5fb4598be"
+      },
+      "src/task_performance.py": {
+        "bytes": 8807,
+        "sha256": "6f1cdc6ee1fec2dce1d227c7aa49d1a376821f811da5dfc8dc713709ac8b7a10",
+        "sha256_lf": "6f1cdc6ee1fec2dce1d227c7aa49d1a376821f811da5dfc8dc713709ac8b7a10"
+      },
+      "src/threshold_sensitivity.py": {
+        "bytes": 17422,
+        "sha256": "52909ce6a79cdade354bcbb86fedad97cf30e34f90c3a3a0c1d4fd34fb0a9ca5",
+        "sha256_lf": "52909ce6a79cdade354bcbb86fedad97cf30e34f90c3a3a0c1d4fd34fb0a9ca5"
       },
       "src/utils.py": {
         "bytes": 2131,
@@ -314,17 +477,248 @@
         "sha256": "b22b9e285724a3c825a16d597262a2a0c52329fbced117fa9865be64ea9f5cee",
         "sha256_lf": "b22b9e285724a3c825a16d597262a2a0c52329fbced117fa9865be64ea9f5cee"
       },
+      "src/variant_audit.py": {
+        "bytes": 12674,
+        "sha256": "742e6b778f18023c7cee0fc66d927fa8be9751482a76f50eb83cab944a6150e3",
+        "sha256_lf": "742e6b778f18023c7cee0fc66d927fa8be9751482a76f50eb83cab944a6150e3"
+      },
+      "src/variant_protocol.py": {
+        "bytes": 6229,
+        "sha256": "47075fc31aa6e78341bc052092f666bcbe239742015cc7b798844e4f5f14158c",
+        "sha256_lf": "47075fc31aa6e78341bc052092f666bcbe239742015cc7b798844e4f5f14158c"
+      },
+      "src/variant_quality.py": {
+        "bytes": 2608,
+        "sha256": "93a77375ca05cf9af47029175344294a6946c14ae8256d718ba7959f527df557",
+        "sha256_lf": "93a77375ca05cf9af47029175344294a6946c14ae8256d718ba7959f527df557"
+      },
+      "src/variant_statistics.py": {
+        "bytes": 5270,
+        "sha256": "5b676bd3f53346f1ee8c501015f021504942cd60078e520306d9c82c39e0fd34",
+        "sha256_lf": "5b676bd3f53346f1ee8c501015f021504942cd60078e520306d9c82c39e0fd34"
+      },
+      "tools/audit_adastra_feasibility.py": {
+        "bytes": 7185,
+        "sha256": "d8514e7584e57799cb5c8690b7295692ea9fce4e9c12b658732d33d9903ae8e8",
+        "sha256_lf": "d8514e7584e57799cb5c8690b7295692ea9fce4e9c12b658732d33d9903ae8e8"
+      },
+      "tools/audit_biological_provenance.py": {
+        "bytes": 5292,
+        "sha256": "8a8bffa992579e42dfbb3209063398a79da254cf0fe82d20e1d8405d94b36003",
+        "sha256_lf": "8a8bffa992579e42dfbb3209063398a79da254cf0fe82d20e1d8405d94b36003"
+      },
+      "tools/audit_mapped_variant.py": {
+        "bytes": 14137,
+        "sha256": "775b8152b310e95eec320f522b57203230e8f10d705cd7334769fda38f33a29e",
+        "sha256_lf": "775b8152b310e95eec320f522b57203230e8f10d705cd7334769fda38f33a29e"
+      },
+      "tools/audit_variant_study.py": {
+        "bytes": 836,
+        "sha256": "5fed9df5887e32941caf3c6f3d2701eb75f592f0a9c3fe0c382b8f82c9561ccf",
+        "sha256_lf": "5fed9df5887e32941caf3c6f3d2701eb75f592f0a9c3fe0c382b8f82c9561ccf"
+      },
+      "tools/build_adastra_report.py": {
+        "bytes": 4767,
+        "sha256": "3fd5e13d2fe95a61048484883583e7fe8631d58b80b0f5adba6cb8825b8f7d0d",
+        "sha256_lf": "3fd5e13d2fe95a61048484883583e7fe8631d58b80b0f5adba6cb8825b8f7d0d"
+      },
+      "tools/build_hardened_artifacts.py": {
+        "bytes": 14100,
+        "sha256": "481a0046133f7a4ae36d8225eae13c5d6c9c7ec99e4b2c1a9d816a3b188caceb",
+        "sha256_lf": "481a0046133f7a4ae36d8225eae13c5d6c9c7ec99e4b2c1a9d816a3b188caceb"
+      },
+      "tools/build_mapped_report.py": {
+        "bytes": 23075,
+        "sha256": "a1b779a6e746221a7539e0b089ca51c85bb1b0f3ece98f71fd34af284536d6f6",
+        "sha256_lf": "a1b779a6e746221a7539e0b089ca51c85bb1b0f3ece98f71fd34af284536d6f6"
+      },
+      "tools/build_native_artifacts.py": {
+        "bytes": 3486,
+        "sha256": "4064fe919d83257e56d0b72a3f04f071bf1cf6760167f942675061d60d9770ae",
+        "sha256_lf": "4064fe919d83257e56d0b72a3f04f071bf1cf6760167f942675061d60d9770ae"
+      },
+      "tools/build_native_followup.py": {
+        "bytes": 9444,
+        "sha256": "0cc7a08b46b17bd3b6104366627f2dc96b30a2c97a9e11771a1e5b84f5beff0e",
+        "sha256_lf": "0cc7a08b46b17bd3b6104366627f2dc96b30a2c97a9e11771a1e5b84f5beff0e"
+      },
+      "tools/build_paper_artifacts.py": {
+        "bytes": 15802,
+        "sha256": "a65e0b1c1310253b20610f93b79e375f21077e08114da99322ab1b7541ca137f",
+        "sha256_lf": "a65e0b1c1310253b20610f93b79e375f21077e08114da99322ab1b7541ca137f"
+      },
+      "tools/build_round2.py": {
+        "bytes": 114044,
+        "sha256": "c4a0d475a856df4f193cee8ea72af30c0fb7c9a9d2ca97c28ee17ce39a8cd42b",
+        "sha256_lf": "c4a0d475a856df4f193cee8ea72af30c0fb7c9a9d2ca97c28ee17ce39a8cd42b"
+      },
+      "tools/build_sensitivity.py": {
+        "bytes": 33809,
+        "sha256": "2ca9412453d67cf25b661cfad81df9838b52acc924e345de8096280c9df160d5",
+        "sha256_lf": "2ca9412453d67cf25b661cfad81df9838b52acc924e345de8096280c9df160d5"
+      },
+      "tools/build_variant_artifacts.py": {
+        "bytes": 9281,
+        "sha256": "302104ab66dc138c73e00a7c91daa5214281a6e1269efe3aa8b92ea55ea8cbf2",
+        "sha256_lf": "302104ab66dc138c73e00a7c91daa5214281a6e1269efe3aa8b92ea55ea8cbf2"
+      },
+      "tools/build_venue_materials.py": {
+        "bytes": 16724,
+        "sha256": "508a519672d816fef2868b9dc3696e0ac94a4cb1885dc9133c503632dc64bef6",
+        "sha256_lf": "508a519672d816fef2868b9dc3696e0ac94a4cb1885dc9133c503632dc64bef6"
+      },
+      "tools/check_provenance_alternatives.py": {
+        "bytes": 2547,
+        "sha256": "e7a42b81807b85bb33e62ecf0ae403693179bfa99b9268235ef7494431b08265",
+        "sha256_lf": "e7a42b81807b85bb33e62ecf0ae403693179bfa99b9268235ef7494431b08265"
+      },
+      "tools/check_query_correspondence.py": {
+        "bytes": 5177,
+        "sha256": "f90b2858c4d5a322a956eb124be351a9db1001fa975c73b642e2e35d8ff2f369",
+        "sha256_lf": "f90b2858c4d5a322a956eb124be351a9db1001fa975c73b642e2e35d8ff2f369"
+      },
       "tools/count_historical_correspondence.py": {
         "bytes": 5584,
         "sha256": "01c2fb7afa74d9831262fc8f561ac9fc525577dd8a8ecf58c21bff46d4a0e733",
         "sha256_lf": "01c2fb7afa74d9831262fc8f561ac9fc525577dd8a8ecf58c21bff46d4a0e733"
       },
+      "tools/download_adastra.py": {
+        "bytes": 3216,
+        "sha256": "0614c5822b9fd89538b97f64f95399491e336e3d34718e89a14460d2c52c6443",
+        "sha256_lf": "0614c5822b9fd89538b97f64f95399491e336e3d34718e89a14460d2c52c6443"
+      },
+      "tools/download_variant_provenance.py": {
+        "bytes": 3249,
+        "sha256": "2e0a20549f2a56ab5d42bf095448c96c11186dac23687cb5131acc18386795a1",
+        "sha256_lf": "2e0a20549f2a56ab5d42bf095448c96c11186dac23687cb5131acc18386795a1"
+      },
+      "tools/extend_variant_provenance.py": {
+        "bytes": 5391,
+        "sha256": "e30a94870ead685c658f1f0ae1b81bdf1e8413b23e21a8fb7f4be73a457c1b21",
+        "sha256_lf": "e30a94870ead685c658f1f0ae1b81bdf1e8413b23e21a8fb7f4be73a457c1b21"
+      },
+      "tools/extract_ctcf_alleles.py": {
+        "bytes": 4870,
+        "sha256": "f55ebede4a9dfd5eb65243f32ee28986f513aa392ebec5d5c9ac5d6e635be1b9",
+        "sha256_lf": "f55ebede4a9dfd5eb65243f32ee28986f513aa392ebec5d5c9ac5d6e635be1b9"
+      },
+      "tools/preflight.py": {
+        "bytes": 3607,
+        "sha256": "678d2a5f8562f7937bfcb20dd48931a809d837d341484d33ff2ad5cf683e99c5",
+        "sha256_lf": "678d2a5f8562f7937bfcb20dd48931a809d837d341484d33ff2ad5cf683e99c5"
+      },
+      "tools/prepare_variant_study.py": {
+        "bytes": 6720,
+        "sha256": "52309fbb5c54d80436ba84f56ce1f375ce11398b852030502c96f8c6ef5b62f5",
+        "sha256_lf": "52309fbb5c54d80436ba84f56ce1f375ce11398b852030502c96f8c6ef5b62f5"
+      },
+      "tools/record_mapped_validation.py": {
+        "bytes": 3025,
+        "sha256": "ebadd3baaefeccd143708db562550be0556b7f7975d342114bcc6ed774f94cdf",
+        "sha256_lf": "ebadd3baaefeccd143708db562550be0556b7f7975d342114bcc6ed774f94cdf"
+      },
+      "tools/reproduce_cpu.py": {
+        "bytes": 4214,
+        "sha256": "7f70037dc366fa77f5cc0915254153e722c85ffde3a578396499ca6abd60d56e",
+        "sha256_lf": "7f70037dc366fa77f5cc0915254153e722c85ffde3a578396499ca6abd60d56e"
+      },
+      "tools/review_audit.py": {
+        "bytes": 8546,
+        "sha256": "74a77b9c065c5c28111ab5c855c9e7e897a2b5c7f13000f71923960030cb52f5",
+        "sha256_lf": "74a77b9c065c5c28111ab5c855c9e7e897a2b5c7f13000f71923960030cb52f5"
+      },
+      "tools/review_ctcf_controls.py": {
+        "bytes": 16739,
+        "sha256": "1baef73908c147817efcce495ec0022d68bf62c0608834761af8b8edae5d7bbf",
+        "sha256_lf": "1baef73908c147817efcce495ec0022d68bf62c0608834761af8b8edae5d7bbf"
+      },
+      "tools/review_full_pipeline.py": {
+        "bytes": 3699,
+        "sha256": "f988e619eebd40b9cd22f9413adae6d179e3e92b9d838dd79605677c80ea2e33",
+        "sha256_lf": "f988e619eebd40b9cd22f9413adae6d179e3e92b9d838dd79605677c80ea2e33"
+      },
+      "tools/review_manuscript_artifacts.py": {
+        "bytes": 26359,
+        "sha256": "aea8dd21d6159e01b1c86071c36dd7ac11bc7578474d696635fda91fc5c7c236",
+        "sha256_lf": "aea8dd21d6159e01b1c86071c36dd7ac11bc7578474d696635fda91fc5c7c236"
+      },
+      "tools/review_patching.py": {
+        "bytes": 2184,
+        "sha256": "0a184163b1d0f1bd9240656937a69a64286e57de5439d41803737fd4dbc946f8",
+        "sha256_lf": "0a184163b1d0f1bd9240656937a69a64286e57de5439d41803737fd4dbc946f8"
+      },
+      "tools/review_tables.py": {
+        "bytes": 6308,
+        "sha256": "fd675e61239227600ba933152a017d82272d0c92b3be0688cbda0d02f93c9446",
+        "sha256_lf": "fd675e61239227600ba933152a017d82272d0c92b3be0688cbda0d02f93c9446"
+      },
+      "tools/run_adastra_feasibility.py": {
+        "bytes": 8692,
+        "sha256": "76a5f3a14ea9eddd213bb07852032eeac4752bec3aab11538d7856b573a4b557",
+        "sha256_lf": "76a5f3a14ea9eddd213bb07852032eeac4752bec3aab11538d7856b573a4b557"
+      },
+      "tools/run_control_diagnostics.py": {
+        "bytes": 6387,
+        "sha256": "bb5cdfb4bf65401bac519150b1cb9d0cbafc041d00ebbb5751eeb40f30d5e3eb",
+        "sha256_lf": "bb5cdfb4bf65401bac519150b1cb9d0cbafc041d00ebbb5751eeb40f30d5e3eb"
+      },
       "tools/run_hardened_assay.py": {
         "bytes": 16094,
         "sha256": "98b09a7672044ec29f78345116ddbe7d60f6448c28d0696de709e9bc60bf81c8",
         "sha256_lf": "98b09a7672044ec29f78345116ddbe7d60f6448c28d0696de709e9bc60bf81c8"
+      },
+      "tools/run_mapped_variant.py": {
+        "bytes": 13964,
+        "sha256": "e395ff4c3b40216c71a4048266db203999438a9b264e15656feba00f30aaf430",
+        "sha256_lf": "e395ff4c3b40216c71a4048266db203999438a9b264e15656feba00f30aaf430"
+      },
+      "tools/run_native_endpoint.py": {
+        "bytes": 7877,
+        "sha256": "08b6f22e39c3479f7d3b8f7ab6c2bd4e00789d6251b1878e1142a8d795148bd8",
+        "sha256_lf": "08b6f22e39c3479f7d3b8f7ab6c2bd4e00789d6251b1878e1142a8d795148bd8"
+      },
+      "tools/run_native_followup.py": {
+        "bytes": 11367,
+        "sha256": "2281c8b4e23cfdda3bf3ed4a71d9859658f3afdfb0e40058ae33653b665ae288",
+        "sha256_lf": "2281c8b4e23cfdda3bf3ed4a71d9859658f3afdfb0e40058ae33653b665ae288"
+      },
+      "tools/run_variant_pilot.py": {
+        "bytes": 10476,
+        "sha256": "c24d85e3c079f8efe569cba0c0e579ae7e615ce98f21b5849b22de774ac04dc1",
+        "sha256_lf": "c24d85e3c079f8efe569cba0c0e579ae7e615ce98f21b5849b22de774ac04dc1"
+      },
+      "tools/supplement_control_diagnostics.py": {
+        "bytes": 3766,
+        "sha256": "579351102dc07686fcbe4d8266ad4ab06dbb04aa9ce4098ce785e67913238469",
+        "sha256_lf": "579351102dc07686fcbe4d8266ad4ab06dbb04aa9ce4098ce785e67913238469"
+      },
+      "tools/validate_clean_mapped.py": {
+        "bytes": 3200,
+        "sha256": "069cfb71f82d24f6f0f3aee854327744d3df93efe4395e08e8d4afdb7d6738ac",
+        "sha256_lf": "069cfb71f82d24f6f0f3aee854327744d3df93efe4395e08e8d4afdb7d6738ac"
+      },
+      "tools/validate_mapped_study.py": {
+        "bytes": 2323,
+        "sha256": "3fbfc69899a80304f988a911f751c182c20f04f181897c57b71a23f619c5662d",
+        "sha256_lf": "3fbfc69899a80304f988a911f751c182c20f04f181897c57b71a23f619c5662d"
+      },
+      "tools/verify_deposit.py": {
+        "bytes": 8358,
+        "sha256": "9454d99beffdcd0d9e98c0c844ca9771ec3d2f597029731d4f931b9d72966a0c",
+        "sha256_lf": "9454d99beffdcd0d9e98c0c844ca9771ec3d2f597029731d4f931b9d72966a0c"
+      },
+      "tools/verify_linux_reports.py": {
+        "bytes": 23491,
+        "sha256": "ae8305cddc58716c9c20ee55375de21577a6c32d2e21dd185efc5fc7cad8ed20",
+        "sha256_lf": "ae8305cddc58716c9c20ee55375de21577a6c32d2e21dd185efc5fc7cad8ed20"
+      },
+      "tools/verify_mapped_references.py": {
+        "bytes": 2058,
+        "sha256": "4eb6c77a2b49841c9681ae1b409fb500a35fa157d4af2dcf176bf60f81d4d6f7",
+        "sha256_lf": "4eb6c77a2b49841c9681ae1b409fb500a35fa157d4af2dcf176bf60f81d4d6f7"
       }
     },
+    "legacy_source_policy": "every src/*.py and tools/*.py tracked at base_sha is pinned (including src/__init__.py); the gate rejects any modification, deletion, type change or replacement of them after the base; additions such as src/round3_*.py are allowed",
     "models": {
       "dnabert2": {
         "cache_dir": "models--zhihan1996--DNABERT-2-117M",
@@ -597,8 +991,15 @@
         "reproducible nulls (same seed gives identical draws)",
         "tests for tied heads, swapped roles, duplicated edits, hook cleanup and synchronized resampling"
       ],
-      "claim_boundary": "Effects on a trained frozen readout of the archived confirmation edits. No biological randomization, no native pretrained binding causality, no new confirmation cohort. A newly discovered winner is never promoted to confirmation.",
+      "claim_boundary": "Effects on a trained frozen readout of the archived confirmation edits. No biological randomization, no native pretrained binding causality, no new confirmation cohort. A newly discovered winner is never promoted to confirmation. The sign-flip p-values are conditional on a symmetry assumption and are not design-based.",
       "estimands": {
+        "bootstrap_recipe": {
+          "draws": 10000,
+          "interval": "percentile interval at 2.5% and 97.5% with numpy.percentile method='linear' (the default)",
+          "order": "head intervals in layer-major head order, then the contrast vs_other_143, then vs_other_11_same_layer; no additional draws",
+          "resample_array": "drawn once, before any other draw of the block_bootstrap stream: idx = rng.integers(0, 45, size=(10000, 45)) with the 45 blocks indexed in ascending block-code order (the codes of src.intervention_study.intervention_clusters); the same array is reused for every head interval and both contrasts",
+          "statistic": "theta*_k = (sum over the 45 sampled blocks of the block sum of sequence values) / (sum of the sampled blocks' sequence counts), the mean over the sequences of the resampled blocks, as in src.assay_stats.cluster_draws"
+        },
         "head_effect": {
           "archive_identity": "For direction=denoise the archived absolute_effect column equals patched_score - corrupted_score exactly (checked over every archived denoise row); the archived endpoint name 'absolute' refers to the score scale, not an absolute value.",
           "definition": "For head (layer, head) and each confirmation edit: [patched_score - corrupted_score] of the motif edit minus the same quantity of its transition-matched sham edit, scheme=edit, direction=denoise, decision function of the frozen residual-only readout. Average the edits within each sequence (64 sequence values), then average the 64 sequence values.",
@@ -629,32 +1030,45 @@
           }
         },
         "multiplicity_null": {
-          "assumptions": "symmetry of block-level effects about zero under the zero-effect hypothesis; exchangeable blocks; dependence across heads preserved by the shared signs",
+          "adjusted_p": "reported for every head: p_adj,h = (1 + #{k : M*_k >= |t_h|}) / 10000, where t_h is that head's own observed statistic; the selected head is one row of the table",
+          "assumptions": "These p-values are conditional on the assumption that block-level motif-minus-sham effects are symmetric about zero under the zero-effect hypothesis, with exchangeable blocks; the shared signs preserve dependence across heads. They are not design-based: no randomization assigned motif and sham edits. The test is not a test that no head has any effect, and 64 sequences cannot establish symmetry.",
           "draws": 9999,
-          "procedure": "synchronized genomic-block sign flips: one Rademacher sign per block, shared by all 144 heads and applied to centered-at-zero sequence values; null distribution of max_h |t_h|; adjusted p = (1 + #{null >= observed}) / (1 + draws)",
-          "statistic": "t_h = mean of the 64 sequence values / cluster-robust standard error over genomic blocks (CR0: se^2 = sum_g (sum_{i in g} (y_i - ybar))^2 / n^2)",
+          "procedure": "synchronized genomic-block sign flips on the raw sequence values: signs = rng.integers(0, 2, size=(9999, 45)) * 2 - 1 drawn in one call from the sign_flip stream (a fresh generator, nothing drawn before), blocks in ascending block-code order, one sign per block shared by all 144 heads. For flip k every sequence value is multiplied by the sign of its block (no centering: the flip itself imposes the zero-effect null), t*_hk = mean(flipped y_h) / CR0(flipped y_h) is recomputed with CR0 taken around the flipped mean, and M*_k = max_h |t*_hk|.",
+          "statistic": "For head h let y_h be its 64 sequence values in the fixed sorted sequence order, ybar_h their mean and CR0_h = sqrt(sum_g (sum_{i in g} (y_hi - ybar_h))^2) / 64 over the 45 genomic blocks g. t_h = ybar_h / CR0_h. CR1 is not used: it would multiply the standard error by sqrt(45/44) (+1.1% on the archived head 5/8 values), which is immaterial because the same statistic is recomputed per flip. A head with CR0_h < 1e-12 gets t_h = 0, is flagged in the output and is never dropped.",
           "stream": "sign_flip"
         },
         "readout_dependence": {
           "permutations": 999,
-          "procedure": "permute training labels within chromosome preserving the class counts of every training chromosome; refit the original StandardScaler + LogisticRegression(C=0.01, class_weight=balanced, max_iter=3000, random_state=1729) at the frozen C without re-selection; project the cached pooled residual differences (patched minus corrupted, motif and sham) through each shuffled readout",
+          "primary_null": {
+            "name": "within-pair label swap",
+            "procedure": "the 512 archived training pairs (pair_id; each has one label-1 and one label-0 row on the same chromosome and partition) are taken in ascending numeric order of the integer after the colon in pair_id (train:0, train:1, ..., train:10), each pair holding its two rows in cohort-file order; each of the 999 draws is one call rng.integers(0, 2, size=512), and a pair whose draw is 1 has the two labels swapped. Class counts per chromosome and the matching are preserved exactly.",
+            "stream": "readout_swap"
+          },
+          "refit": "refit the original StandardScaler + LogisticRegression(C=0.01, class_weight=balanced, max_iter=3000, random_state=1729) at the frozen C without re-selection; project the cached pooled residual differences (patched minus corrupted, motif and sham) through each shuffled readout",
           "reported": [
             "convergence flag per fit",
+            "readout norm of every shuffled fit beside the true readout norm",
             "quantiles 0.5, 0.9, 0.95, 0.99, 1.0 of each shuffled distribution",
             "empirical tail fractions"
           ],
           "scope": "tests dependence on learned label structure only",
+          "sensitivity_null": {
+            "name": "unrestricted within-chromosome label permutation",
+            "procedure": "permute training labels within each training chromosome (chromosomes in plain Python string order, rows of a chromosome in cohort-file order, one rng.permutation of the label vector per chromosome per draw), preserving every chromosome's class counts but not the matched pairs; 999 draws; pre-declared sensitivity analysis, reported beside the primary null",
+            "stream": "label_permutation"
+          },
           "statistics": {
             "across_head_maximum": "max over the 144 heads of the signed head_effect under the shuffled readout",
             "secondary": "max over the 144 heads of |head_effect| is reported as a descriptive companion",
-            "selected_head": "head_effect of layer 5 / head 8 under the shuffled readout (signed)"
+            "selected_head": "head_effect of layer 5 / head 8 under the shuffled readout (signed)",
+            "studentized_maximum": "scale-free companion: max over the 144 heads of the signed t_h (CR0 studentized as above) under the shuffled readout"
           },
-          "stream": "label_permutation",
-          "tail_fraction": "(1 + #{shuffled >= observed}) / (1 + 999), one-sided upper tail"
+          "tail_fraction": "(1 + #{shuffled >= observed}) / (1 + 999), one-sided upper tail, for each null and each statistic"
         },
         "specificity": {
           "contrasts": {
-            "paired_interval": "block bootstrap of the paired per-sequence difference, same block resamples for the head and its reference",
+            "p_value": "two-sided add-one bootstrap p-value: with B = 10000 and theta*_k the paired contrast of resample k, p = min(1, 2 * min((1 + #{theta*_k <= 0}) / (B + 1), (1 + #{theta*_k >= 0}) / (B + 1))); Holm is applied to the two p-values (family A2)",
+            "paired_interval": "block bootstrap of the paired per-sequence difference (selected minus reference), using the same shared resample array as the head intervals",
             "vs_other_11_same_layer": "head_effect(selected) minus mean head_effect of the other 11 heads of layer 5",
             "vs_other_143": "head_effect(selected) minus mean head_effect of the other 143 heads"
           },
@@ -673,7 +1087,8 @@
       },
       "fallback": {
         "action": "freeze the reduced grid by dated design amendment before opening results",
-        "claims": "the reduced comparison is reported without an exhaustive rank; the selected head is never replaced",
+        "claims": "the reduced comparison is reported without an exhaustive rank; the selected head is never replaced; the reduced-grid contrast (12 of 45 heads from layer 5, so the other-heads mean is layer-5 heavy) is not comparable to the full-grid contrast",
+        "expectation": "the planner expects about 0.6 to 1.5 hours for the 38,880-pass grid (one idle-machine estimate, not a benchmark), so the fallback is expected to be unused",
         "multiplicity": "the max |t| family is recomputed over the 45 heads",
         "reduced_grid": {
           "composition": "all 12 heads of layer 5 plus three heads per remaining layer, sampled without replacement",
@@ -814,7 +1229,7 @@
           "heads": 45,
           "sampling": "numpy PCG64 stream 'fallback_head_sampling'; heads sorted within each layer"
         },
-        "trigger": "synthetic timing on non-outcome sequences projects more than 12 hours for the full grid, decided before any new-head result is opened"
+        "trigger": "the frozen timing protocol (protocol.timing_protocol.heads) projects more than 12 hours for the full grid, decided before any new-head result is opened"
       },
       "grids": {
         "direction": "denoise",
@@ -836,7 +1251,7 @@
           {
             "id": "A1_all_heads_zero_effect",
             "members": 144,
-            "procedure": "max |t| synchronized block sign flip, FWER control at 0.05"
+            "procedure": "max |t| synchronized block sign flip (estimands.multiplicity_null), per-head adjusted p, FWER control at 0.05, conditional on the symmetry assumption"
           },
           {
             "id": "A2_selected_head_contrasts",
@@ -844,10 +1259,10 @@
               "vs_other_143",
               "vs_other_11_same_layer"
             ],
-            "procedure": "Holm over the two paired-block bootstrap p-values (add-one two-sided, 10000 draws); report adjusted p and the unadjusted 95% intervals"
+            "procedure": "Holm over the two add-one two-sided paired-block bootstrap p-values defined in estimands.specificity.contrasts.p_value (B = 10000); report adjusted p and the unadjusted 95% intervals"
           }
         ],
-        "readout_null": "two separate comparisons, each against its own shuffled distribution; no further adjustment, reported descriptively"
+        "readout_null": "the selected-head statistic and the across-head maximum, each against its own shuffled distribution under the primary within-pair swap null and the pre-declared sensitivity null; no further adjustment, reported descriptively"
       },
       "outputs": {
         "failure_receipts": "paper/round3/heads/receipts/failed/",
@@ -880,18 +1295,35 @@
           "abs_tol": 1e-12,
           "rel_tol": 1e-09
         },
-        "optimized_vs_single_example": "same working tolerance as the archived replay"
+        "optimized_vs_single_example": {
+          "frozen_examples": "all 135 confirmation edits (motif and sham) for head 5/8, and the same 135 edits for head 0/0 and for head 11/0, chosen now and not after any result",
+          "heads": [
+            [
+              5,
+              8
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "tolerance": "same working tolerance as the archived replay"
+        }
       }
     },
     "native": {
       "acceptance_checks": [
-        "replay archived divergences within the frozen tolerance",
+        "replay archived variant and sham divergences within the frozen JS rule (tolerances.archived_js_replay)",
         "validate query identity and special-token exclusion",
         "independent recomputation of JS from sampled logits",
         "retain the existing 2e-4 maximum-logit implementation check",
         "report absent or inconsistent dose ordering honestly"
       ],
-      "claim_boundary": "A detectable context-ablation response establishes sensitivity to substantial context disruption only. It cannot validate real CTCF binding or single-nucleotide sensitivity. The previously failed native gate remains closed.",
+      "claim_boundary": "A detectable context-ablation response (criterion in estimands.detectable) establishes sensitivity to substantial context disruption only. It cannot validate real CTCF binding or single-nucleotide sensitivity. The previously failed native gate remains closed. The numerical floors are expected to be at or near zero on the archived CUDA numbers (archived maximum-logit repeat and identity errors are exactly 0.0 for all 438 queries), so exceedance counts are a diagnostic and the headline comparison is the ablation response against the archived sham scale. With about 42 non-special tokens per case and at least 9 on each side of every query, nearest-8 masking alters up to about 16 context tokens (about 38% of the sequence) and is expected to be clipped for no query; clipping is recorded.",
       "estimands": {
         "aggregation": {
           "case_value": "width-weighted mean over the case's queries",
@@ -902,7 +1334,7 @@
         },
         "archived_scales": "archived variant, sham and contrast distributions are reported alongside, unchanged",
         "context_ablation": {
-          "rule": "mask the nearest k non-special context tokens on each side of the query, preserving token positions; record clipping at sequence ends and the actual masked count per query",
+          "rule": "starting from the archived reference input of the case with the query position already masked as in the archive, replace the token id of each of the nearest k non-special context tokens on each side of the query by tokenizer.mask_token_id, positions preserved (adjacent masks are expected and allowed); the query position is left as in the archive; special tokens are never replaced; record clipping at sequence ends and the actual masked count per query",
           "strong": {
             "id": "mask_nearest_8",
             "tokens_each_side": 8
@@ -912,13 +1344,19 @@
             "tokens_each_side": 2
           }
         },
+        "detectable": {
+          "definition": "An ablation strength is detectable iff the 95% paired cluster interval of (ablation cluster-mean JS minus archived sham cluster-mean JS) has a lower bound above 0. Dose ordering is consistent iff the lower bound of the strong-minus-weak interval is above 0. Both are descriptive criteria, not tests.",
+          "headline": "the ablation-minus-archived-sham intervals, with the archived variant and sham cluster means (about 0.0290 and 0.0131) and their contrast stated alongside",
+          "otherwise": "if either criterion fails, the result is reported as not detectable or as inconsistent dose ordering, as observed"
+        },
         "floor_exceedance": {
           "counts": "number of queries and of cases whose perturbation JS exceeds the floor; same counts for the archived variant and sham JS",
           "floor": "maximum over all 438 queries of max(repeat_forward JS, identity_hook JS)",
-          "no_ratios": "no ratio is formed when the denominator is below 1e-12; report counts and differences only"
+          "no_ratios": "no ratio is formed when the denominator is below 1e-12; report counts and differences only",
+          "role": "diagnostic only; the floor is expected to be 0 or about 1e-16, so every nonzero response will exceed it"
         },
         "numerical_floors": {
-          "identity_hook": "JS between an unhooked pass and a pass with an identity hook on the studied component",
+          "identity_hook": "JS between an unhooked pass and a pass with an identity hook that replays the pass's own cached head output; reported for head 0/0 (the component the archived identity control used) and for head 5/8 (layer 5), separately",
           "repeat_forward": "JS between two independent forward passes of the unperturbed masked input"
         },
         "paired_contrast": {
@@ -930,7 +1368,8 @@
             "sides": "two-sided",
             "stream": "block_bootstrap",
             "unit": "archived cluster (60)"
-          }
+          },
+          "resample_array": "drawn once from the block_bootstrap stream: idx = rng.integers(0, 60, size=(10000, 60)) with the 60 clusters in ascending archived cluster id; reused for every interval below in the order weak, strong, archived sham, strong minus weak, weak minus archived sham, strong minus archived sham; percentile method 'linear'"
         },
         "perturbation_input": "the archived reference sequence of each case, as in the archived scores",
         "unit": "per-query Jensen-Shannon divergence in nats between the masked-position next-token distributions, float64 JS of float32 logits"
@@ -943,7 +1382,8 @@
       },
       "fallback": {
         "action": "process cases in archived order and report the completed prefix only after a dated design amendment; never subsample after seeing results",
-        "trigger": "synthetic timing projects more than 3 hours"
+        "expectation": "about 3,066 forwards, minutes of compute; the fallback is expected to be unused",
+        "trigger": "the frozen timing protocol (protocol.timing_protocol.native) projects more than 3 hours"
       },
       "grids": {
         "tokens_each_side": [
@@ -980,7 +1420,12 @@
       },
       "title": "Native endpoint noise floor and responsiveness",
       "tolerances": {
-        "archived_divergence_replay_abs": 0.0002,
+        "archived_js_replay": {
+          "basis": "JS is second order in the logit error, so a bound relative to the archived value is attainable; the rule is fixed now and chosen from no outcome",
+          "rule": "|JS_replay - JS_archived| <= 1e-6 + 1e-3 * JS_archived, for every one of the 438 variant and 438 sham archived JS values",
+          "separate_from": "the 2e-4 maximum-logit tolerance, which is an absolute bound on logits and is not applied to JS",
+          "weak_check": "an archived JS below 1e-5 is counted and reported as weakly checked (the absolute term dominates); it must still satisfy the rule and is never dropped; the maximum of |difference| / (1e-6 + 1e-3 * JS_archived) is reported; a value above 1 stops the run"
+        },
         "js_independent_recompute_abs": 1e-12,
         "maximum_logit_implementation_check_abs": 0.0002,
         "precision": "float32 forward, float64 JS, TF32 off, gradients disabled"
@@ -996,6 +1441,7 @@
       "claim_boundary": "A regularization sensitivity analysis on the archived CTCF cohort and residuals. No new cohort and no biological claim.",
       "estimands": {
         "elastic_net": {
+          "budget": "about 10 to 15 minutes of fitting for the three feature sets",
           "feature_sets": [
             "motif_position_composition",
             "residual",
@@ -1006,9 +1452,11 @@
             0.1,
             1.0
           ],
-          "model": "StandardScaler + LogisticRegression(penalty=elasticnet, solver=saga, l1_ratio=0.5, class_weight=balanced, tol=1e-5, max_iter=10000, random_state=20261223)",
+          "model": "StandardScaler + LogisticRegression(solver='saga', l1_ratio=0.5, C=C, class_weight='balanced', tol=1e-5, max_iter=10000, random_state=20261223) with no penalty argument: in scikit-learn 1.8.0 penalty='elasticnet' is deprecated (FutureWarning, removal in 1.10) and l1_ratio in (0, 1) alone selects the identical elastic-net objective (checked on synthetic data before the freeze)",
           "partitions": "archived train, validation and test membership unchanged",
-          "selection": "highest validation AUROC; ties go to the smallest C; the grid is never expanded after inspection"
+          "selection": "highest validation AUROC; ties (exact float equality) go to the smallest C; the grid is never expanded after inspection",
+          "solver_policy": "Solver, tolerance, iteration cap and grid are fixed here and are never tuned. Warnings do not change behavior. Nonconvergence (n_iter_ == max_iter) is reported, not repaired. Nonconvergence at C = 1 is expected because saga did not converge at 10,000 iterations on the archived residual features in a pre-freeze convergence-only check. If the selected model is unconverged it is reported as provisional and a pre-declared companion selection among converged fits only is reported beside it.",
+          "ties": "a tie is exact float equality of validation AUROC; the smallest C wins"
         },
         "interval": {
           "draws": 10000,
@@ -1046,7 +1494,7 @@
         "rows": "none; train 1024, validation 256, test 256"
       },
       "fallback": {
-        "nonconvergence": "report the flag and the unconverged result; no change of solver, tolerance or grid"
+        "nonconvergence": "report the flag and the unconverged result as provisional, plus the converged-only companion selection; no change of solver, tolerance, iteration cap or grid"
       },
       "grids": {
         "C": [
@@ -1123,7 +1571,7 @@
           ],
           "procedure": "the original select_regularization: StandardScaler + LogisticRegression(class_weight=balanced, max_iter=3000, random_state=1729), grid C in {0.01, 0.1, 1.0}, selection on validation AUROC, fit on train only",
           "reported": "held-out (chr20, chr21) AUROC and AUPRC per classifier",
-          "representation": "final-layer hidden state of the NT v2 100M encoder, mean-pooled over attention-mask tokens (special tokens included, padding excluded), for the 1,536 archived cohort rows"
+          "representation": "outputs.hidden_states[-1] of the NT v2 100M encoder (output_hidden_states=True; the last tuple element, which includes the final emb_layer_norm_after; it is not hidden_states[-2] and not an unnormalized layer output), mean-pooled over attention_mask tokens, for the 1,536 archived cohort rows. The NT tokenizer emits only <cls> as a special token; it is included in the pool and padding is excluded. DNABERT-2 reference: the archived probe_layer=11 of 12 layer outputs is already the last layer, so 'last layer' means the same relative depth for both checkpoints."
         },
         "tokenizer_correspondence": {
           "categories": [
@@ -1131,7 +1579,8 @@
             "equal_count_with_interval_mismatch",
             "strict_correspondence"
           ],
-          "edit_local": "mismatches restricted to the tokens overlapping the edit",
+          "edit_local": "mismatches restricted to the tokens overlapping the edit; the edit-local token width (the number of tokens whose nucleotide interval overlaps the edit) is reported per tokenizer and is the informative quantity. The interval definition and the category semantics follow tools/count_historical_correspondence.py (pinned) exactly.",
+          "expectation": "Declared before the run: the NT v2 tokenizer tiles non-overlapping 6-mers plus <cls>, so a single-nucleotide substitution of equal length changes exactly one token and keeps the token count. Strict correspondence for NT is therefore expected to be about 100% by construction, except around ambiguous bases and terminal fragments. A near-100% NT result is not a finding about robustness.",
           "held_out": "the 10 held-out TATA pairs are reported separately and never pooled",
           "paired_transitions": "cross-tabulate each pair's DNABERT-2 category against its NT category",
           "populations": {
@@ -1159,7 +1608,7 @@
           0.1,
           1.0
         ],
-        "layer": "last",
+        "layer": "hidden_states[-1]",
         "pooling": "mean"
       },
       "inputs": {
@@ -1204,7 +1653,7 @@
   "plan_path": "docs/IMPROVEMENT_PLAN_R3.md",
   "plan_sha256_lf": "cbc3c9637c3787486a472505ae73b2cb89bdeb01c6295d2805692e59a24ccf1c",
   "protocol": {
-    "amendment_policy": "A resource amendment needs a new dated design commit before the affected results are examined. Outcome-informed changes are labeled exploratory.",
+    "amendment_policy": "A resource amendment needs a new dated design commit before the affected results are examined. Outcome-informed changes are labeled exploratory. An amendment is one commit that appends exactly one entry {date, package, parent_design_sha256, text} to design.amendments, changes nothing outside packages[<that package>] and amendments (every other package, protocol, inputs, memberships, scorer and environment subtree stays byte-equal), carries reviews.md with Status: FROZEN and the new design SHA-256, and is made before that package has any retained output other than receipts. The runner of the touched package pins the new design SHA-256.",
     "block_construction": {
       "ctcf_blocks": "src.intervention_study.intervention_clusters over the confirmation pairs (src.assay_stats.genomic_clusters, block_bp=1000000, joins overlapping windows and exact or reverse-complement inputs)",
       "edit_aggregation": "average candidate edits within sequence, then genomic-block inference (as in src.intervention_study)",
@@ -1259,15 +1708,19 @@
       }
     },
     "seed": 20261223,
+    "sign_flip_symmetry": "A1 sign-flip p-values are conditional on symmetry about zero of block-level effects; they are not design-based.",
     "streams": {
       "heads": {
         "block_bootstrap": 0,
         "fallback_head_sampling": 3,
         "label_permutation": 2,
-        "sign_flip": 1
+        "readout_swap": 5,
+        "sign_flip": 1,
+        "timing_sequences": 4
       },
       "native": {
-        "block_bootstrap": 0
+        "block_bootstrap": 0,
+        "timing_sequences": 1
       },
       "prediction": {
         "block_bootstrap": 0
@@ -1275,6 +1728,26 @@
       "transfer": {
         "block_bootstrap": 0
       }
+    },
+    "timing_protocol": {
+      "heads": {
+        "planner_expectation": "about 0.6 to 1.5 hours (single idle-machine estimate, not a benchmark)",
+        "projection": "projected_hours = median_seconds_per_edit_pair * 144 * 135 / 3600, where one edit pair is the motif and sham patched pass of one head",
+        "repeats": "1 untimed warm-up pass over the 16 sequences, then 3 timed passes; the median over the 48 timed per-sequence times",
+        "sequence_source": "204 nt sequences: rng.integers(0, 4, size=(16, 204)) from stream timing_sequences mapped to ACGT (the archived confirmation sequences are 204 nt); the corrupted sequence differs at the 19 nt positions 3 to 22 by the complement base, the sham edit by the transition base at the same positions (timing only, no outcome)",
+        "sequences": 16,
+        "trigger_hours": 12,
+        "unit": "evaluate_pair of the original single-example code path for head 5/8, motif and sham roles, CPU, torch threads 8"
+      },
+      "native": {
+        "projection": "projected_hours = median_seconds_per_forward * 438 * 7 / 3600 (baseline, repeat, identity hook, weak, strong, archived variant and sham replay)",
+        "repeats": "1 untimed warm-up pass over the 16 sequences, then 3 timed passes; the median over the 48 timed per-sequence times",
+        "sequence_source": "204 nt sequences: rng.integers(0, 4, size=(16, 204)) from stream timing_sequences mapped to ACGT",
+        "sequences": 16,
+        "trigger_hours": 3,
+        "unit": "one masked-position forward of DNABERT-2 on CPU, torch threads 8"
+      },
+      "rule": "timing uses synthetic sequences only and its projection is the only input to the fallback triggers"
     }
   },
   "round": 3,
@@ -1315,19 +1788,27 @@
   },
   "verification": {
     "checks": [
-      "design bytes hash to the pinned SHA-256 (CRLF read as LF) and validate structurally",
-      "freeze commit descends from base_sha, is an ancestor of HEAD and carries byte-identical design bytes",
-      "reviews.md at the freeze commit is marked FROZEN, not DRAFT",
-      "the freeze commit contains no Round 3 output directory",
-      "src, tools, design, plan and pinned requirement files are clean (no uncommitted or untracked change)",
+      "design bytes hash to the pinned SHA-256 (CRLF read as LF; the runner must supply the pin) and validate structurally",
+      "reviews.md carries exactly one structured line 'Status: DRAFT|FROZEN', the FROZEN status, an approved verdict on every reviewer row and the design SHA-256 of its own commit",
+      "the freeze commit is derived as the first commit after the base whose tree holds design.json and a FROZEN reviews.md with the matching hash; a caller-supplied commit must equal it",
+      "freeze commit descends from base_sha, is an ancestor of HEAD, and contains no Round 3 output directory",
+      "every later design.json commit is a valid one-package amendment of its parent (amendments list, parent hash, other subtrees byte-equal, FROZEN reviews with the new hash, no retained output of the touched package)",
+      "src, tools, design, plan and pinned requirement files are clean, with no uncommitted, untracked or ignored (outside the declared local tools) file in src or tools",
+      "every src and tools file tracked at the base commit is pinned and unmodified, undeleted and unreplaced since the base (additions such as round3 modules are allowed)",
+      "the gate files (src/round3_contract.py, tools/freeze_round3.py) are unchanged since the freeze commit",
       "results/, paper/sensitivity/ and paper/round2/ are byte-identical to the base commit",
-      "every input the package reads, and the legacy modules it imports, hash to their frozen SHA-256",
-      "memberships and counts recompute to the frozen values",
+      "every input the package reads, and every pinned source file, hash to their frozen SHA-256",
+      "the optional runner entry points import only pinned or Round 3 modules (AST import closure)",
+      "memberships and counts recompute to the frozen values; the archived scorer replays to its frozen digest",
       "installed package versions equal the frozen versions",
-      "outputs are allowlisted and none exists yet"
+      "outputs are allowlisted, none exists yet, no earlier run of the package is unfinished, and no committed output was deleted since the freeze"
+    ],
+    "gate_files": [
+      "src/round3_contract.py",
+      "tools/freeze_round3.py"
     ],
     "replay_before_freeze": "archived published numbers only",
-    "runner_gate": "src.round3_contract.verify_run(package, freeze_commit) before any outcome is generated",
+    "runner_gate": "src.round3_contract.verify_run(package, expected_design_sha256=...) before any outcome is generated; the design pin is required and the membership, scorer and environment checks are on by default",
     "timing_before_freeze": "synthetic sequences only"
   }
 }
