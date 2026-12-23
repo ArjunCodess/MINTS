@@ -1,0 +1,54 @@
+{
+  "duration_seconds": {
+    "total": 9.084668999999849
+  },
+  "environment": {
+    "freetype_version": "2.6.1",
+    "libc": "",
+    "machine": "AMD64",
+    "packages": {
+      "contourpy": "1.4.0",
+      "fonttools": "4.66.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.8",
+      "numpy": "2.4.4",
+      "pillow": "12.3.0",
+      "pyparsing": "3.3.3",
+      "scipy": "1.17.1"
+    },
+    "python_build": "tags/v3.14.0:ebf955d Oct  7 2025 10:15:03",
+    "python_compiler": "MSC v.1944 64 bit (AMD64)",
+    "python_implementation": "CPython",
+    "python_version": "3.14.0",
+    "release": "10",
+    "system": "Windows",
+    "zlib_runtime_version": "1.3.1.zlib-ng",
+    "zlib_version": "1.3.1.zlib-ng"
+  },
+  "finished_utc": "2026-12-23T09:52:27.352947+00:00",
+  "head_revision": "60fcd680c18bbdb6a6901fed09395a2dc442f5e6",
+  "note": "non-canonical run metadata: timestamps, durations, the observed environment, the largest observed recompute differences and the PDF file hashes as written; excluded from lineage hashes and from every comparison",
+  "pdf_sha256": {
+    "fig_auroc.pdf": "009ff47c3b6d5788c0fe2c27f4c303d482ce65c01ff266fd9b79c0fbe6d76ae3",
+    "fig_heads.pdf": "30bff6e3d73597d87ae7d68762a721ca4052ca15d3ea0a84dfc6b08731d43397",
+    "fig_native.pdf": "5545e2f6b34463ac146c54f9019deab4afe57e2514c50eb0ea0d5db20f50cdc8",
+    "fig_tokenizer.pdf": "f101f0d92ff99d5129808957d2779279e497ac70d6b4d2f417b2af5b311744fd"
+  },
+  "recompute_diagnostics": {
+    "largest_differences": {
+      "heads.readout.observed.max_abs": 2.363899728741181e-09,
+      "heads.readout.observed.maximum": 2.363899728741181e-09,
+      "heads.readout.observed.selected": 2.5310451824689384e-09,
+      "heads.readout.observed.studentized": 3.177180188718154e-06,
+      "transfer.metric.dnabert2_baseline_plus_residual.auprc": 1.1102230246251565e-16,
+      "transfer.metric.dnabert2_residual.auroc_ci_high": 1.1102230246251565e-16,
+      "transfer.metric.motif_position_composition.auroc_ci_low": 1.1102230246251565e-16,
+      "transfer.metric.nt_residual.auroc_ci_high": 1.1102230246251565e-16,
+      "transfer.metric_csv.dnabert2_residual.auroc_ci_high": 1.1102230246251565e-16,
+      "transfer.metric_csv.motif_position_composition.auroc_ci_low": 1.1102230246251565e-16,
+      "transfer.metric_csv.nt_residual.auroc_ci_high": 1.1102230246251565e-16,
+      "transfer.paired.nt_baseline_plus_residual.dnabert2_baseline_plus_residual.ci_high": 1.1449174941446927e-16
+    }
+  },
+  "started_utc": "2026-12-23T09:52:18.268278+00:00"
+}

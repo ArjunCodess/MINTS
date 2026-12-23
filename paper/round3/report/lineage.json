@@ -1,0 +1,183 @@
+{
+  "artifacts": {
+    "claims.json": "ec11f92a0c6ece3c7f6434c4dd3770bf84532d23e6c47af6dbc32a1cf75f0ac3",
+    "fig_auroc_data.csv": "5cdf9af88430c774351c52aec29072bc927cbc246e9a0e267afe305732149794",
+    "fig_heads_data.csv": "ee3b80122a4c59c72fa87b09f012bd5643be69fdfd8260b6835b9b997ada945d",
+    "fig_native_data.csv": "cb821bda1731c6a8cc4eaf6cad425ea5c3884903bfb30df9848ce0179ba2f517",
+    "fig_tokenizer_data.csv": "cb94d729e0ac3a9a4f0a8d198d31601cb9a0f9053d7b52c5bf2a464facba8efd",
+    "figures.tex": "979b5e04a351a32c0848e9716807a50da4835f10221518cf6baa42985a546adf",
+    "macros.tex": "51518eb96f3a84dfbb9a0974320fb68561612a0285395e0c9e9861a5312853cd",
+    "tables.tex": "f4ee64cbdd1e6905cf7ff3393b8e271161c750d0d9b2ca2c033eb3a5d7e3a6c1"
+  },
+  "canonical_commands": [
+    "python tools/build_round3.py build --out NEW_DIR",
+    "python tools/build_round3.py check",
+    "python tools/build_round3.py check --strict"
+  ],
+  "design": {
+    "design_chain": [
+      "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+      "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc"
+    ],
+    "path": "paper/round3/design.json",
+    "sha256": "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc"
+  },
+  "generators": {
+    "src/round3_contract.py": "9bf54c6f10c250e3f7edeef6618ebc463c29a8ce651883338d1e0418538f854c",
+    "tools/build_round2.py": "c4a0d475a856df4f193cee8ea72af30c0fb7c9a9d2ca97c28ee17ce39a8cd42b",
+    "tools/build_round3.py": "b5332803cd61c358066cad2817a522f99d2ba4c77029d81ad8596d27efb3b8ab",
+    "tools/build_sensitivity.py": "2ca9412453d67cf25b661cfad81df9838b52acc924e345de8096280c9df160d5"
+  },
+  "inputs": {
+    "paper/round3/design.json": "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc",
+    "paper/round3/heads/earlier_replay_diagnostic.md": "5efe96dfff97df293aab4178ab083526801dc590f84a2ed764efa2f0bfc3dd19",
+    "paper/round3/heads/edit_baselines.csv": "79a169f2a0eac18f448596a73805025ad58ef038af5abad878c0d9857f454d10",
+    "paper/round3/heads/edit_scores.csv": "fadda4c4648d1e9fc348766aca7d9a34b6ce3863d285a2508d12fdd34acc5c76",
+    "paper/round3/heads/effect_matrix.csv": "ade989b862dc146844c8c11e9116228390b84f3224c20162e3887d7c8fc10ec0",
+    "paper/round3/heads/head_effects.csv": "f3bcd6d04102926b50e6b5bfff85010a91213681deacbc317b64c24ef1da8ae3",
+    "paper/round3/heads/readout_null_draws.csv": "faa902286106f8b56804dae64bb685fbc26c07e1c1e72e68fc616a5495a8e4b4",
+    "paper/round3/heads/receipts/failed/failure_0000.json": "198cd4e4d822a76add39ea075fb69339518d34c52311882470ebe453dfc33309",
+    "paper/round3/heads/receipts/finished_0000.json": "ceda1c29dd900d12d6b242012625a0fb28b17835995a014ee3114530b3bc78dd",
+    "paper/round3/heads/receipts/finished_0001.json": "a3274ac34ad322695a9f539027615ba65cfc42dd534b53eb367085bb84e4ee50",
+    "paper/round3/heads/receipts/started_0000.json": "60b147711420e6536cbf8c592c0d4281e3a9c9691653510a65b6f8cca8963cd4",
+    "paper/round3/heads/receipts/started_0001.json": "f11799a32341aaf896eec833a92ad79aecf15bc086d9a2b21c7d28b0dd4fb581",
+    "paper/round3/heads/replay_and_validation.json": "b81bbb4ea0a8d40a938f39a054ba80575979a115ec0d6b20fed8882ba16bdf02",
+    "paper/round3/heads/results.json": "f80b2f270a286273615095d6be15f1103dcab9386e2b8566eba843a9c8b04a3f",
+    "paper/round3/heads/run_metadata.json": "11b264704e000cfdd9ca009e5798bbf9f9257e47fdf7c10ff2d4fd027ea25d63",
+    "paper/round3/heads/sequence_values.csv": "7fa2bbabfef4a7e4c4335dc232ccf9083ca504d3c522bda06b0fdb239dfda4ed",
+    "paper/round3/heads/signflip_max_abs_t.csv": "dc40b609b001a8d4d3e582f2dcc7a2c19f6724c4d0bf6e2cb10996fa0442757f",
+    "paper/round3/heads/summary.md": "d811f0afa279219a20359fd6cc007ac5adbc41d2a47b1a2ef658014e7d8083ea",
+    "paper/round3/native/case_scores.csv": "309d947ba0c2bb55aa58bd7182a229b46061febce9ccc19f6489f9558c20be7b",
+    "paper/round3/native/cluster_scores.csv": "16d3e8e9b07bbb91ce3e053a87117e828e230ef655196e159c79ef4af8017e64",
+    "paper/round3/native/intervals.csv": "b7ab31eb5a72968645f9607c227994c03a189fc206e9861438c8ad4f011cb377",
+    "paper/round3/native/query_scores.csv": "c5bc8adc014a1b77c8734cd6302b6aa958fad2ec28bb2583aa86af4244a70820",
+    "paper/round3/native/receipts/finished_0000.json": "742d410297d953948b2db2b7c5351bc4b029a8f7a07f739f71c5b3ce445d4dc9",
+    "paper/round3/native/receipts/started_0000.json": "2dffb036189a8cb77807b5e9774cbd39185aa3e4f4591ae5c34ce03752c1f9b4",
+    "paper/round3/native/report.md": "3da508d2bc94a3eed02f090f63c9859ce6e31a23249509695291a0edc51440c2",
+    "paper/round3/native/run_metadata.json": "fef0c963e03a3b9268e841648fc449c7e3ab57d736a7bf02c1a7e030a7cf7a87",
+    "paper/round3/native/summary.json": "65d7d5b0381a1201a4d84aec274f3951c73a82a7d59ad2371323ac1434f7d548",
+    "paper/round3/prediction/paired_intervals.csv": "02829074b7dd3aff4d7bf6e8b6e18746344b397ac4bd979e4de28f7d4fb18306",
+    "paper/round3/prediction/receipts/finished_0000.json": "47f2cb96cfaa1517cf57e07599c303a4ac931d39a8d10823bd8bc59e9cae28b7",
+    "paper/round3/prediction/receipts/started_0000.json": "c4488a44244b563c313d79954c44dcf69a55786f5f037dda90dbd2bc24994222",
+    "paper/round3/prediction/results.json": "3f1c28835db05f1fe25880bd6f03d6c3aea20a337f9beec580e90b110ef72277",
+    "paper/round3/prediction/run_metadata.json": "608321061f30b56f069a41e8c6fe4c0a78a7eea0bffbd2ef15f595a0b6b0de5a",
+    "paper/round3/prediction/summary.md": "40272a33e2240aad2c2d302270b00e38dd2e6137d3a82e8f8f7903ccfecb6e63",
+    "paper/round3/prediction/test_metrics.csv": "5caaad55926195a251260a15e66ac80eeabbc6d99afdbaefc0213f2efbafa0c3",
+    "paper/round3/prediction/test_predictions.csv": "bb33418d8fd41a5460a0964a87ab1e76c0e27b3f87b74d0a532fc6b0dd975bdd",
+    "paper/round3/prediction/validation_scores.csv": "66cb203a0893b0ca82bc6037288ac108df6b44cad6b32fc6210fd042a9385b74",
+    "paper/round3/reviews.md": "d1a494020520bacfb3cbd06d73bc67f1a0efece1751ddc6440bbbdb75b6c1540",
+    "paper/round3/transfer/prediction_metrics.csv": "30fa127f99870949842be461be7f402fc32dee52e5abb4df9a0e398d6b6d1d05",
+    "paper/round3/transfer/prediction_paired_comparisons.csv": "c649f521c7131db70b3988a1c84da23bdbd8de598cfe742de4ac660e478ae7a4",
+    "paper/round3/transfer/prediction_selection.json": "508794525daa743145d6df05d1dec4f023042347685ddfa4e1c4828ac68cf9a4",
+    "paper/round3/transfer/prediction_test_predictions.csv": "45f44c4ee7da673b39844dcd426d7fd3fe68339f695302ad7f2fb25788cc02db",
+    "paper/round3/transfer/receipts/finished_0000.json": "f28ba2b09f7529f4af4972c51f17b49096fbaaf3ab3ac70998f5db0ba01723b3",
+    "paper/round3/transfer/receipts/started_0000.json": "7741f17fcad1cacefa2dbd198ce88166c7a5ae325cb193ed161a75fb58acc40e",
+    "paper/round3/transfer/replay_dnabert2.json": "1bb156be6fe6b7f232a98d9783aaf206efbc1de8576d82f7bd7e6e2931c3f5a2",
+    "paper/round3/transfer/representation_audit.json": "f223ac62aa94bfd5406e508e143d3b53e02b553082f849cd7b6ad9416e1dfab7",
+    "paper/round3/transfer/results.json": "22a80ed86c294f2fe7034673c8a874d6dfa8fb0e9f214bdca8b14d8da9eae057",
+    "paper/round3/transfer/run_metadata.json": "5f0eac3a18b51b4848efa3b0c3da2c1f287da77f587518960e97d834dc24ed11",
+    "paper/round3/transfer/singleton_vs_batched.json": "2218ff9562c9a1577c0aeaad7f2ef7a5cdefd61bdc851fa94a12e07e8882efda",
+    "paper/round3/transfer/summary.md": "252a5b2e37f42c835cd99e7ae807e1f0e1db779327776308be5146d6dfc631a0",
+    "paper/round3/transfer/tokenizer_pairs.csv": "5d8c59bb76ecbb8299f8b38149a4c3c819c3e30ceea7e826b9d4dfd393932cac",
+    "paper/round3/transfer/tokenizer_summary.json": "de3f293126416400e1d52039b8d384b70527e2bebfeb6628af27ff2368c47684",
+    "paper/round3/transfer/tokenizer_transitions.csv": "473075f93ddca9abd62ea0a92377084a4f95eeb9e861d99995f1663d82c99e75"
+  },
+  "numerical_tolerance": {
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-09
+  },
+  "package_versions": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.4.4",
+    "python": "3.14.0",
+    "scipy": "1.17.1"
+  },
+  "pdf_check": {
+    "content_method": "SHA-256 of the PDF with every FlateDecode stream replaced by the SHA-256 of its decompressed bytes and with stream lengths, integer length objects, the xref table and the startxref offset blanked",
+    "content_sha256": {
+      "fig_auroc.pdf": "7f7645622737b13dbb954445bec47dc22c58959b44df14f028886a3df54ee658",
+      "fig_heads.pdf": "f6fed3e8cb36b8096588c1b25fd7ab42f6fce995b58776ff93bb9c077368e8d1",
+      "fig_native.pdf": "96d64f7627d6d6d83dd4f89c694b312c833874419be195ed7cdced89fdf4e270",
+      "fig_tokenizer.pdf": "9a06b37769482412b70617d87eb951754cbe2d0824281afbf61a4bc14218b50e"
+    },
+    "default": "hash_only: %PDF- header, %%EOF trailer and the decoded-content SHA-256 recorded here for each figure; drawn coordinates are verified against the fig_*_data.csv files through artist coordinates, and those files against the saved outputs, not by regenerating the PDFs",
+    "strict": "regenerated_content: every PDF is regenerated and its decoded content must equal content_sha256; compressed stream bytes depend on the zlib implementation and are not compared"
+  },
+  "platform": {
+    "operating_system_and_cpu": "not part of the receipt; the observed values are in run_metadata.json and are never compared",
+    "python_implementation": "CPython"
+  },
+  "recompute": {
+    "abs_tol": 1e-12,
+    "comparisons": 31074,
+    "problems": 0,
+    "rel_tol": 1e-09
+  },
+  "runs": {
+    "heads": [
+      {
+        "design_sha256": "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+        "failure": {
+          "error_type": "HeadsError",
+          "receipt_sha256": "198cd4e4d822a76add39ea075fb69339518d34c52311882470ebe453dfc33309",
+          "stage": "replay_5_8"
+        },
+        "freeze_commit": "dbca6f1e26baef972a7d6bc6ac0cc381964da386",
+        "head_commit": "0846e9cf99bfb17c7ef1d3dede62f39a9e387326",
+        "run": 0,
+        "src_tree": "8a509be7f3aff15addfe4359f6320fbcddf3c39f",
+        "status": "failed",
+        "tools_tree": "f40add2d0d88e77a963b66be491ce013d848d3a9"
+      },
+      {
+        "design_sha256": "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc",
+        "freeze_commit": "dbca6f1e26baef972a7d6bc6ac0cc381964da386",
+        "head_commit": "398f53d8fc542d28e31354dc70815997864e8b7a",
+        "run": 1,
+        "src_tree": "a4ba76da81be50921376fdb1a60102b9dd0e1df9",
+        "status": "success",
+        "tools_tree": "f8764d12c89fbc994f0776035aa1e111c0e02092"
+      }
+    ],
+    "native": [
+      {
+        "design_sha256": "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+        "freeze_commit": "dbca6f1e26baef972a7d6bc6ac0cc381964da386",
+        "head_commit": "0846e9cf99bfb17c7ef1d3dede62f39a9e387326",
+        "run": 0,
+        "src_tree": "8a509be7f3aff15addfe4359f6320fbcddf3c39f",
+        "status": "success",
+        "tools_tree": "f40add2d0d88e77a963b66be491ce013d848d3a9"
+      }
+    ],
+    "prediction": [
+      {
+        "design_sha256": "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+        "freeze_commit": "dbca6f1e26baef972a7d6bc6ac0cc381964da386",
+        "head_commit": "9c689294c94420108a145957fccd7bb52e12804d",
+        "run": 0,
+        "src_tree": "8a509be7f3aff15addfe4359f6320fbcddf3c39f",
+        "status": "success",
+        "tools_tree": "0583bd80d74ccfd767ea51e60422f470c59a9158"
+      }
+    ],
+    "transfer": [
+      {
+        "design_sha256": "5b0c0cc568a754ed0ae3dda409609328769fc3e24f731585f9530fb14027545f",
+        "freeze_commit": "dbca6f1e26baef972a7d6bc6ac0cc381964da386",
+        "head_commit": "1ca21dc1d5ac2ec586afc7c3dabaedc2cffd52f3",
+        "run": 0,
+        "src_tree": "8a509be7f3aff15addfe4359f6320fbcddf3c39f",
+        "status": "success",
+        "tools_tree": "f40add2d0d88e77a963b66be491ce013d848d3a9"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Round 3 re-examines a retrospective audit of off-the-shelf pretrained models on genomic benchmarks. Every analysis was frozen before it ran and was run once on a population that had already been inspected, so none is independent replication. The native endpoint gate that failed earlier stays closed. The values below are copied from saved outputs after an independent recomputation of the headline estimands from the per-row outputs.",
+  "source_revision": {
+    "base_sha": "f81cb89e1f5df5ff4ace48af309c5c78ffbc990f",
+    "generator_status": [],
+    "head": "60fcd680c18bbdb6a6901fed09395a2dc442f5e6"
+  }
+}

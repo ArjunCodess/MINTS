@@ -1,0 +1,10 @@
+panel,group,label,x,y,value,lower,upper,count,flag
+stack,promoter_tata_all_pairs,dnabert2:strict_correspondence,0.0,0,0.22629969418960244,,,74,strict_correspondence
+stack,promoter_tata_all_pairs,dnabert2:equal_count_with_interval_mismatch,0.22629969418960244,0,0.7737003058103975,,,253,equal_count_with_interval_mismatch
+stack,promoter_tata_all_pairs,nt:strict_correspondence,0.0,1,1.0,,,327,strict_correspondence
+stack,splice_donor_all_pairs,dnabert2:strict_correspondence,0.0,2,0.7359242276178306,,,9790,strict_correspondence
+stack,splice_donor_all_pairs,dnabert2:equal_count_with_interval_mismatch,0.7359242276178306,2,0.26407577238216945,,,3513,equal_count_with_interval_mismatch
+stack,splice_donor_all_pairs,nt:strict_correspondence,0.0,3,1.0,,,13303,strict_correspondence
+stack,promoter_tata_heldout_pairs,dnabert2:strict_correspondence,0.0,4,0.4,,,4,strict_correspondence
+stack,promoter_tata_heldout_pairs,dnabert2:equal_count_with_interval_mismatch,0.4,4,0.6,,,6,equal_count_with_interval_mismatch
+stack,promoter_tata_heldout_pairs,nt:strict_correspondence,0.0,5,1.0,,,10,strict_correspondence
