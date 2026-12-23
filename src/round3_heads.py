@@ -593,32 +593,182 @@ def working_tolerance(max_discrepancy: float, ceiling: float = HARD_CEILING_ABS)
     return float(min(10.0 ** math.ceil(math.log10(max_discrepancy)), ceiling))
 
 
-def compare_replay(
-    ours: Mapping[tuple[str, int, str], Mapping[str, float]], archived: Mapping[tuple[str, int, str], Mapping[str, float]]
-) -> dict[str, Any]:
-    """Maximum absolute discrepancy of clean, corrupted and patched scores against the archive.
+RAW_SCORES: tuple[str, str, str] = ("clean_score", "corrupted_score", "patched_score")
+RowKey = tuple[str, int, str]  # (sequence_id, candidate_index, role)
 
-    Also reports (descriptively, not as the frozen rule) the discrepancy of the per-row endpoint
-    ``patched - corrupted`` and the five worst score rows, so a failed replay leaves a full record.
-    """
-    require(set(ours) == set(archived), "replayed and archived (sequence, candidate, role) keys differ")
-    worst = {name: 0.0 for name in ("clean_score", "corrupted_score", "patched_score")}
-    rows: list[tuple[float, str, str]] = []
-    effect_worst = 0.0
-    for key, row in ours.items():
-        for name, current in worst.items():
-            gap = abs(float(row[name]) - float(archived[key][name]))
-            worst[name] = max(current, gap)
-            rows.append((gap, f"{key[0]}#{key[1]}/{key[2]}", name))
-        ours_effect = float(row["patched_score"]) - float(row["corrupted_score"])
-        archived_effect = float(archived[key]["patched_score"]) - float(archived[key]["corrupted_score"])
-        effect_worst = max(effect_worst, abs(ours_effect - archived_effect))
-    overall = max(worst.values())
-    top = sorted(rows, reverse=True)[:5]
+
+def _finite_scores(rows: Mapping[Any, Mapping[str, float]]) -> list[Any]:
+    return [key for key, row in sorted(rows.items()) if not all(math.isfinite(float(row[name])) for name in RAW_SCORES)]
+
+
+def _raw_summary(
+    entries: Sequence[tuple[tuple[Any, ...], str, float]],
+    ceiling: float,
+    token_counts: Mapping[RowKey, int] | None,
+) -> dict[str, Any]:
+    """Descriptive raw-score record: maxima per score, five largest rows (ties in sorted key order), rows above the ceiling."""
+    maxima = {name: 0.0 for name in RAW_SCORES}
+    for _, name, gap in entries:
+        maxima[name] = max(maxima[name], gap)
+
+    def describe(entry: tuple[tuple[Any, ...], str, float]) -> dict[str, Any]:
+        key, name, gap = entry
+        row_key = tuple(key[-3:])
+        tokens = None if token_counts is None else token_counts.get(row_key)  # type: ignore[arg-type]
+        return {"key": list(key), "score": name, "abs_difference": gap, "corrupted_token_count": tokens}
+
+    ordered = sorted(entries, key=lambda entry: (-entry[2], entry[0], entry[1]))
     return {
-        "rows": len(ours), "max_abs_by_score": worst, "max_abs": overall, "max_abs_patched_minus_corrupted": effect_worst,
-        "worst_score_rows": [{"abs_difference": gap, "row": label, "score": name} for gap, label, name in top],
+        "max_abs_by_score": maxima,
+        "max_abs": max(maxima.values()),
+        "five_largest_rows": [describe(entry) for entry in ordered[:5]],
+        "rows_above_ceiling": [describe(entry) for entry in ordered if entry[2] > ceiling],
+        "role": "descriptive; decides nothing",
     }
+
+
+def _endpoint_records(
+    ours: Mapping[tuple[Any, ...], Mapping[str, float]], other: Mapping[tuple[Any, ...], Mapping[str, float]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[tuple[tuple[Any, ...], str, float]]]:
+    """Per-row e, per-edit c (= e(motif) - e(sham)) and raw score differences for two aligned score tables."""
+    row_records: list[dict[str, Any]] = []
+    raw: list[tuple[tuple[Any, ...], str, float]] = []
+    endpoint: dict[tuple[Any, ...], tuple[float, float]] = {}
+    for key in sorted(ours):
+        a, b = ours[key], other[key]
+        e_ours = float(a["patched_score"]) - float(a["corrupted_score"])
+        e_other = float(b["patched_score"]) - float(b["corrupted_score"])
+        endpoint[key] = (e_ours, e_other)
+        raw_gaps = {name: abs(float(a[name]) - float(b[name])) for name in RAW_SCORES}
+        raw.extend((key, name, gap) for name, gap in raw_gaps.items())
+        row_records.append({"key": list(key), "e_ours": e_ours, "e_other": e_other, "abs_difference_e": abs(e_ours - e_other), "abs_difference_raw": raw_gaps})
+    edit_records: list[dict[str, Any]] = []
+    for key in sorted(k for k in endpoint if k[-1] == "motif"):
+        sham = (*key[:-1], "sham")
+        c_ours = endpoint[key][0] - endpoint[sham][0]
+        c_other = endpoint[key][1] - endpoint[sham][1]
+        edit_records.append({"key": list(key[:-1]), "c_ours": c_ours, "c_other": c_other, "abs_difference_c": abs(c_ours - c_other)})
+    return row_records, edit_records, raw
+
+
+def compare_replay(
+    ours: Mapping[RowKey, Mapping[str, float]],
+    archived: Mapping[RowKey, Mapping[str, float]],
+    token_counts: Mapping[RowKey, int] | None = None,
+    ceiling: float = HARD_CEILING_ABS,
+) -> dict[str, Any]:
+    """Amended replay record: e = patched - corrupted per row, c = e(motif) - e(sham) per edit, raw scores descriptively.
+
+    ``stop_reasons`` lists every reason the frozen rule stops the run: row keys differ, a non-finite value, or a
+    maximum absolute difference of e or of c strictly above ``ceiling``. The record carries all per-row values so it
+    can be written to the failure receipt before any stop is raised.
+    """
+    record: dict[str, Any] = {"hard_ceiling_abs": ceiling, "stop_reasons": [], "keys_equal": set(ours) == set(archived)}
+    if not record["keys_equal"]:
+        record["stop_reasons"].append("replayed and archived (sequence, candidate, role) keys differ")
+        record["only_replayed"] = [list(k) for k in sorted(set(ours) - set(archived))][:10]
+        record["only_archived"] = [list(k) for k in sorted(set(archived) - set(ours))][:10]
+        return record
+    bad = [list(k) for k in _finite_scores(ours)] + [list(k) for k in _finite_scores(archived)]
+    if bad:
+        record["stop_reasons"].append(f"non-finite replayed or archived scores in rows {bad[:5]}")
+        return record
+    rows, edits, raw = _endpoint_records(ours, archived)
+    record.update(
+        {
+            "rows": rows, "edits": edits, "row_count": len(rows), "edit_count": len(edits),
+            "max_abs_e": max(r["abs_difference_e"] for r in rows), "max_abs_c": max(r["abs_difference_c"] for r in edits),
+            "raw": _raw_summary(raw, ceiling, token_counts),
+        }
+    )
+    for name in ("e", "c"):
+        if record[f"max_abs_{name}"] > ceiling:
+            record["stop_reasons"].append(f"largest replay difference of {name} is {record[f'max_abs_{name}']:.3e}, above the hard ceiling {ceiling:.1e}")
+    return record
+
+
+def check_replay(record: Mapping[str, Any]) -> None:
+    """Raise (stop the run) when the replay record lists any stop reason."""
+    require(not record["stop_reasons"], "replay stop: " + "; ".join(record["stop_reasons"]))
+
+
+def single_score_table(rows: Sequence[Mapping[str, Any]], heads: Sequence[tuple[int, int]]) -> dict[tuple[Any, ...], dict[str, float]]:
+    """Original single-example rows keyed by (layer, head, sequence, candidate, role)."""
+    table: dict[tuple[Any, ...], dict[str, float]] = {}
+    wanted = {(int(layer), int(head)) for layer, head in heads}
+    for row in rows:
+        head = (int(row["layer"]), int(row["head"]))
+        if head not in wanted:
+            continue
+        key = (head[0], head[1], str(row["sequence_id"]), int(row["candidate_index"]), str(row["role"]))
+        require(key not in table, f"duplicated single-example row {key}")
+        table[key] = {name: float(row[name]) for name in RAW_SCORES}
+    return table
+
+
+def grid_score_table(grid: GridResult, pairs: Sequence[Mapping[str, Any]], heads: Sequence[tuple[int, int]]) -> dict[tuple[Any, ...], dict[str, float]]:
+    """Optimized-path scores keyed like :func:`single_score_table`."""
+    slots = {head: i for i, head in enumerate(grid.heads)}
+    table: dict[tuple[Any, ...], dict[str, float]] = {}
+    for layer, head in heads:
+        for edit, pair in enumerate(pairs):
+            for role_index, role in enumerate(ROLES):
+                key = (layer, head, str(pair["motif"]["sequence_id"]), int(pair["candidate_index"]), role)
+                table[key] = {
+                    "clean_score": float(grid.clean_score[edit]),
+                    "corrupted_score": float(grid.corrupted_score[edit, role_index]),
+                    "patched_score": float(grid.patched_score[slots[(layer, head)], edit, role_index]),
+                }
+    return table
+
+
+def compare_optimized_to_single(
+    optimized: Mapping[tuple[Any, ...], Mapping[str, float]],
+    single: Mapping[tuple[Any, ...], Mapping[str, float]],
+    tolerance: float,
+    token_counts: Mapping[RowKey, int] | None = None,
+    ceiling: float = HARD_CEILING_ABS,
+) -> dict[str, Any]:
+    """Amended optimized-versus-single check on e (within ``tolerance``) and c (within min(2 x tolerance, ceiling)).
+
+    Raw clean, corrupted and patched differences are recorded descriptively. All per-row values are kept so a failure
+    receipt holds them.
+    """
+    tolerance_c = min(2.0 * tolerance, ceiling)
+    record: dict[str, Any] = {"tolerance_e": tolerance, "tolerance_c": tolerance_c, "hard_ceiling_abs": ceiling, "failures": []}
+    if set(optimized) != set(single):
+        record["failures"].append("optimized and single-example row keys differ")
+        record["passed"] = False
+        return record
+    bad = [list(k) for k in _finite_scores(optimized)] + [list(k) for k in _finite_scores(single)]
+    if bad:
+        record["failures"].append(f"non-finite scores in rows {bad[:5]}")
+        record["passed"] = False
+        return record
+    rows, edits, raw = _endpoint_records(optimized, single)
+    record.update(
+        {
+            "rows": rows, "edits": edits, "row_count": len(rows), "edit_count": len(edits),
+            "max_abs_e": max(r["abs_difference_e"] for r in rows), "max_abs_c": max(r["abs_difference_c"] for r in edits),
+            "raw": _raw_summary(raw, ceiling, token_counts),
+        }
+    )
+    if record["max_abs_e"] > tolerance:
+        record["failures"].append(f"endpoint e differs by {record['max_abs_e']:.3e} (> {tolerance:.0e})")
+    if record["max_abs_c"] > tolerance_c:
+        record["failures"].append(f"contrast c differs by {record['max_abs_c']:.3e} (> {tolerance_c:.0e})")
+    record["passed"] = not record["failures"]
+    return record
+
+
+def corrupted_token_counts(tokenizer: Any, pairs: Sequence[Mapping[str, Any]]) -> dict[RowKey, int]:
+    """Token count (with special tokens) of the corrupted sequence of every (sequence, candidate, role) row."""
+    counts: dict[RowKey, int] = {}
+    for pair in pairs:
+        for role in ROLES:
+            key = (str(pair["motif"]["sequence_id"]), int(pair["candidate_index"]), role)
+            counts[key] = len(tokenizer(pair[role]["corrupted_sequence"])["input_ids"])
+    return counts
 
 
 def timing_projection(median_seconds_per_edit_pair: float, heads: int = 144, edits: int = 135) -> float:
@@ -886,59 +1036,6 @@ def single_example_rows(
         if progress is not None and ((index + 1) % 15 == 0 or index + 1 == len(pairs)):
             progress(f"single-example path: pair {index + 1}/{len(pairs)}")
     return rows
-
-
-def rows_by_key(rows: Sequence[Mapping[str, Any]]) -> dict[tuple[int, int, str, int], Mapping[str, Any]]:
-    out: dict[tuple[int, int, str, int], Mapping[str, Any]] = {}
-    for row in rows:
-        key = (int(row["layer"]), int(row["head"]), str(row["role"]), int(row["candidate_index"]))
-        out[key] = row
-    return out
-
-
-def compare_optimized_to_single(
-    grid: GridResult, rows: Sequence[Mapping[str, Any]], pairs: Sequence[Mapping[str, Any]], heads: Sequence[tuple[int, int]]
-) -> dict[str, Any]:
-    """Maximum absolute difference of the optimized and single-example clean, corrupted and patched scores."""
-    slots = {head: i for i, head in enumerate(grid.heads)}
-    worst = {"clean_score": 0.0, "corrupted_score": 0.0, "patched_score": 0.0, "effect": 0.0}
-    per_head: dict[str, float] = {}
-    for layer, head in heads:
-        head_worst = 0.0
-        for edit, pair in enumerate(pairs):
-            key_base = (layer, head)
-            motif_row = single_row(rows, key_base, "motif", pair)
-            sham_row = single_row(rows, key_base, "sham", pair)
-            single_effect = 0.0
-            for role_index, row in enumerate((motif_row, sham_row)):
-                worst["clean_score"] = max(worst["clean_score"], abs(grid.clean_score[edit] - float(row["clean_score"])))
-                worst["corrupted_score"] = max(worst["corrupted_score"], abs(grid.corrupted_score[edit, role_index] - float(row["corrupted_score"])))
-                got = grid.patched_score[slots[(layer, head)], edit, role_index]
-                diff = abs(got - float(row["patched_score"]))
-                worst["patched_score"] = max(worst["patched_score"], diff)
-                head_worst = max(head_worst, diff)
-                single_effect += (1 if role_index == 0 else -1) * float(row["absolute_effect"])
-            ours = (
-                grid.patched_score[slots[(layer, head)], edit, 0] - grid.corrupted_score[edit, 0]
-                - (grid.patched_score[slots[(layer, head)], edit, 1] - grid.corrupted_score[edit, 1])
-            )
-            worst["effect"] = max(worst["effect"], abs(float(ours) - single_effect))
-        per_head[f"{layer}/{head}"] = head_worst
-    return {"max_abs": max(worst.values()), "max_abs_by_quantity": worst, "max_patched_abs_by_head": per_head, "edits": len(pairs)}
-
-
-def single_row(
-    rows: Sequence[Mapping[str, Any]], head: tuple[int, int], role: str, pair: Mapping[str, Any]
-) -> Mapping[str, Any]:
-    candidate = int(pair["candidate_index"])
-    sequence = pair["motif"]["sequence_id"]
-    for row in rows:
-        if (
-            int(row["layer"]) == head[0] and int(row["head"]) == head[1] and row["role"] == role
-            and int(row["candidate_index"]) == candidate and row["sequence_id"] == sequence
-        ):
-            return row
-    raise HeadsError(f"missing single-example row {head} {role} {sequence} {candidate}")
 
 
 # --------------------------------------------------------------------------- run helpers

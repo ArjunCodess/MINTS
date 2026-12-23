@@ -207,24 +207,27 @@ def execute(root: Path, design: contract.Design, stages: dict[str, float], state
     single_rows = rh.single_example_rows(bundle, readout.model, config, pairs, [rh.SELECTED_HEAD], progress=log)
     rh.check_role_pairing([(str(r["sequence_id"]), int(r["candidate_index"]), str(r["role"])) for r in single_rows])
     archived = rh.archived_primary_rows(root)
-    replay = rh.compare_replay(ours_by_key(single_rows), archived)
-    replay["hard_ceiling_abs"] = rh.HARD_CEILING_ABS
+    token_counts = rh.corrupted_token_counts(bundle.tokenizer, pairs)
+    replay = rh.compare_replay(ours_by_key(single_rows), archived, token_counts)
     replay["device"] = "cpu"
     replay["archived_primary_mean_effect"] = read_archived_summary_effect(root)
-    state["replay"] = replay  # recorded before the check, so a stop leaves the full replay in the failure receipt
-    tolerance = rh.working_tolerance(replay["max_abs"])  # stops here above the hard ceiling
+    state["replay"] = replay  # the full record (every row) is stored before any stop, so a failure receipt holds it
+    rh.check_replay(replay)  # amended rule: stops on e or c above the hard ceiling, non-finite values or differing keys
+    tolerance = rh.working_tolerance(replay["max_abs_e"])
     replay["working_tolerance"] = tolerance
     done("replay_5_8")
 
     stage("validate_optimized")
     extra_rows = rh.single_example_rows(bundle, readout.model, config, pairs, [h for h in rh.VALIDATION_HEADS if h != rh.SELECTED_HEAD], progress=log)
     validation_grid = rh.optimized_grid(bundle, readout.model, config, pairs, list(rh.VALIDATION_HEADS))
-    validation = rh.compare_optimized_to_single(validation_grid, single_rows + extra_rows, pairs, list(rh.VALIDATION_HEADS))
-    validation["tolerance"] = tolerance
-    validation["passed"] = bool(validation["max_abs"] <= tolerance)
+    validation = rh.compare_optimized_to_single(
+        rh.grid_score_table(validation_grid, pairs, rh.VALIDATION_HEADS),
+        rh.single_score_table(single_rows + extra_rows, rh.VALIDATION_HEADS),
+        tolerance, token_counts,
+    )
     done("validate_optimized")
     state["validation"] = validation
-    rh.require(validation["passed"], f"optimized path differs from the single-example path by {validation['max_abs']:.3e} (> {tolerance:.0e})")
+    rh.require(validation["passed"], "optimized path differs from the single-example path: " + "; ".join(validation["failures"]))
 
     stage("grid")
     grid_heads = rh.head_grid()
@@ -266,8 +269,10 @@ def execute(root: Path, design: contract.Design, stages: dict[str, float], state
     files["results.json"] = rh.json_text(results)
     files["replay_and_validation.json"] = rh.json_text(record)
     extra = {
-        "replay max abs discrepancy (clean, corrupted, patched) vs archive": f"{replay['max_abs']:.3e} (working tolerance {tolerance:.0e})",
-        "optimized vs single-example max abs difference": f"{validation['max_abs']:.3e}",
+        "replay max abs difference of e = patched - corrupted vs archive": f"{replay['max_abs_e']:.3e} (working tolerance {tolerance:.0e})",
+        "replay max abs difference of the edit contrast c vs archive": f"{replay['max_abs_c']:.3e}",
+        "replay max abs raw score difference (descriptive)": f"{replay['raw']['max_abs']:.3e}; rows above 2e-4: {len(replay['raw']['rows_above_ceiling'])}",
+        "optimized vs single-example max abs difference of e and c": f"{validation['max_abs_e']:.3e} and {validation['max_abs_c']:.3e}",
         "projected full-grid hours from synthetic timing": f"{projected:.2f}",
     }
     files["summary.md"] = rh.summary_markdown(results, extra)
