@@ -46,7 +46,7 @@ All sentences are plausibly supported by their sources. Notes:
 
 ## Edits made
 
-None. No definite errors were found, so `paper/references.bib` is unchanged. The bib is hashed into the venue and
+At the 2026-12-22 audit: none. No definite errors were found, so `paper/references.bib` was unchanged. In Round 3 (2026-12-23) one entry was added, `dallatorre2025nt`; see the Round 3 section below. The bib is hashed into the venue and
 review manifests (`tools/build_venue_materials.py`, `tests/test_venue_bundle.py`, `tests/test_review_integrity.py`),
 so cosmetic edits would require regenerating those bundles and rebuilding PDFs. Do that only if the owner adopts
 the optional changes below.
@@ -68,3 +68,28 @@ No `.tex` changes are required. Optional bib enrichments (non-errors, would need
 - Confirm in a browser that Table S3 of Poulos et al. (GSE81945 supplement) has 16 rows with pooled WGS and CTCF ChIP counts.
 - Confirm the DNABERT-2 revision `7bce263b15377fc15361f52cfab88f8b586abda0` exists on Hugging Face.
 - Monitor li2026motifvocab: it is an arXiv preprint submitted to AAAI-27; update if it is accepted or its version changes.
+
+## Round 3 additions and related-work candidates (2026-12-23)
+
+**Added to `paper/references.bib` and cited in `paper/main.tex` and `paper/supplement.tex`:**
+
+| key | cited? | verified | source used | issue / fix | confidence |
+|---|---|---|---|---|---|
+| dallatorre2025nt | yes (second checkpoint, Nucleotide Transformer v2 100M) | Bibliographic identity Y; claim support NOT verified | Crossref `10.1038/s41592-024-02523-z` (title "Nucleotide Transformer: building and evaluating robust foundation models for human genomics", Nature Methods 22(2):287-297, print date 2025-02, online 2024-11-28, 15 authors Dalla-Torre ... Pierrot) | The bib uses year 2025 (print issue); Crossref `issued` is the online date 2024-11-28. The paper cites it as the model family only. It was not checked that this publication describes the v2 100M multi-species checkpoint that is actually used (revision `f34324c6fde36a4f635f0f1f06cac5d25acd6798`); the checkpoint's Hugging Face card was not re-fetched. Only the abstract-level metadata was checked. | high for metadata, unknown for v2-100M coverage |
+
+**Round 3 related-work candidates: UNVERIFIED TODO for the owner.** None of the following is in `paper/references.bib`; each comes from the planning documents or a reviewer's memory, and no title, venue, year or identifier has been checked. Do not cite before verifying bibliographic identity and that the paper supports the sentence it would back.
+
+- Geiger and colleagues, interchange interventions (UNVERIFIED).
+- Wang and colleagues, path patching on indirect-object identification (UNVERIFIED).
+- Conmy and colleagues, automated circuit discovery (UNVERIFIED).
+- Syed and colleagues, attribution patching (UNVERIFIED).
+- Meng and colleagues, causal tracing (UNVERIFIED).
+- Jain and Wallace, attention as explanation (UNVERIFIED).
+- Tang and Koo, probing of DNA language models (UNVERIFIED).
+- BEND benchmark (UNVERIFIED; the DART-Eval and BEND relationship to the retained comparison also unchecked).
+- The primary Nucleotide Transformer v2 publication for the specific 100M multi-species checkpoint, if it differs from `dallatorre2025nt` (UNVERIFIED).
+- Interpretability or sparse-autoencoder work on Nucleotide Transformer and Evo 2 (UNVERIFIED).
+
+The earlier unresolved preprint checks (arXiv 2607.19618 and 2609.28386 full text, the Zenodo and GEO pages) are unchanged. The main text still says that interchange-intervention, circuit-discovery, attribution-patching and DNA-probing literature is not reviewed, which limits the positioning.
+
+**Owner check list additions:** open the Nature Methods article and confirm that it covers the NT v2 100M multi-species model; confirm the licence terms on the Hugging Face model card (CC-BY-NC-SA-4.0 was recorded earlier; the DNABERT-2 card has no licence field); decide whether the year should be 2024 (online) or 2025 (issue).

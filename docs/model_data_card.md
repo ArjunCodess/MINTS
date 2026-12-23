@@ -11,7 +11,7 @@ A reproducible mechanistic-interpretability pipeline for genomic transformers. I
 | Model | Use | Terms recorded in this repository |
 | --- | --- | --- |
 | DNABERT-2 (pinned checkpoint `zhihan1996/DNABERT-2-117M`, revision `7bce263b15377fc15361f52cfab88f8b586abda0`) | Subject of all interpretability measurements | Upstream code is Apache-2.0. The pinned model card supplies no checkpoint license field, so checkpoint redistribution terms are **not established**. No weights are packaged; the pipeline downloads them. |
-| Nucleotide Transformer v2 100M | Historical comparison, excluded from the current claims | Recorded model-card terms are CC-BY-NC-SA-4.0. No model is packaged. |
+| Nucleotide Transformer v2 100M (`InstaDeepAI/nucleotide-transformer-v2-100m-multi-species`, revision `f34324c6fde36a4f635f0f1f06cac5d25acd6798`) | Round 3 second checkpoint: tokenizer correspondence and frozen-representation prediction on the archived CTCF cohort (final hidden state, mean-pooled, dimension 512). No head interventions, no native-endpoint run | Hugging Face model-card metadata records CC-BY-NC-SA-4.0 (non-commercial, share-alike); the card was not re-fetched in Round 3. No model weights are redistributed or packaged, and the repository only records the pinned revision. The DNABERT-2 checkpoint licence metadata remains absent (see above). Any user of the Round 3 NT results must respect the NT terms when downloading the weights. |
 
 Probes trained by MINTS (standardized, balanced logistic classifiers over mean-pooled layer-11 representations) are readouts on a frozen encoder, not fine-tuned models, and are not released as models.
 
@@ -55,3 +55,7 @@ The Round 2 benchmark uses **no biological data values**. Every benchmark value 
 ## Citation
 
 See [`CITATION.cff`](../CITATION.cff).
+
+## Round 3 additions
+
+Round 3 (`docs/round3_evidence.md`) re-uses the archived CTCF cohort and confirmation edits, the 61 mapped cases and the saved historical pairs. It adds no new dataset, genome or biological measurement. The second checkpoint is used only for tokenizer correspondence and frozen-representation prediction. Derived Round 3 outputs (per-row scores, intervals, figures) are original scientific outputs under CC-BY-4.0; they contain no checkpoint weights, no input DNA windows and no sequences beyond the genomic coordinates already in the repository. The Round 3 plan, design, code, runs and design reviews were produced by AI agents acting for the author; the reviews are not human reviews.
