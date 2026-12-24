@@ -445,5 +445,80 @@
     "ordinary_tests_passed": 841,
     "artifact_tests_passed": 48,
     "gates": "python tools/reproduce_cpu.py exited 0 on Windows (ruff, mypy over eleven files, audits, round 2, round 3 and sensitivity checks, 841 non-artifact and 48 artifact tests); python tools/build_round3.py check --strict and python tools/verify_linux_reports.py passed locally; no Linux or hosted run for these commits"
+  },
+  "final_pass_rebuild": {
+    "checked_at_utc": "2026-12-24 (local Windows rebuild; no hosted run for these commits, hosted CI will be recorded after push)",
+    "scope": "Final pass: related work integrated, planted-mechanism control (main text and supplement), reframed abstract/introduction/conclusion with the does-and-does-not-show box, workshop paper, double-blind copies, new venue abstracts and highlights. GLBIO stays within nine pages through marked omissions. paper/round2, paper/round3, paper/sensitivity, results/ and the frozen runners are unchanged. The workshop PDF uses a neutral layout; the venue style file is to be swapped in by the owner.",
+    "toolchain": {
+      "python": "CPython 3.14.0 (.venv-cpu-check)",
+      "latexmk": "4.87",
+      "pdflatex": "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
+      "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
+    },
+    "build_commands": [
+      "python tools/build_paper_artifacts.py",
+      "python tools/build_pdfs.py (main, supplement, workshop and blinded copies, built in submission/build)",
+      "python tools/build_venue_materials.py --compile (BIBINPUTS set to paper/venues)",
+      "python tools/check_blind.py --strict"
+    ],
+    "pdfs": {
+      "main": {
+        "pages": 26,
+        "sha256": "20492795c91d3454136cf4faecd09ac9253dac6ee510b394601f8f82bb812f4e"
+      },
+      "supplement": {
+        "pages": 35,
+        "sha256": "296c26b7372f45cd2adf752362ac982167de09f92bf57838ee4e94199b21ca3f"
+      },
+      "glbio": {
+        "pages": 9,
+        "sha256": "29b55014306f363330d7dbf3eb22de4f42124cf1ad0334b1f2974d25bb125534"
+      },
+      "glbio_abstract": {
+        "pages": 1,
+        "sha256": "bedf883a91176978c5f9dc75365a207dc4377f79911a6457e6207943b865670c"
+      },
+      "cbm": {
+        "pages": 26,
+        "sha256": "69f91fff42dc4bb1c0d95a17d342e7ebd5891f200fc7c26b34f67ed199166ffb"
+      }
+    },
+    "abstract_word_counts": {
+      "glbio_full_abstract": 247,
+      "glbio_community_abstract": 239,
+      "cbm_abstract": 247,
+      "ismb_portable_abstract": 239
+    },
+    "glbio_page_limit": "nine pages (GLBIO proceedings); the build is nine pages, at the limit",
+    "editable_source_zip": {
+      "sha256": "7f0f99fddba2cb6c8240322235093624b5a1f92a4e94370fd661deead431eff1",
+      "files": 49,
+      "note": "git-ignored under submission/; rebuilt by the venue builder; the bundle test checks a clean extraction"
+    },
+    "pages_visually_reviewed": "workshop all 7 pages and main pages 9-26 and supplement 19-35 at low resolution; supplement page 20 at higher resolution after the table fix; layout acceptable; some half-empty float pages remain in the extended paper and supplement",
+    "visual_review": "Low-resolution contact sheets, not a pixel comparison; the blinded PDFs were checked by tools/check_blind.py and were not re-read page by page",
+    "hosted_ci": "None for the final-pass commits (unpushed when recorded). Runs 51344378331 and 51344378375 are for 0be0c31 only.",
+    "ordinary_tests_passed": 907,
+    "artifact_tests_passed": 48,
+    "gates": "python tools/reproduce_cpu.py exited 0 on Windows (ruff and mypy over sixteen files, audits, round 2 and round 3 checks, planted control check and tests, blinded copies check, 907 non-artifact and 48 artifact tests); python tools/build_round3.py check --strict, python tools/verify_linux_reports.py, python tools/run_planted_control.py check and python tools/check_blind.py --strict passed locally; no Linux or hosted run for these commits",
+    "other_pdfs": {
+      "workshop": {
+        "pages": 7,
+        "sha256": "10757575eb9743d55a40a9487071ad3b8f54462657b9f864ead21c3918d51b00"
+      },
+      "blind_extended": {
+        "pages": 26,
+        "sha256": "6912075eed41f42ff2e5d047bf91fc821546a304672e2dd4ebe08db078cb02ac"
+      },
+      "blind_workshop": {
+        "pages": 7,
+        "sha256": "cd16aa67d9315b8221f32b64f63ef2ab1b0514201ae5429fe5ec2701435fd70c"
+      },
+      "blind_supplement": {
+        "pages": 35,
+        "sha256": "fbdae47844198b94a85d8d3fec26bd948b2d140b9f3837166ff89c558c6e7563"
+      }
+    },
+    "workshop_body_pages": 5
   }
 }
