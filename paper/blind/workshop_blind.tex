@@ -1,0 +1,94 @@
+% Workshop version. Neutral article-class layout: this is NOT an official venue style.
+% When a target workshop is chosen, replace the preamble with that workshop's style file
+% (the body uses only standard LaTeX, booktabs and natbib). Page budget: 4 to 6 pages
+% excluding references and the appendix.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,url,placeins,hyperref,xurl,longtable,framed}
+\hypersetup{hidelinks}
+\setlength{\parskip}{0pt}
+\renewenvironment{abstract}{\begin{center}\bfseries Abstract\end{center}\begin{quote}\small}{\end{quote}}
+\input{generated/numbers}
+\input{generated/round3_macros}
+\input{generated/planted_macros}
+\title{Nucleotide correspondence and control feasibility in DNABERT-2 interventions: a validity audit\\{\large Workshop version}}
+\author{Anonymous authors}\date{}
+\hypersetup{pdftitle={Nucleotide correspondence and control feasibility in DNABERT-2 interventions: a validity audit (workshop version)},pdfauthor={},pdfcreator={},pdfsubject={},pdfkeywords={}}
+\begin{document}\maketitle
+\begin{abstract}
+Activation patching in a BPE-tokenized genomic transformer can silently compare different nucleotide positions, because equal tensor shapes do not imply equal nucleotide intervals. We build a validity audit for such interventions and apply it to one checkpoint (DNABERT-2; CTCF and TATA). The audit quantifies the problem (253 of 327 TATA and 3,513 of 13,303 splice-donor saved pairs have equal token counts but different nucleotide intervals), makes selection support explicit (61 of 433 eligible natural-variant scenarios are matched, 14\%), and checks its own inference: case-level $t$ rejects a true clustered null in 0.2195 of replicates against 0.0455 at the cluster level, and a synthetic toy planted-mechanism control detects the planted head in \pcDetPlantedK{} of \pcSeeds{} seeds while its any-head test flags \pcDecoyAnyK{} and \pcNoiseAnyK{} of \pcSeeds{} null models with tiny effects. Applied to DNABERT-2, a head fixed before held-out scoring restores about 5\% of a weak trained CTCF readout's gap, but it ranks \rIIIHeadsRankBest{} of \rIIIHeadsNHeads{} (adjusted $p=\rIIIHeadsSelectedAdjP{}$), the native endpoint responds only to gross context masking, and the negative native contrast keeps its sign under every single-cluster omission. All analyses after the failed exploratory gate are retrospective; no replication or biological binding causality is established.
+\end{abstract}
+
+\section{Introduction}
+Recovering a regulatory label from a genomic language model's representation does not identify the component that carries a motif-dependent computation. Activation patching can test component use, but its reading depends on corruption, controls and metric \citep{zhang2024metrics,heimersheim2024patching}. DNA tokenization adds a concrete validity problem: with variable-length byte-pair tokens, equal row indices can refer to different nucleotide intervals after an edit, so equal tensor shapes do not establish a position-wise intervention.
+
+We study evaluation practice for this setting by building an audit and applying it, transparently, to one checkpoint and two motifs. The audit matches query spans and vocabulary identities across edits, checks channel-specific transfer and final-output restoration, records control eligibility and selection support, and uses cluster-aware inference. Our contributions, in the order the evidence supports them:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}\setlength{\parsep}{0pt}
+\item \textbf{A measured correspondence problem and a checker.} In saved historical pairs, 253 of 327 TATA and 3,513 of 13,303 splice-donor pairs have equal token counts but different intervals at some index (Section~\ref{sec:w-corr}).
+\item \textbf{Selection support made explicit.} 61 of 433 eligible scenarios (14\%) have a matched sham; conclusions are conditional on that coverage.
+\item \textbf{Calibration evidence for inference choices, with a failure region.} A frozen benchmark and a planted-mechanism control show cluster-aware inference behaving as theory predicts and show where the head audit's maximum-statistic test does not (Section~\ref{sec:w-planted}).
+\item \textbf{A sign-robust negative native contrast with quantified limits,} and a documented, regenerable evidence trail (Sections~\ref{sec:w-native} and \ref{sec:w-repro}).
+\end{enumerate}
+The same evaluations give negative results that we treat as findings about practice: a held-out effect on a fixed head did not make the head specific, the native endpoint registered gross disruption only, and a second checkpoint's residual features added nothing over a motif baseline (Section~\ref{sec:w-heads}). All are reported in full here.
+
+\begin{framed}\small
+\textbf{What this paper does and does not show.}\par\smallskip
+\textbf{Shows:} equal tensor shapes did not guarantee equal nucleotide intervals in saved pairs; natural-variant conclusions are conditional on 61 matched cases; case-level inference over-rejects under clustering; the head audit finds a planted head in a toy setting but its max-$|t|$ flag alone does not separate planted from null models; the negative native contrast is robust to cluster omission; head 5/8 is moderately unusual but not head-unique.\par\smallskip
+\textbf{Does not show:} any mechanism by which DNABERT-2 represents CTCF or TATA; anything beyond one checkpoint and two motifs (the planted control is a toy transformer on synthetic data); independent replication (analyses after the failed gate are retrospective on one cohort, with protocols frozen only in the author's git history); effects outside the 61 matched cases; biological binding causality.
+\end{framed}
+
+\section{Related work}
+Patching and its pitfalls (corruption and metric choices, direction of transfer, ablation details, dormant-pathway illusions) are well documented \citep{zhang2024metrics,heimersheim2024patching,miller2024faithfulness,makelov2024illusion}; symmetric token replacement requires equal-length prompts \citep{zhang2024metrics}, and we make no claim that position alignment is a new idea. Attention-as-explanation, probing and saliency-sanity literatures motivate treating attention summaries and probe accuracy as descriptive \citep{jain2019attention,wiegreffe2019attention,belinkov2022probing,adebayo2018sanity}. Genomic language models differ in tokenization \citep{ji2021dnabert,zhou2024dnabert2,dallatorre2025nt,nguyen2023hyenadna}; benchmarks report limited gains of pretrained representations over simple baselines on several regulatory tasks \citep{marin2024bend,patel2024dart,tang2025representational}, and native-output analyses of masked predictions exist \citep{karollus2024species,tomazdasilva2025dependencies,ali2026causal}. We make no priority claim for head-level patching in DNA models. For inference we use standard cluster resampling, add-one Monte Carlo $p$-values, Holm and maximum-statistic corrections \citep{davison1997bootstrap,phipson2010permutation,holm1979,westfall1993resampling,nichols2002permutation}; the percentile cluster bootstrap is not the bootstrap-$t$ refinement for few clusters \citep{cameron2008bootstrap}. The extended version reviews this literature in full.
+
+\section{The audit in brief}
+\paragraph{Correspondence.} For a sequence $x$ the tokenizer returns rows $i$ with nucleotide spans $s_i(x)=[a_i,b_i)$ and vocabulary identities $v_i(x)$. Strict patching requires equal spans at every patched index. For reference, alternate and sham sequences $x^{(0)},x^{(1)},x^{(2)}$, mapped correspondence keeps queries $(a,b,v)$ present in all three, with positive width, unchanged content and fixed geometry; an explicit map allows indices to differ. A separately implemented certificate checks the declared maps; it certifies the stated contract, not tokenizer provenance or biology.
+\paragraph{Controls and support.} Edits preserve base counts; shams match the substitution multiset, window width and token count where feasible. Two tight designs were shown unsatisfiable. A support audit tallies eligible and matched scenarios by cohort and candidate count and publishes a standardized description only if coverage, effective sample size and weight gates pass.
+\paragraph{Inference.} Resampling units are genomic blocks or clusters. Sign-flip and bootstrap procedures follow the cited standards; the sign-flip null assumes symmetry. Mapped queries use full-vocabulary Jensen--Shannon divergence (nats) between masked predictions, with a paired variant-minus-sham contrast over cluster means.
+\paragraph{Planted control.} Small transformers (3 layers, 8 heads) are trained on synthetic 128-base sequences with a motif planted in one layer-0 head by a convolutional side channel; five conditions (planted, replicate motif, decoy-label null, noise-label null, mechanism spread over all layer-0 heads), \pcSeeds{} seeds each. Sixteen criteria were fixed in a design file before one final run (a pilot was seen; the first launch was interrupted before any result was written).
+
+\section{Results}
+\subsection{Correspondence and selection support}\label{sec:w-corr}
+Every saved historical clean/corrupted pair has equal token counts, yet 253 of 327 TATA pairs (77.4\%) and 3,513 of 13,303 splice-donor pairs (26.4\%) differ in interval at some index; six of ten held-out TATA pairs behind a withdrawn ranking do. These count saved files, not genomic positions, and no patching result is recomputed under either scheme. A second tokenizer (Nucleotide Transformer v2, non-overlapping 6-mers) corresponds strictly by construction, a sanity check and not a robustness finding.
+
+Of 12,288 screened natural-variant scenarios, 433 are eligible and 61 (in 60 clusters) have a matched sham. Retention rose from 1 under the original rules to 61 only after complete-boundary and edit-width matching were relaxed, which permits token-width asymmetry between variant and sham: the increase is an analyst degree of freedom, not a validity gain. Three of six support strata are retained, holding 313 of 433 eligible and 60 of 61 matched cases; the standardized description ($-0.019561$ nats) is not an estimate for the 372 unmatched scenarios.
+
+\begin{table}[!tb]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Planted-mechanism control (synthetic; 20 seeds per condition; Wilson 95\% intervals). ``Detected'': head $(0,0)$ has best rank 1, adjusted $p\le0.05$ and Holm contrast $p\le0.05$; in null rows no head is special. Last column: a floor of 5\% of the planted median effect (\pcPlantedMedianEffect{} logits).}
+\label{tab:w-planted}\input{generated/planted_table_summary}\end{table}
+
+\subsection{Calibration and the planted-mechanism control}\label{sec:w-planted}
+In a frozen synthetic benchmark (20 clusters of 3, within-cluster correlation 0.7) a case-level paired $t$ test rejects a true null in 0.2195 of replicates (design effect 2.4), against 0.0455 for a cluster-level test; the sign-flip and percentile bootstrap give 0.0460 and 0.0720. A replicate-wide shared shock makes every method reject at least 0.4430 by construction.
+
+The planted control (Table~\ref{tab:w-planted}) is a toy transformer on synthetic sequences and says nothing about DNABERT-2. Ten of sixteen criteria were met. The planted head is detected (best rank, adjusted $p\le0.05$ and Holm contrast $p\le0.05$) in \pcDetPlantedK{} of \pcSeeds{} seeds (\pcDetPlantedRate{} [\pcDetPlantedLow{}, \pcDetPlantedHigh{}]) and the second motif in \pcDetRepK{} of \pcSeeds{}, below the 0.90 bar fixed in advance; among models that learned the task detection was \pcLearnedPlanted{} and \pcLearnedRep{} (post hoc). A mechanism spread over all eight layer-0 heads is detected as head $(0,0)$ in \pcDistDetK{} of \pcSeeds{} seeds. The audit does not stay silent on null models: at least one head has adjusted $p\le0.05$ in \pcDecoyAnyK{} of \pcSeeds{} decoy and \pcNoiseAnyK{} of \pcSeeds{} noise models (criteria C4 and C5 not met), though the largest mean effects are tiny (\pcDecoyMaxEffect{} and \pcNoiseMaxEffect{} logits against \pcPlantedMedianEffect{} for the planted head), and with an effect-size floor only \pcDecoyMaterialK{} and \pcNoiseMaterialK{} models are flagged. Cluster-level $t$ is near nominal where case-level $t$ is not (tight blocks: \pcClusterTight{} against \pcCaseTight{}; Gaussian anchor \pcAnchorCluster{} against \pcAnchorCase{}), but the block sign-flip maximum test has family-wise rate \pcFwerClusterTight{} (\pcFwerDecoyTight{} for the skewed decoy null), so it is miscalibrated in that region (C9 not met). The six criteria not met are C1, C2, C4, C5, C9 and C12 (Appendix~\ref{app:criteria}).
+
+
+\subsection{The native contrast: negative, sign-robust, limited}\label{sec:w-native}
+Native sensitivity (full-vocabulary Jensen--Shannon divergence of masked predictions outside the edit) was tested in an exploratory protocol with a stopping gate. Sham edits shifted predictions more than variant edits: variant minus sham $=\MappedMean{}$ nats, 95\% cluster-bootstrap interval [\MappedLow{}, \MappedHigh{}] over 61 cases, so the gate was not met and head search stopped. The sign survives every single-cluster omission (leave-one-cluster-out means in $[-0.016587,-0.013039]$), and at least 29 of 60 clusters must be removed to erase it (resampling seed 20261221); worst-case selection bounds at 14\% coverage, $[-0.5977,0.5933]$ nats, contain both signs and identify nothing outside the matched cases. Token-width asymmetry and endpoint insensitivity are not excluded: in the 11 width-matched cases the contrast is $-0.006758$ with interval $[-0.014121,0.000623]$. Masking the nearest 2 or 8 context tokens per side moves the endpoint (\rIIINativeWeakMeanJS{} and \rIIINativeStrongMeanJS{} nats against \rIIINativeShamMeanJS{} for the archived sham), so it registers gross disruption; it does not show single-nucleotide or motif-sized sensitivity, and the failed gate stays closed.
+
+\subsection{A fixed head is not a specific head}\label{sec:w-heads}
+For one head (layer 5, head 8) fixed before held-out scoring, patching the motif restores about 5\% of the clean-minus-corrupted gap of a weak trained CTCF readout (residual-only AUROC 0.6699); the motif-minus-sham effect is 0.0157 (95\% block interval [0.0066, 0.0251]; 64 sequences in 45 blocks). TATA is inconclusive; its interval is a percentile cluster bootstrap over 15 blocks and may be too narrow. Round 3 controls, frozen before they ran but retrospective on the same cohort, qualify the head result (Figure~\ref{fig:r3-heads}). The head ranks \rIIIHeadsRankBest{} of \rIIIHeadsNHeads{}, exceeds the mean of the other 143 heads (Holm $p=\rIIIHeadsAllOtherHolm{}$) but not the maximum-statistic correction (adjusted $p=\rIIIHeadsSelectedAdjP{}$), and no head reaches adjusted $p\le0.05$: it is moderately unusual, not head-unique. In a second checkpoint (Nucleotide Transformer v2), residual features give combined AUROC \rIIITransferNtCombinedAuroc{} against \rIIITransferBaselineAuroc{} for the motif baseline, and elastic-net regularization leaves the sign of the incremental comparison unchanged (\rIIIPredictionElasticCombinedMinusBaseline{} [\rIIIPredictionElasticCombinedMinusBaselineLow{}, \rIIIPredictionElasticCombinedMinusBaselineHigh{}]); no head interventions were run on that checkpoint.
+\input{generated/round3_figure_heads}
+
+\subsection{Reproducibility}\label{sec:w-repro}
+Every number above is generated from saved evidence with hashed lineage and fixed seeds. At commit \texttt{0be0c31} the hosted CPU workflow was green on Windows and Ubuntu (run 51344378331) and the strict Linux regeneration job was green in two zlib variants (run 51344378375; JSON, CSV and TeX regenerate byte for byte, PDFs by decoded content). The frozen bitwise digests of refitted L2 classifiers do not port across BLAS builds (differences at most $8.1\times10^{-14}$ in coefficients and probabilities), so the digest test is exact only on the reference BLAS. These runs predate the planted control and the final revision; later commits are not claimed.
+
+\section{Limitations and status}
+One checkpoint, two motifs and one natural-variant archive; the second checkpoint was used for tokenization and prediction only. The planted control is a toy model with a mechanism planted by construction, 20 seeds per condition, thresholds set with a pilot in view, and a design hash recorded in a run-start receipt rather than an earlier commit. Everything after the failed mapped gate, including all controls here, is retrospective on one cohort and is not independent replication. ``Frozen'' means a design file committed to the author's own git history; commit times are author-controlled.
+AI-assisted tooling was used for implementation, runs, reviews and citation checks; the reviews are not independent human review, and most citation checks read abstracts or records only.
+Effects outside the 61 matched cases, native sensitivity at motif scale, head interventions on a second checkpoint and any biological binding claim remain open.
+
+\paragraph{Availability.} An anonymous repository with the code, paper sources and build inputs, and an anonymous data deposit, are available to reviewers.
+
+\bibliographystyle{plainnat}\bibliography{references}
+
+\appendix
+\section{All sixteen planted-control criteria}
+\label{app:criteria}
+Criteria were fixed in the design file before the final run; ``NOT MET'' marks the six criteria that failed.
+\begingroup\small\renewcommand{\arraystretch}{1.05}
+\input{generated/planted_table_criteria}
+\endgroup
+\end{document}

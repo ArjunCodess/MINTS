@@ -6,7 +6,7 @@
     "src/reviewer_diagnostics.py": "8662fa350bb79826efb978dbe6972ba50ed576145615a47f50fe461db10b13a5",
     "src/variant_statistics.py": "5b676bd3f53346f1ee8c501015f021504942cd60078e520306d9c82c39e0fd34",
     "tools/audit_mapped_variant.py": "775b8152b310e95eec320f522b57203230e8f10d705cd7334769fda38f33a29e",
-    "tools/build_paper_artifacts.py": "36c5c0bba545d625eac579f4129145ee1393e60e9f2d540d2ad49def7490d4bf"
+    "tools/build_paper_artifacts.py": "0bc30ed35a0c29cfe6bb20ed24219d3bdf2fe5949cedac924871e0253989786d"
   },
   "inputs": {
     "paper/cohort_balance.tex": "ffe3b214b7eb1a861a720cf9d2d725acb2908a86c7684d1cb032d0a416af5be7",
@@ -16,6 +16,8 @@
     "paper/mapped_variant.tex": "f831ecc94f26aa492e938da5bfbaee31a4ed512d3669e9bcadb1a29c4a7a12cd",
     "paper/native_endpoint.tex": "ad04e4d2e703b5bc0309f0366b52ff8d449457072964483108c545c87c6e0995",
     "paper/native_followup.tex": "5b28acf47fffc74c33d7ca56557b506808bd19f58e43adc32f2ee69a3e471c6d",
+    "paper/planted/receipts/posthoc_training_success.txt": "dbf420d3c611a70117d1cc367ceafa375fd00c3d12301ce1a26666219332b8a5",
+    "paper/planted/summary.json": "eaf053f9c7c6cf06efad6c7aec2b73f884589cfcc71bbd33404cd81bbc45e898",
     "paper/results.tex": "44d826f54378e918b51672ead5941bc8bbe86959dbdabfee64425c969b92fadf",
     "paper/round2/support.json": "f826d07eb0bac51f3678fe08372b5e29e1d740998582602c5bdb38a0722dce8a",
     "paper/round3/report/claims.json": "ec11f92a0c6ece3c7f6434c4dd3770bf84532d23e6c47af6dbc32a1cf75f0ac3",
@@ -67,6 +69,10 @@
     "paper/generated/geometry.tex": "3800d7641be91894ed9983f55422880e436d7e6f9752756d4b0b4fd926c21ade",
     "paper/generated/interventions.tex": "d70bb5eb4c7260c10598d50f07067443ee3a4159827c079bf825554e97923298",
     "paper/generated/numbers.tex": "d357b9c4425a41c3c797b8628bf2d7bab7d0f327da6e6100d825169eca0de9e0",
+    "paper/generated/planted_macros.tex": "083aa4f800122ee736c747da6bc4fa86c5ce862d0f5b0a3973eab627f08d65a9",
+    "paper/generated/planted_table_calibration.tex": "ab057993d9f1a397ba4c2577230a65a30566019da690b4d2ea5ed30c4075616e",
+    "paper/generated/planted_table_criteria.tex": "497f7c1916f365b4c7652f66e9c2f35dbc0274ee879a67786e2fb415971ee31a",
+    "paper/generated/planted_table_summary.tex": "f76a2c062fa3227a2c9a191e6f03940fec242c8943e3cf9b58e5570a778ec980",
     "paper/generated/prediction.tex": "3a37bc132fca0447223bc14e82ff11022da98fad9247e12c0303ecbe5718be70",
     "paper/generated/round3_figure_auroc.tex": "1f6b4be622e53343201a7da3379dae271695aaa0dccde246bbd45d3d8966aa48",
     "paper/generated/round3_figure_heads.tex": "985d135cc9937e9044aba3f5b5b7b218c68624ec388e6b38d1f96426c7d75ca0",

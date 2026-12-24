@@ -236,15 +236,34 @@ def test_model_card_records_the_second_checkpoint_and_licences():
     assert "No model weights" in card or "no weights" in card.lower() or "No model is packaged" in card
 
 
-def test_citation_audit_lists_round3_candidates_only_as_unverified_todos():
+def test_citation_audit_keeps_unverified_candidates_out_of_the_bibliography():
+    """Unverified related-work candidates must stay out of ``references.bib``; verified ones must be recorded.
+
+    This replaces ``test_citation_audit_lists_round3_candidates_only_as_unverified_todos``, which forbade every
+    candidate key in the bibliography. That was right while the candidates were unverified. The final pass verified
+    them against primary sources and appended them, with the table ``Added and verified`` in the audit. The guard
+    now says: (1) the candidate list is still marked UNVERIFIED, (2) any bibliography key that matches a candidate
+    name belongs to the verified table, (3) every bibliography key has a record in the audit, and (4) the items the
+    audit lists under ``Unverified, not added`` are not in the bibliography.
+    """
     audit = text("docs/citation_audit.md")
     bib = text("paper/references.bib")
     assert "dallatorre2025nt" in bib and "dallatorre2025nt" in audit
     section = audit.split("Round 3 related-work candidates", 1)[1]
+    assert "UNVERIFIED" in section
+    verified = section.split("### Added and verified", 1)[1].split("### Unverified, not added", 1)[0]
+    verified_keys = set(re.findall(r"^\| (\w+) \|", verified, flags=re.MULTILINE)) - {"key"}
+    bib_keys = set(re.findall(r"^@\w+\{([^,\s]+),", bib, flags=re.MULTILINE))
+    assert len(verified_keys) >= 50 and verified_keys <= bib_keys
     for name in ("Geiger", "Wang", "Conmy", "Syed", "Meng", "Jain", "Tang", "BEND"):
         assert name in section, name
-        assert not re.search(name.lower() + r"\d{4}", bib.lower()), name
-    assert "UNVERIFIED" in section
+        matching = {key for key in bib_keys if key.lower().startswith(name.lower())}
+        assert matching <= verified_keys, (name, sorted(matching - verified_keys))
+    for key in sorted(bib_keys):
+        assert key in audit, f"bibliography key without a record in docs/citation_audit.md: {key}"
+    unverified = section.split("### Unverified, not added", 1)[1].split("### Seen but not added", 1)[0]
+    assert "Manski (1990)" in unverified
+    assert not any(key.startswith("manski1990") for key in bib_keys)
 
 
 # ---------------------------------------------------------------------------- venue materials
@@ -263,7 +282,7 @@ def test_venue_abstract_numbers_match_the_saved_values_and_limits():
 
 def test_glbio_candidate_stays_within_its_page_limit_and_omissions_are_marked():
     checks = json.loads(text("docs/venue_checks.json"))
-    entry = checks["round3_rebuild"]
+    entry = checks.get("final_pass_rebuild") or checks["round3_rebuild"]
     assert entry["pdfs"]["glbio"]["pages"] <= 9
     import hashlib
 
@@ -275,8 +294,8 @@ def test_glbio_candidate_stays_within_its_page_limit_and_omissions_are_marked():
     glbio = text("paper/venues/glbio.tex")
     assert "venue:glbio" not in glbio
     cbm = text("paper/venues/cbm.tex")
-    assert "Support audit and synthetic calibration (descriptive)" in cbm
-    assert "Support audit and synthetic calibration (descriptive)" not in glbio
+    assert "Selection support and synthetic calibration (descriptive)" in cbm
+    assert "Selection support and synthetic calibration (descriptive)" not in glbio
 
 
 FORBIDDEN = (
