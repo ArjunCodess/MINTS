@@ -90,6 +90,125 @@ No `.tex` changes are required. Optional bib enrichments (non-errors, would need
 - The primary Nucleotide Transformer v2 publication for the specific 100M multi-species checkpoint, if it differs from `dallatorre2025nt` (UNVERIFIED).
 - Interpretability or sparse-autoencoder work on Nucleotide Transformer and Evo 2 (UNVERIFIED).
 
-The earlier unresolved preprint checks (arXiv 2607.19618 and 2609.28386 full text, the Zenodo and GEO pages) are unchanged. The main text still says that interchange-intervention, circuit-discovery, attribution-patching and DNA-probing literature is not reviewed, which limits the positioning.
+The earlier unresolved preprint checks (arXiv 2607.19618 and 2609.28386 full text, the Zenodo and GEO pages) are unchanged. Superseded on 2026-12-24: the candidates marked UNVERIFIED above were verified in the final pass (next section), are in `paper/references.bib` and are cited in the related-work section of `paper/main.tex`; the sentence that said the interchange-intervention, circuit-discovery, attribution-patching and DNA-probing literature "is not reviewed here, which limits this positioning" was deleted.
 
 **Owner check list additions:** open the Nature Methods article and confirm that it covers the NT v2 100M multi-species model; confirm the licence terms on the Hugging Face model card (CC-BY-NC-SA-4.0 was recorded earlier; the DNABERT-2 card has no licence field); decide whether the year should be 2024 (online) or 2025 (issue).
+
+## Final pass related-work verification (2026-12-24)
+
+Scope: the 51 entries appended to `paper/references.bib` for the related-work section (written as the fragment `paper/related_work.tex`, now integrated into `paper/main.tex` section 2 and deleted). The 15 earlier entries are
+unchanged. Each record was read at a primary or index source on 2026-12-24. Semantics of "read": **A** abstract,
+**F** the relevant passage of the full text, **M** bibliographic record or title only (the cited sentence rests on
+the title and standard knowledge of the work). Where an abstract was read on arXiv or bioRxiv, the archived version
+may differ from the published one. OpenReview and JSTOR returned browser challenges; they were not bypassed.
+
+### Added and verified
+
+| key | read | URL used |
+| --- | --- | --- |
+| geiger2021causal | A | https://proceedings.neurips.cc/paper_files/paper/2021/hash/4f5c422f4d49a5a807eda27434231040-Abstract.html ; https://arxiv.org/abs/2106.02997 |
+| geiger2025abstraction | A | https://jmlr.org/papers/v26/23-0058.html ; https://arxiv.org/abs/2301.04709 |
+| vig2020mediation | A | https://proceedings.neurips.cc/paper_files/paper/2020/hash/92650b2e92217715fe312e6fa7b90d82-Abstract.html ; https://arxiv.org/abs/2004.12265 |
+| meng2022rome | A | https://proceedings.neurips.cc/paper_files/paper/2022/hash/6f1d43d5a82a37e89b0665b33bf3a182-Abstract-Conference.html ; https://arxiv.org/abs/2202.05262 |
+| wang2023ioi | A | https://iclr.cc/virtual/2023/poster/11341 ; https://arxiv.org/abs/2211.00593 |
+| goldowskydill2023path | A | https://arxiv.org/abs/2304.05969 |
+| miller2024faithfulness | A | https://arxiv.org/abs/2407.08734 |
+| makelov2024illusion | A | https://proceedings.iclr.cc/paper_files/paper/2024/hash/70b8505ac79e3e131756f793cd80eb8d-Abstract-Conference.html ; https://arxiv.org/abs/2311.17030 |
+| nanda2023attribution | F (blog, dated 2023-02-04) | https://www.neelnanda.io/mechanistic-interpretability/attribution-patching |
+| syed2024attribution | A | https://api.crossref.org/works/10.18653/v1/2024.blackboxnlp-1.25 ; https://arxiv.org/abs/2310.10348 |
+| kramar2024atp | A | https://arxiv.org/abs/2403.00745 |
+| conmy2023acdc | A | https://proceedings.neurips.cc/paper_files/paper/2023/hash/34e1dbe95d34d7ebaf99b9bcaeb5b2be-Abstract-Conference.html ; https://arxiv.org/abs/2304.14997 |
+| jain2019attention | A | https://api.crossref.org/works/10.18653/v1/N19-1357 ; https://arxiv.org/abs/1902.10186 |
+| wiegreffe2019attention | A | https://api.crossref.org/works/10.18653/v1/D19-1002 ; https://arxiv.org/abs/1908.04626 |
+| serrano2019attention | A | https://api.crossref.org/works/10.18653/v1/P19-1282 ; https://arxiv.org/abs/1906.03731 |
+| belinkov2022probing | A | https://api.crossref.org/works/10.1162/coli_a_00422 |
+| hewitt2019control | A | https://api.crossref.org/works/10.18653/v1/D19-1275 ; https://arxiv.org/abs/1909.03368 |
+| elazar2021amnesic | A | https://api.crossref.org/works/10.1162/tacl_a_00359 |
+| adebayo2018sanity | A | https://proceedings.neurips.cc/paper_files/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html ; https://arxiv.org/abs/1810.03292 |
+| huben2024sae | A | https://proceedings.iclr.cc/paper_files/paper/2024/hash/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Abstract-Conference.html ; https://arxiv.org/abs/2309.08600 |
+| bricken2023monosemanticity | A | https://transformer-circuits.pub/2023/monosemantic-features/index.html |
+| fishman2025genalm | A, F (tokenizer) | https://api.crossref.org/works/10.1093/nar/gkae1310 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC11734698/ |
+| nguyen2023hyenadna | A | https://proceedings.neurips.cc/paper_files/paper/2023/hash/86ab6927ee4ae9bde4247793c46797c7-Abstract-Conference.html ; https://arxiv.org/abs/2306.15794 |
+| schiff2024caduceus | A | https://proceedings.mlr.press/v235/schiff24a.html ; https://arxiv.org/abs/2403.03234 |
+| avsec2021enformer | A | https://api.crossref.org/works/10.1038/s41592-021-01252-x ; PubMed 34608324 |
+| linder2025borzoi | A | https://api.crossref.org/works/10.1038/s41588-024-02053-6 ; PubMed 39779956 |
+| avsec2021bpnet | A | https://api.crossref.org/works/10.1038/s41588-021-00782-6 ; PubMed 33603233 |
+| majdandzic2023gradient | A | https://api.crossref.org/works/10.1186/s13059-023-02956-3 ; PubMed 37161475 |
+| karollus2024species | A | https://api.crossref.org/works/10.1186/s13059-024-03221-x ; PubMed 38566111 |
+| tomazdasilva2025dependencies | A | https://api.crossref.org/works/10.1038/s41588-025-02347-3 ; PubMed 41073788 |
+| benegas2023gpn | A | https://api.crossref.org/works/10.1073/pnas.2311219120 ; PubMed 37883436 |
+| marin2024bend | A | https://proceedings.iclr.cc/paper_files/paper/2024/hash/429e7b31625a8b7839f9e4d6e2aa9bb9-Abstract-Conference.html ; https://arxiv.org/abs/2311.12570 |
+| tang2025representational | A | https://api.crossref.org/works/10.1186/s13059-025-03674-8 ; PubMed 40660356 |
+| brixi2026evo2 | A | https://api.crossref.org/works/10.1038/s41586-026-10176-5 ; PubMed 41781614 |
+| maiwald2025decode | A (preprint) | https://api.crossref.org/works/10.1101/2025.10.31.685860 |
+| nair2026sae | A | https://proceedings.mlr.press/v306/nair26a.html |
+| davison1997bootstrap | M | https://api.crossref.org/works/10.1017/cbo9780511802843 |
+| field2007clustered | M | https://api.crossref.org/works/10.1111/j.1467-9868.2007.00593.x |
+| cameron2015practitioner | M | https://api.crossref.org/works/10.3368/jhr.50.2.317 |
+| cameron2008bootstrap | A | https://api.crossref.org/works/10.1162/rest.90.3.414 ; https://ideas.repec.org/a/tpr/restat/v90y2008i3p414-427.html |
+| canay2017randomization | A | https://api.crossref.org/works/10.3982/ecta13081 ; https://ideas.repec.org/a/wly/emetrp/v85y2017ip1013-1030.html |
+| phipson2010permutation | A | https://api.crossref.org/works/10.2202/1544-6115.1585 ; PubMed 21044043 |
+| holm1979 | M | https://api.zbmath.org/v1/document/_search?search_string=ti%3Asequentially%20rejective%20multiple%20test%20au%3AHolm (Zbl 0402.62058: Scand. J. Stat. 6, 65-70, 1979) |
+| westfall1993resampling | M (publisher description) | https://www.wiley.com/en-us/Resampling+Based+Multiple+Testing:+Examples+and+Methods+for+p+Value+Adjustment-p-9780471557616 |
+| nichols2002permutation | A | https://api.crossref.org/works/10.1002/hbm.1058 ; PubMed 11747097 |
+| manski1989selection | A | https://api.crossref.org/works/10.2307/145818 ; https://econpapers.repec.org/article/uwpjhriss/v_3a24_3ay_3a1989_3ai_3a3_3ap_3a343-360.htm |
+| rosenbaum1987sensitivity | M | https://api.crossref.org/works/10.1093/biomet/74.1.13 |
+| gundersen2018reproducibility | A | https://ojs.aaai.org/index.php/AAAI/article/view/11503 |
+| pineau2021reproducibility | A | https://jmlr.org/papers/v22/20-303.html ; https://arxiv.org/abs/2003.12206 |
+| kapoor2023leakage | A | https://api.crossref.org/works/10.1016/j.patter.2023.100804 ; PubMed 37720327 |
+| whalen2022pitfalls | A | https://api.crossref.org/works/10.1038/s41576-021-00434-9 ; PubMed 34837041 |
+
+Record notes: proceedings author lists are used where they differ from arXiv (`huben2024sae` puts Huben first;
+`vig2020mediation` has seven authors, the arXiv expanded version nine). `bricken2023monosemanticity` and
+`brixi2026evo2` abbreviate long author lists with `and others`. `nichols2002permutation` uses the print year (2002;
+online 2001). `maiwald2025decode` is a preprint. `holm1979` has no DOI; the issue number is omitted.
+
+Existing entries re-read for the new sentences: `ji2021dnabert` (F, k-mer tokenization, PMC11025658),
+`dallatorre2025nt` (F, six-mer tokenizer, https://pmc.ncbi.nlm.nih.gov/articles/PMC11810778/), `patel2024dart`
+(A), `zhang2024metrics` (F, https://arxiv.org/html/2309.16042v2), `heimersheim2024patching` (F,
+https://arxiv.org/html/2404.15255v1), `ali2026causal` (F, https://arxiv.org/html/2607.19618v1). The last closes the
+earlier owner check: the preprint ablates individual dictionary directions and compares shifts in masked-token
+predictions at bound sites and at GC-matched motif sites outside all peaks.
+
+Claim-support finding: the body of Heimersheim and Nanda (arXiv 2404.15255v1) has no statement about aligning token
+positions or equal token counts. `paper/main.tex` cites it, with Zhang and Nanda, for "Aligning corresponding
+positions before patching is standard practice". Only Zhang and Nanda supports a related statement (symmetric token
+replacement uses equal sequence length; token alignment can make it unsuitable). The fragment cites only the latter.
+
+The Round 3 candidates listed above as unverified are now verified and cited (Geiger, Wang, Conmy, Syed, Meng,
+Jain and Wallace, Tang and colleagues, BEND, SAE work on Nucleotide Transformer and Evo 2). The primary publication
+for the NT v2 100M checkpoint remains unchecked, as before.
+
+### Unverified, not added
+
+- Manski (1990), "Nonparametric Bounds on Treatment Effects", AER: only a secondary listing was seen; the 1989
+  paper is cited instead.
+- Any attention-to-motif probing paper by Tang and Koo beyond `tang2025representational`: none was verified, and
+  that entry is not described as attention analysis.
+- Prior head-level activation patching in DNA language models: two searches found none. This was not a systematic
+  review and supports no priority claim.
+- Sources for tools and methods the paper uses without citation (JASPAR, ALiBi, EPDnew, GENCODE, elastic net, the
+  Kish effective sample size, the original bootstrap paper): not looked up in this pass.
+
+### Seen but not added (not needed for the text)
+
+Geiger et al., distributed alignment search (arXiv 2303.02536) and interchange intervention training (PMLR 162);
+Vig et al., attention in protein language models (arXiv 2006.15222); Guan et al., SAEs on a small gene language
+model (arXiv 2507.07486); Kmiec et al., Hidden State Genomics (bioRxiv 10.64898/2026.05.13.725007).
+
+### Follow-up from the verification pass, and what the integration did (2026-12-24)
+
+- `tests/test_round3_manuscript_claims.py::test_citation_audit_lists_round3_candidates_only_as_unverified_todos` forbade every candidate key in the bibliography, which was right while the candidates were unverified and wrong once they were verified. It was replaced by `test_citation_audit_keeps_unverified_candidates_out_of_the_bibliography`: the candidate list must still be marked UNVERIFIED, any bibliography key that matches a candidate name must be in the table `Added and verified`, every bibliography key must have a record in this audit, and the items under `Unverified, not added` (for example Manski 1990) must not be in the bibliography.
+- The venue bundle (`paper/venues/`) was rebuilt with `tools/build_venue_materials.py --compile`; its manifest records the new `references.bib` hash. The builder pastes the related-work text from `paper/main.tex` (no separate fragment).
+- Wording fixes applied in `paper/main.tex`: (a) the unsupported Heimersheim and Nanda citation for aligning corresponding positions was removed; only Zhang and Nanda is cited, for the narrower statement that symmetric token replacement is defined for equal-length prompts and that token alignment can make it unsuitable; (b) \"are not reviewed here, which limits this positioning\" was deleted; (c) \"aligning tokens before patching is routine in the patching literature\" was softened to a statement that token alignment is discussed in the patching literature (equal-length requirement of symmetric token replacement) with no claim that the check is novel; (d) the nucleotide-dependency precedent (Tomaz da Silva et al.) is acknowledged as the closest relative of the native endpoint; (e) Holm, Westfall and Young, Nichols and Holmes, and Phipson and Smyth are cited where those procedures are described in the methods; (f) the text notes that the TATA interval is a percentile cluster bootstrap over 15 blocks and may be too narrow (bootstrap-t refinements, Cameron et al., were not used).
+- **Owner check list for the final pass.** Entries marked **M** (Davison and Hinkley, Field and Welsh, Cameron and Miller, Holm, Westfall and Young, Rosenbaum) rest on the bibliographic record and standard knowledge of the work. Most other entries were checked at abstract level, not full text, so every sentence in the related-work section that depends on a finding of a cited paper (for example the Makelov et al. dormant-pathway statement, the Kramar et al. false-negative statement, the Brixi et al. interpretability statement and the Maiwald et al. preprint) should be confirmed against the full text before submission. The owner should also confirm that the \"Ali (2026)\" preprint characterization still matches the version cited. The related-work text and these checks were produced by AI agents; this is stated in the manuscript.
+- The primary publication for the NT v2 100M checkpoint remains unchecked.
+
+### Earlier follow-up list (items 1 and 3 are now done, item 2 is done by the rebuild)
+
+- `tests/test_round3_manuscript_claims.py::test_citation_audit_lists_round3_candidates_only_as_unverified_todos`
+  fails: it forbids keys such as `geiger2021...` in the bibliography, which was correct while those works were
+  unverified.
+- `paper/venues/manifest.json` records the previous `references.bib` hash; the venue bundle needs rebuilding.
+- `tools/build_venue_materials.py` rewrites only `\input{generated/` paths, so paste the fragment into
+  `paper/main.tex` or extend the rewrite before building venue files.
