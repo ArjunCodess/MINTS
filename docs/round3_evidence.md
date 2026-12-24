@@ -84,3 +84,7 @@ The first hosted `cpu checks` run of the Round 3 commits (run [51319958271](http
 ## Not done
 
 Independent biological positive controls, genotype- and donor-resolved validation, a fresh confirmation cohort, cross-checkpoint head interventions, additional motif families and architecture-level generalization remain future work. Submission, external deposit and push require separate authorization.
+
+## After Round 3: final pass and hosted runs of the Round 3 bundle
+
+The final pass (`docs/final_pass.md`) added a synthetic planted-mechanism control, a related-work section and reframed the paper; it did not change any Round 3 output, receipt or design file. Hosted CI at `0be0c31`, the commit that holds the Round 3 bundle: `cpu checks` [51344378331](https://github.com/ArjunCodess/MINTS/actions/runs/51344378331) (Windows on CPython 3.14.0 and Ubuntu on the floating 3.14, where four pinned-interpreter report tests skip) and `linux strict regeneration` [51344378375](https://github.com/ArjunCodess/MINTS/actions/runs/51344378375) (Ubuntu 24.04, CPython 3.14.0, both zlib variants) were green. These runs predate the final-pass commits; hosted CI will be recorded after those are pushed and none is claimed for them here. The BLAS finding above (item 2 of the hosted findings) is reported in the paper as a limit on bitwise cross-platform reproducibility of the frozen classifier digests.

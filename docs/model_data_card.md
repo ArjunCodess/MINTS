@@ -59,3 +59,10 @@ See [`CITATION.cff`](../CITATION.cff).
 ## Round 3 additions
 
 Round 3 (`docs/round3_evidence.md`) re-uses the archived CTCF cohort and confirmation edits, the 61 mapped cases and the saved historical pairs. It adds no new dataset, genome or biological measurement. The second checkpoint is used only for tokenizer correspondence and frozen-representation prediction. Derived Round 3 outputs (per-row scores, intervals, figures) are original scientific outputs under CC-BY-4.0; they contain no checkpoint weights, no input DNA windows and no sequences beyond the genomic coordinates already in the repository. The Round 3 plan, design, code, runs and design reviews were produced by AI agents acting for the author; the reviews are not human reviews.
+
+## Final-pass additions: planted-mechanism control and blinded copies
+
+- **Planted-mechanism control** (`paper/planted/`, `src/planted_control.py`, `tools/run_planted_control.py`; synthetic). Small transformers (3 layers, 8 heads, d=64) are trained from scratch on random ACGT sequences with a planted k-mer and a convolutional side channel into one layer-0 head. No pretrained weights, no biological data and no third-party model are involved; the trained toy models are not saved or released. They test the audit statistics under known ground truth and say nothing about DNABERT-2 or any biological system. 100 models (5 conditions, 20 seeds) were trained for the single final run; the outputs, a development pilot and the interrupted first launch are kept in `paper/planted/receipts/`.
+- **Related work** (`docs/citation_audit.md`): 51 entries were added to `paper/references.bib`; they are bibliographic records, not redistributed material.
+- **Blinded copies** (`paper/blind/`) are built from the same sources with identifying text removed; the CC-BY-4.0 terms of the manuscript text apply to them as to the unblinded copies.
+- Limits unchanged: one checkpoint and two motifs for every DNABERT-2 result, a second checkpoint for tokenization and prediction only, and no cross-checkpoint head intervention.
