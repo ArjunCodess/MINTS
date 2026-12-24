@@ -50,4 +50,13 @@ jobs:
           path: l2_replay_${{ matrix.os }}.json
           if-no-files-found: warn
           retention-days: 30
+      # Synthetic planted-mechanism control: verifies the stored outputs and the summary recomputed from the per-seed CSV
+      # files (no training), then its tests. Also run by tools/reproduce_cpu.py.
+      - name: Planted control check
+        run: python tools/run_planted_control.py check
+      - name: Planted control tests
+        run: python -m pytest -q -p no:cacheprovider tests/test_planted_control.py tests/test_planted_manuscript_claims.py
+      # Blinded copies: no identifying string in the blinded sources or, where pdftotext exists (hosted Ubuntu), the PDFs.
+      - name: Blinded copies check
+        run: python tools/check_blind.py
       - run: python tools/reproduce_cpu.py

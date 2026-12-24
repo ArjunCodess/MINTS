@@ -14,7 +14,8 @@ TEST_RUN_PLACEHOLDER = TEST_TEMP_ROOT / "<run>"
 NEW_MODULES = ["src/mapped_robustness.py", "src/selection_bounds.py",
                "src/round2_support.py", "src/round2_benchmark.py",
                "tools/build_sensitivity.py", "tools/build_round2.py", "tools/build_round3.py",
-               "tools/verify_linux_reports.py", "tools/reproduce_cpu.py", "src/reviewer_diagnostics.py", "tools/count_historical_correspondence.py"]
+               "tools/verify_linux_reports.py", "tools/reproduce_cpu.py", "src/reviewer_diagnostics.py", "tools/count_historical_correspondence.py",
+               "src/planted_control.py", "tools/run_planted_control.py", "tools/build_blind.py", "tools/check_blind.py", "tools/build_pdfs.py"]
 QUALITY = [
     ("ruff", [PY, "-m", "ruff", "check", "--isolated", "--no-cache", *NEW_MODULES]),
     ("mypy", [PY, "-m", "mypy", "--follow-imports=silent", "--ignore-missing-imports",
@@ -34,6 +35,11 @@ STEPS = [
     # Receipts, run history and headline estimands recomputed from the saved Round 3 outputs; PDFs by hash and
     # plotted coordinates. The strict regeneration stays in the Linux job (tools/verify_linux_reports.py).
     ("round 3 bundle check", [PY, "tools/build_round3.py", "check"]),
+    # Synthetic planted-mechanism control (paper/planted): hashes, row structure and the summary recomputed from the saved
+    # per-seed CSV files; no training. The planted tests and the blinded-copy check are surfaced as their own steps.
+    ("planted control check", [PY, "tools/run_planted_control.py", "check"]),
+    ("planted control tests", [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_planted_control.py", "tests/test_planted_manuscript_claims.py"]),
+    ("blinded copies check", [PY, "tools/check_blind.py"]),
     ("tests (not artifact)", [PY, "-m", "pytest", "-q", "-m", "not artifact",
                              "--basetemp", (TEST_RUN_PLACEHOLDER / "unit").as_posix()]),
     ("query correspondence", [PY, "tools/check_query_correspondence.py"]),

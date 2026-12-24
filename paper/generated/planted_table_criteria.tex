@@ -1,0 +1,23 @@
+\begin{longtable}{@{}l p{.49\linewidth} r l l@{}}
+\toprule
+ID & Criterion (fixed before the run) & Observed & Threshold & Outcome \\
+\midrule
+\endhead
+C1 & Detection: planted head (0,0) has best rank 1, max-$|t|$ adjusted p $\le$ 0.05 and Holm p $\le$ 0.05 for its contrast against all other heads, in at least 90\% of planted seeds & 0.85 & $\ge$ 0.9 & \textbf{NOT MET} \\
+C2 & Replication on a second planted motif (12-mer, different sequence): same detection rate $\ge$ 0.90 & 0.75 & $\ge$ 0.9 & \textbf{NOT MET} \\
+C3 & Effect size: the planted head recovers at least 10\% of the full clean-minus-corrupted contrast (median) & 0.1043 & $\ge$ 0.1 & met \\
+C4 & Null (decoy label rule), literal criterion: at most 10\% of seeds have any head with adjusted p $\le$ 0.05 & 0.55 & $\le$ 0.1 & \textbf{NOT MET} \\
+C5 & Null (pure label noise), literal criterion: at most 10\% of seeds have any head with adjusted p $\le$ 0.05 & 0.95 & $\le$ 0.1 & \textbf{NOT MET} \\
+C6 & Null (decoy), effect-size-aware: at most 10\% of seeds have a head with adjusted p $\le$ 0.05 AND $|$effect$|$ $\ge$ 5\% of the planted median effect & 0.05 & $\le$ 0.1 & met \\
+C7 & Null (noise), effect-size-aware: same as C6 & 0 & $\le$ 0.1 & met \\
+C8 & Cluster-level calibration: per-head cluster-level t rejection rate under the exact-null pool within [0.03, 0.07] & 0.06866 & between [0.03, 0.07] & met \\
+C9 & Cluster-level calibration: family-wise rate of the frozen block sign-flip max-$|t|$ test $\le$ 0.07 & 0.1959 & $\le$ 0.07 & \textbf{NOT MET} \\
+C10 & Case-level over-rejection: per-head case-level t rate exceeds the cluster-level rate by $\ge$ 0.03 (applies only if the mean within-block ICC of the effect values is $\ge$ 0.15) & 0.1723 & $\ge$ 0.03 & met \\
+C11 & Case-level over-rejection, family-wise: sequence-level sign flips exceed block-level sign flips by $\ge$ 0.03 (same ICC gate) & 0.3723 & $\ge$ 0.03 & met \\
+C12 & Mis-specification: with the side channel routed to all layer-0 heads, the median share of the top layer-0 head in the positive layer-0 effects is $\le$ 0.50 & 0.6898 & $\le$ 0.5 & \textbf{NOT MET} \\
+C13 & Mis-specification: no single layer-0 head is rank 1 in more than 50\% of distributed seeds & 0.3 & $\le$ 0.5 & met \\
+C14 & Contrast with the single-head mechanism: planted median top-head share of layer-0 effects $\ge$ 0.80 & 0.9758 & $\ge$ 0.8 & met \\
+C15 & Anchor: the same machinery on Gaussian clustered nulls (20 clusters of 3, rho 0.7, as in the repo benchmark) gives a case-level per-head t rejection rate within [0.17, 0.27] (repo reference 0.2195) & 0.2125 & between [0.17, 0.27] & met \\
+C16 & Anchor: cluster-level per-head t rejection rate on the same Gaussian nulls within [0.03, 0.07] (repo reference 0.0455) & 0.052 & between [0.03, 0.07] & met \\
+\bottomrule
+\end{longtable}
