@@ -1,0 +1,2 @@
+source,pool_sequences,mean_icc,design_effect,mean_abs_skew,mean_excess_kurtosis,heads,replicates,tests,cluster_t_rejections,case_t_rejections,cluster_fw_rejections,case_fw_rejections
+gaussian_20x3_rho0.7,1800,0.7020966062,2.404193212,0.07605462437,0.007983607035,24,500,12000,624,2550,31,355

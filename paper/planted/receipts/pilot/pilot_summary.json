@@ -1,0 +1,1849 @@
+{
+  "params": {
+    "audit_blocks": 24,
+    "audit_layout": "tight",
+    "audit_per_block": 4,
+    "batch_size": 64,
+    "block_presence_sd": 1.0,
+    "bootstrap_draws": 10000,
+    "calibration_layouts": [
+      "tight",
+      "loose"
+    ],
+    "calibration_replicates": 400,
+    "calibration_signflips": 999,
+    "d_model": 64,
+    "edits_per_sequence": 2,
+    "epochs": 20,
+    "ff_mult": 2,
+    "head_dropout": 0.5,
+    "jitter": 6,
+    "label_noise": 0.1,
+    "learning_rate": 0.005,
+    "length": 128,
+    "margin": 8,
+    "mutation_rate": 0.05,
+    "n_heads": 8,
+    "n_layers": 3,
+    "n_seeds": 3,
+    "per_block": 8,
+    "pool_blocks": 120,
+    "seed_offset": 1000,
+    "side_dim": 16,
+    "signflip_draws": 9999,
+    "train_blocks": 150,
+    "val_blocks": 40,
+    "weight_decay": 0.01
+  },
+  "purpose": "development pilot on seeds 1000+ (disjoint from the final seeds 0-19); informs the frozen design, not reported as a result",
+  "seeds": 3,
+  "started_utc": "2026-12-24T11:18:51Z",
+  "summary": {
+    "calibration": {
+      "null_decoy/loose": {
+        "case_signflip_familywise": {
+          "n": 1200,
+          "rate": 0.4041666667,
+          "successes": 485,
+          "wilson95": [
+            0.3767499633,
+            0.4321949785
+          ]
+        },
+        "case_t_per_head": {
+          "n": 28800,
+          "rate": 0.1051041667,
+          "successes": 3027,
+          "wilson95": [
+            0.1016146812,
+            0.1086989837
+          ]
+        },
+        "cluster_signflip_familywise": {
+          "n": 1200,
+          "rate": 0.3233333333,
+          "successes": 388,
+          "wilson95": [
+            0.2974684317,
+            0.3503257219
+          ]
+        },
+        "cluster_t_per_head": {
+          "n": 28800,
+          "rate": 0.07871527778,
+          "successes": 2267,
+          "wilson95": [
+            0.07566103458,
+            0.08188189126
+          ]
+        },
+        "design_effect": {
+          "max": 1.253443835,
+          "mean": 1.190465049,
+          "median": 1.198849964,
+          "min": 1.119101349,
+          "n": 3
+        },
+        "mean_icc": {
+          "max": 0.08448127834,
+          "mean": 0.06348834982,
+          "median": 0.0662833213,
+          "min": 0.03970044983,
+          "n": 3
+        },
+        "models": 3,
+        "per_model_case_t_rate": {
+          "max": 0.1148958333,
+          "mean": 0.1051041667,
+          "median": 0.1144791667,
+          "min": 0.0859375,
+          "n": 3
+        },
+        "per_model_cluster_t_rate": {
+          "max": 0.09458333333,
+          "mean": 0.07871527778,
+          "median": 0.08541666667,
+          "min": 0.05614583333,
+          "n": 3
+        },
+        "replicates": 1200,
+        "tests": 28800,
+        "wilson_note": "Wilson intervals treat tests as independent; heads, replicates and resamples of one pool are dependent, so these intervals are too narrow. The per-model ranges show the between-model spread."
+      },
+      "null_decoy/tight": {
+        "case_signflip_familywise": {
+          "n": 1200,
+          "rate": 0.7183333333,
+          "successes": 862,
+          "wilson95": [
+            0.6922176953,
+            0.7430555677
+          ]
+        },
+        "case_t_per_head": {
+          "n": 28800,
+          "rate": 0.2348611111,
+          "successes": 6764,
+          "wilson95": [
+            0.2300008268,
+            0.2397921166
+          ]
+        },
+        "cluster_signflip_familywise": {
+          "n": 1200,
+          "rate": 0.3816666667,
+          "successes": 458,
+          "wilson95": [
+            0.3545995993,
+            0.4094889375
+          ]
+        },
+        "cluster_t_per_head": {
+          "n": 28800,
+          "rate": 0.09767361111,
+          "successes": 2813,
+          "wilson95": [
+            0.09429843339,
+            0.1011561023
+          ]
+        },
+        "design_effect": {
+          "max": 2.409040854,
+          "mean": 2.224531582,
+          "median": 2.177000138,
+          "min": 2.087553754,
+          "n": 3
+        },
+        "mean_icc": {
+          "max": 0.4696802845,
+          "mean": 0.4081771939,
+          "median": 0.3923333793,
+          "min": 0.362517918,
+          "n": 3
+        },
+        "models": 3,
+        "per_model_case_t_rate": {
+          "max": 0.2544791667,
+          "mean": 0.2348611111,
+          "median": 0.2314583333,
+          "min": 0.2186458333,
+          "n": 3
+        },
+        "per_model_cluster_t_rate": {
+          "max": 0.1188541667,
+          "mean": 0.09767361111,
+          "median": 0.1016666667,
+          "min": 0.0725,
+          "n": 3
+        },
+        "replicates": 1200,
+        "tests": 28800,
+        "wilson_note": "Wilson intervals treat tests as independent; heads, replicates and resamples of one pool are dependent, so these intervals are too narrow. The per-model ranges show the between-model spread."
+      },
+      "null_noise/loose": {
+        "case_signflip_familywise": {
+          "n": 1200,
+          "rate": 0.1558333333,
+          "successes": 187,
+          "wilson95": [
+            0.1364137714,
+            0.1774493674
+          ]
+        },
+        "case_t_per_head": {
+          "n": 28800,
+          "rate": 0.1121180556,
+          "successes": 3229,
+          "wilson95": [
+            0.1085257551,
+            0.1158138167
+          ]
+        },
+        "cluster_signflip_familywise": {
+          "n": 1200,
+          "rate": 0.05333333333,
+          "successes": 64,
+          "wilson95": [
+            0.04198595757,
+            0.06753133631
+          ]
+        },
+        "cluster_t_per_head": {
+          "n": 28800,
+          "rate": 0.05180555556,
+          "successes": 1492,
+          "wilson95": [
+            0.04930510443,
+            0.05442555466
+          ]
+        },
+        "design_effect": {
+          "max": 1.649225202,
+          "mean": 1.488217345,
+          "median": 1.423222362,
+          "min": 1.392204472,
+          "n": 3
+        },
+        "mean_icc": {
+          "max": 0.2164084006,
+          "mean": 0.1627391152,
+          "median": 0.1410741208,
+          "min": 0.1307348241,
+          "n": 3
+        },
+        "models": 3,
+        "per_model_case_t_rate": {
+          "max": 0.1441666667,
+          "mean": 0.1121180556,
+          "median": 0.09791666667,
+          "min": 0.09427083333,
+          "n": 3
+        },
+        "per_model_cluster_t_rate": {
+          "max": 0.05791666667,
+          "mean": 0.05180555556,
+          "median": 0.04895833333,
+          "min": 0.04854166667,
+          "n": 3
+        },
+        "replicates": 1200,
+        "tests": 28800,
+        "wilson_note": "Wilson intervals treat tests as independent; heads, replicates and resamples of one pool are dependent, so these intervals are too narrow. The per-model ranges show the between-model spread."
+      },
+      "null_noise/tight": {
+        "case_signflip_familywise": {
+          "n": 1200,
+          "rate": 0.48,
+          "successes": 576,
+          "wilson95": [
+            0.4518418813,
+            0.5082857587
+          ]
+        },
+        "case_t_per_head": {
+          "n": 28800,
+          "rate": 0.2688194444,
+          "successes": 7742,
+          "wilson95": [
+            0.2637302354,
+            0.2739703168
+          ]
+        },
+        "cluster_signflip_familywise": {
+          "n": 1200,
+          "rate": 0.0525,
+          "successes": 63,
+          "wilson95": [
+            0.04124840486,
+            0.06660754068
+          ]
+        },
+        "cluster_t_per_head": {
+          "n": 28800,
+          "rate": 0.05364583333,
+          "successes": 1545,
+          "wilson95": [
+            0.0511026185,
+            0.05630810528
+          ]
+        },
+        "design_effect": {
+          "max": 3.02969167,
+          "mean": 2.979328452,
+          "median": 2.986757018,
+          "min": 2.921536669,
+          "n": 3
+        },
+        "mean_icc": {
+          "max": 0.6765638901,
+          "mean": 0.6597761508,
+          "median": 0.6622523393,
+          "min": 0.6405122229,
+          "n": 3
+        },
+        "models": 3,
+        "per_model_case_t_rate": {
+          "max": 0.2717708333,
+          "mean": 0.2688194444,
+          "median": 0.2682291667,
+          "min": 0.2664583333,
+          "n": 3
+        },
+        "per_model_cluster_t_rate": {
+          "max": 0.0578125,
+          "mean": 0.05364583333,
+          "median": 0.05697916667,
+          "min": 0.04614583333,
+          "n": 3
+        },
+        "replicates": 1200,
+        "tests": 28800,
+        "wilson_note": "Wilson intervals treat tests as independent; heads, replicates and resamples of one pool are dependent, so these intervals are too narrow. The per-model ranges show the between-model spread."
+      },
+      "pooled/loose": {
+        "case_signflip_familywise": {
+          "n": 2400,
+          "rate": 0.28,
+          "successes": 672,
+          "wilson95": [
+            0.2623991205,
+            0.2983040215
+          ]
+        },
+        "case_t_per_head": {
+          "n": 57600,
+          "rate": 0.1086111111,
+          "successes": 6256,
+          "wilson95": [
+            0.1060961455,
+            0.1111782783
+          ]
+        },
+        "cluster_signflip_familywise": {
+          "n": 2400,
+          "rate": 0.1883333333,
+          "successes": 452,
+          "wilson95": [
+            0.1731938669,
+            0.2044689176
+          ]
+        },
+        "cluster_t_per_head": {
+          "n": 57600,
+          "rate": 0.06526041667,
+          "successes": 3759,
+          "wilson95": [
+            0.06327226176,
+            0.067306555
+          ]
+        },
+        "design_effect": {
+          "max": 1.649225202,
+          "mean": 1.339341197,
+          "median": 1.322824154,
+          "min": 1.119101349,
+          "n": 6
+        },
+        "mean_icc": {
+          "max": 0.2164084006,
+          "mean": 0.1131137325,
+          "median": 0.1076080512,
+          "min": 0.03970044983,
+          "n": 6
+        },
+        "models": 6,
+        "replicates": 2400,
+        "tests": 57600
+      },
+      "pooled/tight": {
+        "case_signflip_familywise": {
+          "n": 2400,
+          "rate": 0.5991666667,
+          "successes": 1438,
+          "wilson95": [
+            0.579416809,
+            0.6185995778
+          ]
+        },
+        "case_t_per_head": {
+          "n": 57600,
+          "rate": 0.2518402778,
+          "successes": 14506,
+          "wilson95": [
+            0.2483120668,
+            0.2554015871
+          ]
+        },
+        "cluster_signflip_familywise": {
+          "n": 2400,
+          "rate": 0.2170833333,
+          "successes": 521,
+          "wilson95": [
+            0.201048907,
+            0.2340219896
+          ]
+        },
+        "cluster_t_per_head": {
+          "n": 57600,
+          "rate": 0.07565972222,
+          "successes": 4358,
+          "wilson95": [
+            0.07352824817,
+            0.0778477927
+          ]
+        },
+        "design_effect": {
+          "max": 3.02969167,
+          "mean": 2.601930017,
+          "median": 2.665288762,
+          "min": 2.087553754,
+          "n": 6
+        },
+        "mean_icc": {
+          "max": 0.6765638901,
+          "mean": 0.5339766724,
+          "median": 0.5550962537,
+          "min": 0.362517918,
+          "n": 6
+        },
+        "models": 6,
+        "replicates": 2400,
+        "tests": 57600
+      }
+    },
+    "conditions": {
+      "distributed": {
+        "any_head_flagged": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "layer0_flagged": {
+          "max": 7.0,
+          "mean": 5.333333333,
+          "median": 5.0,
+          "min": 4.0,
+          "n": 3
+        },
+        "layer0_rank1_head_counts": {
+          "5": 1,
+          "6": 1,
+          "7": 1
+        },
+        "layer0_top_recovery": {
+          "max": 0.1640633134,
+          "mean": 0.09025180774,
+          "median": 0.07187867442,
+          "min": 0.03481343541,
+          "n": 3
+        },
+        "layer0_top_share": {
+          "max": 0.6297675048,
+          "mean": 0.4478090888,
+          "median": 0.3920904311,
+          "min": 0.3215693304,
+          "n": 3
+        },
+        "max_abs_effect": {
+          "max": 0.6799222968,
+          "mean": 0.3953661197,
+          "median": 0.3436835939,
+          "min": 0.1624924683,
+          "n": 3
+        },
+        "mean_audit_icc": {
+          "max": 0.7544061996,
+          "mean": 0.6017937202,
+          "median": 0.5518076114,
+          "min": 0.4991673495,
+          "n": 3
+        },
+        "n_flagged": {
+          "max": 22.0,
+          "mean": 16.0,
+          "median": 18.0,
+          "min": 8.0,
+          "n": 3
+        },
+        "n_seeds": 3,
+        "selected_ci_excludes_zero": {
+          "n": 3,
+          "rate": 0.6666666667,
+          "successes": 2,
+          "wilson95": [
+            0.2076596008,
+            0.9385080553
+          ]
+        },
+        "selected_detected": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_effect": {
+          "max": 0.002672897652,
+          "mean": -0.00793560091,
+          "median": -0.007537582113,
+          "min": -0.01894211827,
+          "n": 3
+        },
+        "selected_flagged": {
+          "n": 3,
+          "rate": 0.3333333333,
+          "successes": 1,
+          "wilson95": [
+            0.06149194472,
+            0.7923403992
+          ]
+        },
+        "selected_rank1": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_rank1_and_flagged": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_recovery": {
+          "max": 0.0005726588482,
+          "mean": -0.01267494094,
+          "median": -0.001818797092,
+          "min": -0.03677868457,
+          "n": 3
+        },
+        "top_head_counts": {
+          "2/3": 2,
+          "2/4": 1
+        },
+        "total_contrast": {
+          "max": 4.66752179,
+          "mean": 3.108939774,
+          "median": 4.144267739,
+          "min": 0.5150297923,
+          "n": 3
+        },
+        "train_accuracy": {
+          "max": 0.9108333333,
+          "mean": 0.7769444444,
+          "median": 0.905,
+          "min": 0.515,
+          "n": 3
+        },
+        "val_accuracy": {
+          "max": 0.909375,
+          "mean": 0.7708333333,
+          "median": 0.88125,
+          "min": 0.521875,
+          "n": 3
+        }
+      },
+      "null_decoy": {
+        "any_head_flagged": {
+          "n": 3,
+          "rate": 0.6666666667,
+          "successes": 2,
+          "wilson95": [
+            0.2076596008,
+            0.9385080553
+          ]
+        },
+        "layer0_flagged": {
+          "max": 2.0,
+          "mean": 0.6666666667,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "layer0_rank1_head_counts": {
+          "2": 3
+        },
+        "layer0_top_recovery": {
+          "max": -0.0008223363111,
+          "mean": -0.008063734045,
+          "median": -0.009997337865,
+          "min": -0.01337152796,
+          "n": 3
+        },
+        "layer0_top_share": {
+          "max": 0.5489331437,
+          "mean": 0.4640453113,
+          "median": 0.515670967,
+          "min": 0.3275318231,
+          "n": 3
+        },
+        "max_abs_effect": {
+          "max": 0.0558127811,
+          "mean": 0.03429079919,
+          "median": 0.03435385848,
+          "min": 0.01270575798,
+          "n": 3
+        },
+        "mean_audit_icc": {
+          "max": 0.4925594884,
+          "mean": 0.3817994548,
+          "median": 0.4701188778,
+          "min": 0.1827199981,
+          "n": 3
+        },
+        "n_flagged": {
+          "max": 2.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "n_seeds": 3,
+        "selected_ci_excludes_zero": {
+          "n": 3,
+          "rate": 0.3333333333,
+          "successes": 1,
+          "wilson95": [
+            0.06149194472,
+            0.7923403992
+          ]
+        },
+        "selected_detected": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_effect": {
+          "max": -0.01270575798,
+          "mean": -0.03429079919,
+          "median": -0.03435385848,
+          "min": -0.0558127811,
+          "n": 3
+        },
+        "selected_flagged": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_rank1": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_rank1_and_flagged": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_recovery": {
+          "max": 0.5175905462,
+          "mean": 0.3018479784,
+          "median": 0.2202302242,
+          "min": 0.1677231648,
+          "n": 3
+        },
+        "top_head_counts": {
+          "0/4": 1,
+          "0/5": 1,
+          "2/7": 1
+        },
+        "total_contrast": {
+          "max": -0.07575434198,
+          "mean": -0.1131923072,
+          "median": -0.1078319175,
+          "min": -0.1559906621,
+          "n": 3
+        },
+        "train_accuracy": {
+          "max": 0.9116666667,
+          "mean": 0.9033333333,
+          "median": 0.9108333333,
+          "min": 0.8875,
+          "n": 3
+        },
+        "val_accuracy": {
+          "max": 0.8875,
+          "mean": 0.8729166667,
+          "median": 0.865625,
+          "min": 0.865625,
+          "n": 3
+        }
+      },
+      "null_noise": {
+        "any_head_flagged": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "layer0_flagged": {
+          "max": 5.0,
+          "mean": 3.666666667,
+          "median": 5.0,
+          "min": 1.0,
+          "n": 3
+        },
+        "layer0_rank1_head_counts": {
+          "0": 1,
+          "2": 2
+        },
+        "layer0_top_recovery": {
+          "max": 0.05337633022,
+          "mean": 0.01699326662,
+          "median": 0.0007818502526,
+          "min": -0.0031783806,
+          "n": 3
+        },
+        "layer0_top_share": {
+          "max": 1.0,
+          "mean": 0.8847278335,
+          "median": 1.0,
+          "min": 0.6541835006,
+          "n": 3
+        },
+        "max_abs_effect": {
+          "max": 0.0002808752603,
+          "mean": 0.0001800428383,
+          "median": 0.0001384733381,
+          "min": 0.0001207799166,
+          "n": 3
+        },
+        "mean_audit_icc": {
+          "max": 0.8124982033,
+          "mean": 0.7288338971,
+          "median": 0.7101044762,
+          "min": 0.6638990119,
+          "n": 3
+        },
+        "n_flagged": {
+          "max": 12.0,
+          "mean": 7.333333333,
+          "median": 8.0,
+          "min": 2.0,
+          "n": 3
+        },
+        "n_seeds": 3,
+        "selected_ci_excludes_zero": {
+          "n": 3,
+          "rate": 0.6666666667,
+          "successes": 2,
+          "wilson95": [
+            0.2076596008,
+            0.9385080553
+          ]
+        },
+        "selected_detected": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_effect": {
+          "max": 3.706156955e-06,
+          "mean": -6.003996129e-05,
+          "median": -4.535270273e-05,
+          "min": -0.0001384733381,
+          "n": 3
+        },
+        "selected_flagged": {
+          "n": 3,
+          "rate": 0.3333333333,
+          "successes": 1,
+          "wilson95": [
+            0.06149194472,
+            0.7923403992
+          ]
+        },
+        "selected_rank1": {
+          "n": 3,
+          "rate": 0.3333333333,
+          "successes": 1,
+          "wilson95": [
+            0.06149194472,
+            0.7923403992
+          ]
+        },
+        "selected_rank1_and_flagged": {
+          "n": 3,
+          "rate": 0.0,
+          "successes": 0,
+          "wilson95": [
+            0.0,
+            0.5614970318
+          ]
+        },
+        "selected_recovery": {
+          "max": 0.03089127243,
+          "mean": 0.003876793201,
+          "median": 0.0007818502526,
+          "min": -0.02004274308,
+          "n": 3
+        },
+        "top_head_counts": {
+          "0/3": 1,
+          "0/4": 2
+        },
+        "total_contrast": {
+          "max": 0.004740238866,
+          "mean": 0.0008401447193,
+          "median": 0.002262799186,
+          "min": -0.004482603894,
+          "n": 3
+        },
+        "train_accuracy": {
+          "max": 0.5183333333,
+          "mean": 0.5138888889,
+          "median": 0.5125,
+          "min": 0.5108333333,
+          "n": 3
+        },
+        "val_accuracy": {
+          "max": 0.496875,
+          "mean": 0.4885416667,
+          "median": 0.490625,
+          "min": 0.478125,
+          "n": 3
+        }
+      },
+      "planted": {
+        "any_head_flagged": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "layer0_flagged": {
+          "max": 8.0,
+          "mean": 5.0,
+          "median": 4.0,
+          "min": 3.0,
+          "n": 3
+        },
+        "layer0_rank1_head_counts": {
+          "0": 3
+        },
+        "layer0_top_recovery": {
+          "max": 0.2996010396,
+          "mean": 0.1921615548,
+          "median": 0.1763373213,
+          "min": 0.1005463036,
+          "n": 3
+        },
+        "layer0_top_share": {
+          "max": 1.0,
+          "mean": 0.9936278624,
+          "median": 0.9994249032,
+          "min": 0.9814586839,
+          "n": 3
+        },
+        "max_abs_effect": {
+          "max": 1.430421892,
+          "mean": 0.8802012271,
+          "median": 0.7670130925,
+          "min": 0.4431686967,
+          "n": 3
+        },
+        "mean_audit_icc": {
+          "max": 0.8149449246,
+          "mean": 0.7178326296,
+          "median": 0.6779163569,
+          "min": 0.6606366072,
+          "n": 3
+        },
+        "n_flagged": {
+          "max": 23.0,
+          "mean": 19.33333333,
+          "median": 19.0,
+          "min": 16.0,
+          "n": 3
+        },
+        "n_seeds": 3,
+        "selected_ci_excludes_zero": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_detected": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_effect": {
+          "max": 1.430421892,
+          "mean": 0.8802012271,
+          "median": 0.7670130925,
+          "min": 0.4431686967,
+          "n": 3
+        },
+        "selected_flagged": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_rank1": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_rank1_and_flagged": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_recovery": {
+          "max": 0.2996010396,
+          "mean": 0.1921615548,
+          "median": 0.1763373213,
+          "min": 0.1005463036,
+          "n": 3
+        },
+        "top_head_counts": {
+          "1/0": 1,
+          "1/1": 1,
+          "2/2": 1
+        },
+        "total_contrast": {
+          "max": 4.774422325,
+          "mean": 4.510574232,
+          "median": 4.407608048,
+          "min": 4.349692322,
+          "n": 3
+        },
+        "train_accuracy": {
+          "max": 0.9116666667,
+          "mean": 0.8988888889,
+          "median": 0.9041666667,
+          "min": 0.8808333333,
+          "n": 3
+        },
+        "val_accuracy": {
+          "max": 0.90625,
+          "mean": 0.8791666667,
+          "median": 0.884375,
+          "min": 0.846875,
+          "n": 3
+        }
+      },
+      "planted_rep": {
+        "any_head_flagged": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "layer0_flagged": {
+          "max": 8.0,
+          "mean": 7.0,
+          "median": 8.0,
+          "min": 5.0,
+          "n": 3
+        },
+        "layer0_rank1_head_counts": {
+          "0": 3
+        },
+        "layer0_top_recovery": {
+          "max": 1.032340663,
+          "mean": 0.4258735677,
+          "median": 0.1229226271,
+          "min": 0.122357413,
+          "n": 3
+        },
+        "layer0_top_share": {
+          "max": 1.0,
+          "mean": 0.983234803,
+          "median": 1.0,
+          "min": 0.9497044089,
+          "n": 3
+        },
+        "max_abs_effect": {
+          "max": 3.852405339,
+          "mean": 1.632740601,
+          "median": 0.6035197211,
+          "min": 0.4422967428,
+          "n": 3
+        },
+        "mean_audit_icc": {
+          "max": 0.8336975896,
+          "mean": 0.7131847533,
+          "median": 0.6808304409,
+          "min": 0.6250262294,
+          "n": 3
+        },
+        "n_flagged": {
+          "max": 23.0,
+          "mean": 21.0,
+          "median": 23.0,
+          "min": 17.0,
+          "n": 3
+        },
+        "n_seeds": 3,
+        "selected_ci_excludes_zero": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_detected": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_effect": {
+          "max": 3.852405339,
+          "mean": 1.632740601,
+          "median": 0.6035197211,
+          "min": 0.4422967428,
+          "n": 3
+        },
+        "selected_flagged": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_rank1": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_rank1_and_flagged": {
+          "n": 3,
+          "rate": 1.0,
+          "successes": 3,
+          "wilson95": [
+            0.4385029682,
+            1.0
+          ]
+        },
+        "selected_recovery": {
+          "max": 1.032340663,
+          "mean": 0.4258735677,
+          "median": 0.1229226271,
+          "min": 0.122357413,
+          "n": 3
+        },
+        "top_head_counts": {
+          "0/0": 3
+        },
+        "total_contrast": {
+          "max": 4.909752868,
+          "mean": 4.085421709,
+          "median": 3.731719072,
+          "min": 3.614793186,
+          "n": 3
+        },
+        "train_accuracy": {
+          "max": 0.9175,
+          "mean": 0.9083333333,
+          "median": 0.9116666667,
+          "min": 0.8958333333,
+          "n": 3
+        },
+        "val_accuracy": {
+          "max": 0.91875,
+          "mean": 0.890625,
+          "median": 0.89375,
+          "min": 0.859375,
+          "n": 3
+        }
+      }
+    },
+    "criteria": [
+      {
+        "applicable": true,
+        "description": "Detection: planted head (0,0) has best rank 1, max-|t| adjusted p <= 0.05 and Holm p <= 0.05 for its contrast against all other heads, in at least 90% of planted seeds",
+        "gate_value": null,
+        "id": "C1",
+        "met": true,
+        "metric": "conditions.planted.selected_detected.rate",
+        "op": ">=",
+        "threshold": 0.9,
+        "value": 1.0
+      },
+      {
+        "applicable": true,
+        "description": "Replication on a second planted motif (12-mer, different sequence): same detection rate >= 0.90",
+        "gate_value": null,
+        "id": "C2",
+        "met": true,
+        "metric": "conditions.planted_rep.selected_detected.rate",
+        "op": ">=",
+        "threshold": 0.9,
+        "value": 1.0
+      },
+      {
+        "applicable": true,
+        "description": "Effect size: the planted head recovers at least 10% of the full clean-minus-corrupted contrast (median)",
+        "gate_value": null,
+        "id": "C3",
+        "met": true,
+        "metric": "conditions.planted.selected_recovery.median",
+        "op": ">=",
+        "threshold": 0.1,
+        "value": 0.1763373213
+      },
+      {
+        "applicable": true,
+        "description": "Null (decoy label rule), literal criterion: at most 10% of seeds have any head with adjusted p <= 0.05",
+        "gate_value": null,
+        "id": "C4",
+        "met": false,
+        "metric": "conditions.null_decoy.any_head_flagged.rate",
+        "op": "<=",
+        "threshold": 0.1,
+        "value": 0.6666666667
+      },
+      {
+        "applicable": true,
+        "description": "Null (pure label noise), literal criterion: at most 10% of seeds have any head with adjusted p <= 0.05",
+        "gate_value": null,
+        "id": "C5",
+        "met": false,
+        "metric": "conditions.null_noise.any_head_flagged.rate",
+        "op": "<=",
+        "threshold": 0.1,
+        "value": 1.0
+      },
+      {
+        "applicable": true,
+        "description": "Null (decoy), effect-size-aware: at most 10% of seeds have a head with adjusted p <= 0.05 AND |effect| >= 5% of the planted median effect",
+        "gate_value": null,
+        "id": "C6",
+        "met": true,
+        "metric": "derived.null_decoy_material_flag.rate",
+        "op": "<=",
+        "threshold": 0.1,
+        "value": 0.0
+      },
+      {
+        "applicable": true,
+        "description": "Null (noise), effect-size-aware: same as C6",
+        "gate_value": null,
+        "id": "C7",
+        "met": true,
+        "metric": "derived.null_noise_material_flag.rate",
+        "op": "<=",
+        "threshold": 0.1,
+        "value": 0.0
+      },
+      {
+        "applicable": true,
+        "description": "Cluster-level calibration: per-head cluster-level t rejection rate under the exact-null pool within [0.03, 0.07]",
+        "gate_value": null,
+        "id": "C8",
+        "met": false,
+        "metric": "calibration.pooled/tight.cluster_t_per_head.rate",
+        "op": "between",
+        "threshold": [
+          0.03,
+          0.07
+        ],
+        "value": 0.07565972222
+      },
+      {
+        "applicable": true,
+        "description": "Cluster-level calibration: family-wise rate of the frozen block sign-flip max-|t| test <= 0.07",
+        "gate_value": null,
+        "id": "C9",
+        "met": false,
+        "metric": "calibration.pooled/tight.cluster_signflip_familywise.rate",
+        "op": "<=",
+        "threshold": 0.07,
+        "value": 0.2170833333
+      },
+      {
+        "applicable": true,
+        "description": "Case-level over-rejection: per-head case-level t rate exceeds the cluster-level rate by >= 0.03 (applies only if the mean within-block ICC of the effect values is >= 0.15)",
+        "gate_value": 0.5339766724,
+        "id": "C10",
+        "met": true,
+        "metric": "derived.case_minus_cluster_t_rate",
+        "op": ">=",
+        "threshold": 0.03,
+        "value": 0.1761805556
+      },
+      {
+        "applicable": true,
+        "description": "Case-level over-rejection, family-wise: sequence-level sign flips exceed block-level sign flips by >= 0.03 (same ICC gate)",
+        "gate_value": 0.5339766724,
+        "id": "C11",
+        "met": true,
+        "metric": "derived.case_minus_cluster_familywise_rate",
+        "op": ">=",
+        "threshold": 0.03,
+        "value": 0.3820833334
+      },
+      {
+        "applicable": true,
+        "description": "Mis-specification: with the side channel routed to all layer-0 heads, the median share of the top layer-0 head in the positive layer-0 effects is <= 0.50",
+        "gate_value": null,
+        "id": "C12",
+        "met": true,
+        "metric": "conditions.distributed.layer0_top_share.median",
+        "op": "<=",
+        "threshold": 0.5,
+        "value": 0.3920904311
+      },
+      {
+        "applicable": true,
+        "description": "Mis-specification: no single layer-0 head is rank 1 in more than 50% of distributed seeds",
+        "gate_value": null,
+        "id": "C13",
+        "met": true,
+        "metric": "derived.distributed_max_rank1_frequency",
+        "op": "<=",
+        "threshold": 0.5,
+        "value": 0.3333333333
+      },
+      {
+        "applicable": true,
+        "description": "Contrast with the single-head mechanism: planted median top-head share of layer-0 effects >= 0.80",
+        "gate_value": null,
+        "id": "C14",
+        "met": true,
+        "metric": "conditions.planted.layer0_top_share.median",
+        "op": ">=",
+        "threshold": 0.8,
+        "value": 0.9994249032
+      }
+    ],
+    "derived": {
+      "case_minus_cluster_familywise_rate": 0.3820833334,
+      "case_minus_cluster_t_rate": 0.1761805556,
+      "distributed_max_rank1_frequency": 0.3333333333,
+      "material_fraction_of_planted_effect": 0.05,
+      "material_threshold": 0.03835065463,
+      "null_decoy_material_flag": {
+        "n": 3,
+        "rate": 0.0,
+        "successes": 0,
+        "wilson95": [
+          0.0,
+          0.5614970318
+        ]
+      },
+      "null_noise_material_flag": {
+        "n": 3,
+        "rate": 0.0,
+        "successes": 0,
+        "wilson95": [
+          0.0,
+          0.5614970318
+        ]
+      },
+      "planted_median_selected_effect": 0.7670130925
+    },
+    "head_effects": {
+      "distributed": {
+        "0/0": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.00793560091
+        },
+        "0/1": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.06979972541
+        },
+        "0/2": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.08643356771
+        },
+        "0/3": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.06029144351
+        },
+        "0/4": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.1304082453
+        },
+        "0/5": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": 0.2463814755
+        },
+        "0/6": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.06204705583
+        },
+        "0/7": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.2018981375
+        },
+        "1/0": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.02267996442
+        },
+        "1/1": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.008376074658
+        },
+        "1/2": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.004505022558
+        },
+        "1/3": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.04196064442
+        },
+        "1/4": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.002440478136
+        },
+        "1/5": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.001835230997
+        },
+        "1/6": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.001432247822
+        },
+        "1/7": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.002660372139
+        },
+        "2/0": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.0001426943734
+        },
+        "2/1": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.001998560477
+        },
+        "2/2": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.0009660741392
+        },
+        "2/3": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.00411200094
+        },
+        "2/4": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.003982361392
+        },
+        "2/5": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.004837370607
+        },
+        "2/6": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.0006168710792
+        },
+        "2/7": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.002209123224
+        }
+      },
+      "null_decoy": {
+        "0/0": {
+          "flag_rate": 0.0,
+          "mean_effect": -0.03429079919
+        },
+        "0/1": {
+          "flag_rate": 0.0,
+          "mean_effect": 0.0001475292825
+        },
+        "0/2": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": 0.001075387053
+        },
+        "0/3": {
+          "flag_rate": 0.0,
+          "mean_effect": 1.742861546e-05
+        },
+        "0/4": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.0005529679928
+        },
+        "0/5": {
+          "flag_rate": 0.0,
+          "mean_effect": -0.0003136429522
+        },
+        "0/6": {
+          "flag_rate": 0.0,
+          "mean_effect": 0.0007159245304
+        },
+        "0/7": {
+          "flag_rate": 0.0,
+          "mean_effect": -0.001544156474
+        },
+        "1/0": {
+          "flag_rate": 0.0,
+          "mean_effect": -0.00131304187
+        },
+        "1/1": {
+          "flag_rate": 0.0,
+          "mean_effect": 0.0001762206407
+        },
+        "1/2": {
+          "flag_rate": 0.0,
+          "mean_effect": -0.0009801290774
+        },
+        "1/3": {
+          "flag_rate": 0.0,
+          "mean_effect": -7.367126335e-05
+        },
+        "1/4": {
+          "flag_rate": 0.0,
+          "mean_effect": 0.0002720272686
+        },
+        "1/5": {
+          "flag_rate": 0.0,
+          "mean_effect": -4.485904031e-05
+        },
+        "1/6": {
+          "flag_rate": 0.0,
+          "mean_effect": -0.00144946376
+        },
+        "1/7": {
+          "flag_rate": 0.0,
+          "mean_effect": -0.0006303323122
+        },
+        "2/0": {
+          "flag_rate": 0.0,
+          "mean_effect": -2.941605635e-05
+        },
+        "2/1": {
+          "flag_rate": 0.0,
+          "mean_effect": 8.48350529e-05
+        },
+        "2/2": {
+          "flag_rate": 0.0,
+          "mean_effect": -1.128535304e-05
+        },
+        "2/3": {
+          "flag_rate": 0.0,
+          "mean_effect": 0.0001213726743
+        },
+        "2/4": {
+          "flag_rate": 0.0,
+          "mean_effect": 3.894933291e-05
+        },
+        "2/5": {
+          "flag_rate": 0.0,
+          "mean_effect": -6.689371851e-05
+        },
+        "2/6": {
+          "flag_rate": 0.0,
+          "mean_effect": -9.695818217e-06
+        },
+        "2/7": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -6.637272113e-05
+        }
+      },
+      "null_noise": {
+        "0/0": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -6.003996129e-05
+        },
+        "0/1": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -5.212712495e-05
+        },
+        "0/2": {
+          "flag_rate": 0.0,
+          "mean_effect": -4.804435998e-05
+        },
+        "0/3": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -2.392861804e-05
+        },
+        "0/4": {
+          "flag_rate": 1.0,
+          "mean_effect": -6.159734037e-05
+        },
+        "0/5": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -2.051897091e-05
+        },
+        "0/6": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -1.346874261e-05
+        },
+        "0/7": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -2.837449493e-05
+        },
+        "1/0": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -1.861115986e-05
+        },
+        "1/1": {
+          "flag_rate": 0.0,
+          "mean_effect": -0.0001428256235
+        },
+        "1/2": {
+          "flag_rate": 0.0,
+          "mean_effect": -4.505478784e-05
+        },
+        "1/3": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -9.878992164e-05
+        },
+        "1/4": {
+          "flag_rate": 0.0,
+          "mean_effect": -3.719900269e-05
+        },
+        "1/5": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -6.826241748e-05
+        },
+        "1/6": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -9.727741905e-06
+        },
+        "1/7": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -4.009868038e-05
+        },
+        "2/0": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -1.331606796e-05
+        },
+        "2/1": {
+          "flag_rate": 0.0,
+          "mean_effect": -8.667799797e-07
+        },
+        "2/2": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -4.875246345e-05
+        },
+        "2/3": {
+          "flag_rate": 0.0,
+          "mean_effect": 6.861405079e-06
+        },
+        "2/4": {
+          "flag_rate": 0.0,
+          "mean_effect": -9.68367753e-05
+        },
+        "2/5": {
+          "flag_rate": 0.0,
+          "mean_effect": -3.958048829e-05
+        },
+        "2/6": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -1.522459045e-05
+        },
+        "2/7": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -3.968227975e-05
+        }
+      },
+      "planted": {
+        "0/0": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.8802012271
+        },
+        "0/1": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.006274086863
+        },
+        "0/2": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.002062615111
+        },
+        "0/3": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.008079992166
+        },
+        "0/4": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.01344140332
+        },
+        "0/5": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.005559380244
+        },
+        "0/6": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": -0.004983100963
+        },
+        "0/7": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.002500456991
+        },
+        "1/0": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.01635111982
+        },
+        "1/1": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.003560121507
+        },
+        "1/2": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.004212433524
+        },
+        "1/3": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.0003125881518
+        },
+        "1/4": {
+          "flag_rate": 0.3333333333,
+          "mean_effect": 0.007693558803
+        },
+        "1/5": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.006829895079
+        },
+        "1/6": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.0001910153727
+        },
+        "1/7": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.0008852092757
+        },
+        "2/0": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.0116654301
+        },
+        "2/1": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.0002421192152
+        },
+        "2/2": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.01541115155
+        },
+        "2/3": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.005241833343
+        },
+        "2/4": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.002695604227
+        },
+        "2/5": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.005237090013
+        },
+        "2/6": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.0144481311
+        },
+        "2/7": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.007970723763
+        }
+      },
+      "planted_rep": {
+        "0/0": {
+          "flag_rate": 1.0,
+          "mean_effect": 1.632740601
+        },
+        "0/1": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.0002781539742
+        },
+        "0/2": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.00267079457
+        },
+        "0/3": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.01277891603
+        },
+        "0/4": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.01898045641
+        },
+        "0/5": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.02217851222
+        },
+        "0/6": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.02984631139
+        },
+        "0/7": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.01177353143
+        },
+        "1/0": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.00203800724
+        },
+        "1/1": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.00049033166
+        },
+        "1/2": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.001180609585
+        },
+        "1/3": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.00540700291
+        },
+        "1/4": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.0002165463133
+        },
+        "1/5": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.03737818161
+        },
+        "1/6": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.007949477735
+        },
+        "1/7": {
+          "flag_rate": 1.0,
+          "mean_effect": 0.0004318634361
+        },
+        "2/0": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.001876077097
+        },
+        "2/1": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": 0.0008637321492
+        },
+        "2/2": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.006874138129
+        },
+        "2/3": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.002078615336
+        },
+        "2/4": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.002250844716
+        },
+        "2/5": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.0002718268274
+        },
+        "2/6": {
+          "flag_rate": 0.6666666667,
+          "mean_effect": -0.001156565837
+        },
+        "2/7": {
+          "flag_rate": 1.0,
+          "mean_effect": -0.002331778769
+        }
+      }
+    },
+    "heads_per_model": 24
+  },
+  "timing": {
+    "job_seconds": {
+      "distributed/0": 360.5,
+      "distributed/1": 328.8,
+      "distributed/2": 377.6,
+      "null_decoy/0": 669.8,
+      "null_decoy/1": 656.0,
+      "null_decoy/2": 644.9,
+      "null_noise/0": 631.5,
+      "null_noise/1": 633.6,
+      "null_noise/2": 630.4,
+      "planted/0": 361.4,
+      "planted/1": 372.6,
+      "planted/2": 395.7,
+      "planted_rep/0": 362.2,
+      "planted_rep/1": 377.7,
+      "planted_rep/2": 372.3
+    },
+    "jobs": 15,
+    "max_job_seconds": 669.8,
+    "peak_worker_memory_mib": 1277.9,
+    "sum_job_seconds": 7175.2,
+    "wall_seconds": 1032.8,
+    "workers": 8
+  }
+}

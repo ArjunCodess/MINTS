@@ -1,0 +1,2041 @@
+{
+  "calibration": {
+    "anchor_gaussian": {
+      "case_signflip_familywise": {
+        "n": 500,
+        "rate": 0.71,
+        "successes": 355,
+        "wilson95": [
+          0.6687451969,
+          0.7480525801
+        ]
+      },
+      "case_t_per_head": {
+        "n": 12000,
+        "rate": 0.2125,
+        "successes": 2550,
+        "wilson95": [
+          0.2052734219,
+          0.219910589
+        ]
+      },
+      "cluster_signflip_familywise": {
+        "n": 500,
+        "rate": 0.062,
+        "successes": 31,
+        "wilson95": [
+          0.04401920914,
+          0.0866597131
+        ]
+      },
+      "cluster_t_per_head": {
+        "n": 12000,
+        "rate": 0.052,
+        "successes": 624,
+        "wilson95": [
+          0.04816892304,
+          0.05611781409
+        ]
+      },
+      "design_effect": {
+        "max": 2.404193212,
+        "mean": 2.404193212,
+        "median": 2.404193212,
+        "min": 2.404193212,
+        "n": 1
+      },
+      "mean_abs_skew": {
+        "max": 0.07605462437,
+        "mean": 0.07605462437,
+        "median": 0.07605462437,
+        "min": 0.07605462437,
+        "n": 1
+      },
+      "mean_excess_kurtosis": {
+        "max": 0.007983607035,
+        "mean": 0.007983607035,
+        "median": 0.007983607035,
+        "min": 0.007983607035,
+        "n": 1
+      },
+      "mean_icc": {
+        "max": 0.7020966062,
+        "mean": 0.7020966062,
+        "median": 0.7020966062,
+        "min": 0.7020966062,
+        "n": 1
+      },
+      "models": 1,
+      "replicates": 500,
+      "tests": 12000
+    },
+    "null_decoy/loose": {
+      "case_signflip_familywise": {
+        "n": 8000,
+        "rate": 0.346,
+        "successes": 2768,
+        "wilson95": [
+          0.3356522574,
+          0.3564955677
+        ]
+      },
+      "case_t_per_head": {
+        "n": 192000,
+        "rate": 0.1083020833,
+        "successes": 20794,
+        "wilson95": [
+          0.1069198801,
+          0.1096999602
+        ]
+      },
+      "cluster_signflip_familywise": {
+        "n": 8000,
+        "rate": 0.286,
+        "successes": 2288,
+        "wilson95": [
+          0.2762022731,
+          0.2960031463
+        ]
+      },
+      "cluster_t_per_head": {
+        "n": 192000,
+        "rate": 0.08122395833,
+        "successes": 15595,
+        "wilson95": [
+          0.08001039584,
+          0.0824542779
+        ]
+      },
+      "design_effect": {
+        "max": 1.50039697,
+        "mean": 1.21285599,
+        "median": 1.186468608,
+        "min": 0.9910066551,
+        "n": 20
+      },
+      "mean_abs_skew": {
+        "max": 4.323679395,
+        "mean": 1.700481667,
+        "median": 1.595441316,
+        "min": 0.06338289473,
+        "n": 20
+      },
+      "mean_excess_kurtosis": {
+        "max": 32.6661207,
+        "mean": 13.04523006,
+        "median": 11.36615177,
+        "min": -0.3282106512,
+        "n": 20
+      },
+      "mean_icc": {
+        "max": 0.16679899,
+        "mean": 0.07095199671,
+        "median": 0.06215620267,
+        "min": -0.002997781646,
+        "n": 20
+      },
+      "models": 20,
+      "per_model_case_t_rate": {
+        "max": 0.2045833333,
+        "mean": 0.1083020833,
+        "median": 0.1031770833,
+        "min": 0.06010416667,
+        "n": 20
+      },
+      "per_model_cluster_t_rate": {
+        "max": 0.1690625,
+        "mean": 0.08122395833,
+        "median": 0.06854166667,
+        "min": 0.03791666667,
+        "n": 20
+      },
+      "replicates": 8000,
+      "tests": 192000,
+      "wilson_note": "Wilson intervals treat tests as independent; heads, replicates and resamples of one pool are dependent, so these intervals are too narrow. The per-model ranges show the between-model spread."
+    },
+    "null_decoy/tight": {
+      "case_signflip_familywise": {
+        "n": 8000,
+        "rate": 0.63125,
+        "successes": 5050,
+        "wilson95": [
+          0.620617048,
+          0.6417569646
+        ]
+      },
+      "case_t_per_head": {
+        "n": 192000,
+        "rate": 0.2151354167,
+        "successes": 41306,
+        "wilson95": [
+          0.2133031032,
+          0.2169791289
+        ]
+      },
+      "cluster_signflip_familywise": {
+        "n": 8000,
+        "rate": 0.34125,
+        "successes": 2730,
+        "wilson95": [
+          0.3309387846,
+          0.3517136001
+        ]
+      },
+      "cluster_t_per_head": {
+        "n": 192000,
+        "rate": 0.08769791667,
+        "successes": 16838,
+        "wilson95": [
+          0.08644094484,
+          0.08897138651
+        ]
+      },
+      "design_effect": {
+        "max": 3.031347602,
+        "mean": 2.15866682,
+        "median": 2.06745384,
+        "min": 1.194876573,
+        "n": 20
+      },
+      "mean_abs_skew": {
+        "max": 4.758158114,
+        "mean": 1.734166319,
+        "median": 1.538940781,
+        "min": 0.06263515037,
+        "n": 20
+      },
+      "mean_excess_kurtosis": {
+        "max": 42.499613,
+        "mean": 14.11981243,
+        "median": 13.30242022,
+        "min": -0.08333074782,
+        "n": 20
+      },
+      "mean_icc": {
+        "max": 0.6771158674,
+        "mean": 0.3862222734,
+        "median": 0.3558179466,
+        "min": 0.06495885775,
+        "n": 20
+      },
+      "models": 20,
+      "per_model_case_t_rate": {
+        "max": 0.2811458333,
+        "mean": 0.2151354167,
+        "median": 0.225,
+        "min": 0.0940625,
+        "n": 20
+      },
+      "per_model_cluster_t_rate": {
+        "max": 0.1776041667,
+        "mean": 0.08769791667,
+        "median": 0.08255208333,
+        "min": 0.04083333333,
+        "n": 20
+      },
+      "replicates": 8000,
+      "tests": 192000,
+      "wilson_note": "Wilson intervals treat tests as independent; heads, replicates and resamples of one pool are dependent, so these intervals are too narrow. The per-model ranges show the between-model spread."
+    },
+    "null_noise/loose": {
+      "case_signflip_familywise": {
+        "n": 8000,
+        "rate": 0.15975,
+        "successes": 1278,
+        "wilson95": [
+          0.1518851918,
+          0.1679414155
+        ]
+      },
+      "case_t_per_head": {
+        "n": 192000,
+        "rate": 0.110078125,
+        "successes": 21135,
+        "wilson95": [
+          0.1086859317,
+          0.1114859207
+        ]
+      },
+      "cluster_signflip_familywise": {
+        "n": 8000,
+        "rate": 0.057875,
+        "successes": 463,
+        "wilson95": [
+          0.05296717554,
+          0.06320722192
+        ]
+      },
+      "cluster_t_per_head": {
+        "n": 192000,
+        "rate": 0.051578125,
+        "successes": 9903,
+        "wilson95": [
+          0.05059775899,
+          0.05257643434
+        ]
+      },
+      "design_effect": {
+        "max": 1.68703901,
+        "mean": 1.496028562,
+        "median": 1.495519764,
+        "min": 1.356204534,
+        "n": 20
+      },
+      "mean_abs_skew": {
+        "max": 0.5026782454,
+        "mean": 0.2565210742,
+        "median": 0.2373914123,
+        "min": 0.09952715396,
+        "n": 20
+      },
+      "mean_excess_kurtosis": {
+        "max": 1.648015743,
+        "mean": 0.133056021,
+        "median": -0.02956043418,
+        "min": -0.2982813304,
+        "n": 20
+      },
+      "mean_icc": {
+        "max": 0.2290130032,
+        "mean": 0.165342854,
+        "median": 0.1651732545,
+        "min": 0.1187348446,
+        "n": 20
+      },
+      "models": 20,
+      "per_model_case_t_rate": {
+        "max": 0.1544791667,
+        "mean": 0.110078125,
+        "median": 0.1100520833,
+        "min": 0.08541666667,
+        "n": 20
+      },
+      "per_model_cluster_t_rate": {
+        "max": 0.06177083333,
+        "mean": 0.051578125,
+        "median": 0.05223958333,
+        "min": 0.03770833333,
+        "n": 20
+      },
+      "replicates": 8000,
+      "tests": 192000,
+      "wilson_note": "Wilson intervals treat tests as independent; heads, replicates and resamples of one pool are dependent, so these intervals are too narrow. The per-model ranges show the between-model spread."
+    },
+    "null_noise/tight": {
+      "case_signflip_familywise": {
+        "n": 8000,
+        "rate": 0.505,
+        "successes": 4040,
+        "wilson95": [
+          0.4940442455,
+          0.5159509549
+        ]
+      },
+      "case_t_per_head": {
+        "n": 192000,
+        "rate": 0.266765625,
+        "successes": 51219,
+        "wilson95": [
+          0.2647920436,
+          0.2687485391
+        ]
+      },
+      "cluster_signflip_familywise": {
+        "n": 8000,
+        "rate": 0.0505,
+        "successes": 404,
+        "wilson95": [
+          0.0459136434,
+          0.05551783334
+        ]
+      },
+      "cluster_t_per_head": {
+        "n": 192000,
+        "rate": 0.04961458333,
+        "successes": 9526,
+        "wilson95": [
+          0.04865226523,
+          0.05059492333
+        ]
+      },
+      "design_effect": {
+        "max": 3.282486452,
+        "mean": 3.047454383,
+        "median": 3.026723793,
+        "min": 2.833991967,
+        "n": 20
+      },
+      "mean_abs_skew": {
+        "max": 0.3384507567,
+        "mean": 0.2130457541,
+        "median": 0.2036967449,
+        "min": 0.1097562545,
+        "n": 20
+      },
+      "mean_excess_kurtosis": {
+        "max": 1.063347516,
+        "mean": 0.1381849663,
+        "median": 0.1076673014,
+        "min": -0.2743184379,
+        "n": 20
+      },
+      "mean_icc": {
+        "max": 0.7608288175,
+        "mean": 0.6824847942,
+        "median": 0.675574598,
+        "min": 0.6113306556,
+        "n": 20
+      },
+      "models": 20,
+      "per_model_case_t_rate": {
+        "max": 0.3047916667,
+        "mean": 0.266765625,
+        "median": 0.2673958333,
+        "min": 0.2392708333,
+        "n": 20
+      },
+      "per_model_cluster_t_rate": {
+        "max": 0.06239583333,
+        "mean": 0.04961458333,
+        "median": 0.05020833333,
+        "min": 0.03635416667,
+        "n": 20
+      },
+      "replicates": 8000,
+      "tests": 192000,
+      "wilson_note": "Wilson intervals treat tests as independent; heads, replicates and resamples of one pool are dependent, so these intervals are too narrow. The per-model ranges show the between-model spread."
+    },
+    "pooled/loose": {
+      "case_signflip_familywise": {
+        "n": 16000,
+        "rate": 0.252875,
+        "successes": 4046,
+        "wilson95": [
+          0.2461998641,
+          0.2596687724
+        ]
+      },
+      "case_t_per_head": {
+        "n": 384000,
+        "rate": 0.1091901042,
+        "successes": 41929,
+        "wilson95": [
+          0.1082075801,
+          0.1101804474
+        ]
+      },
+      "cluster_signflip_familywise": {
+        "n": 16000,
+        "rate": 0.1719375,
+        "successes": 2751,
+        "wilson95": [
+          0.1661697961,
+          0.1778626959
+        ]
+      },
+      "cluster_t_per_head": {
+        "n": 384000,
+        "rate": 0.06640104167,
+        "successes": 25498,
+        "wilson95": [
+          0.06561787208,
+          0.06719288644
+        ]
+      },
+      "design_effect": {
+        "max": 1.68703901,
+        "mean": 1.354442276,
+        "median": 1.415754511,
+        "min": 0.9910066551,
+        "n": 40
+      },
+      "mean_abs_skew": {
+        "max": 4.323679395,
+        "mean": 0.9785013709,
+        "median": 0.3411256521,
+        "min": 0.06338289473,
+        "n": 40
+      },
+      "mean_excess_kurtosis": {
+        "max": 32.6661207,
+        "mean": 6.589143042,
+        "median": 0.3185293554,
+        "min": -0.3282106512,
+        "n": 40
+      },
+      "mean_icc": {
+        "max": 0.2290130032,
+        "mean": 0.1181474253,
+        "median": 0.1385848371,
+        "min": -0.002997781646,
+        "n": 40
+      },
+      "models": 40,
+      "replicates": 16000,
+      "tests": 384000
+    },
+    "pooled/tight": {
+      "case_signflip_familywise": {
+        "n": 16000,
+        "rate": 0.568125,
+        "successes": 9090,
+        "wilson95": [
+          0.5604343624,
+          0.575782933
+        ]
+      },
+      "case_t_per_head": {
+        "n": 384000,
+        "rate": 0.2409505208,
+        "successes": 92525,
+        "wilson95": [
+          0.239600479,
+          0.2423057456
+        ]
+      },
+      "cluster_signflip_familywise": {
+        "n": 16000,
+        "rate": 0.195875,
+        "successes": 3134,
+        "wilson95": [
+          0.1897988109,
+          0.2020971895
+        ]
+      },
+      "cluster_t_per_head": {
+        "n": 384000,
+        "rate": 0.06865625,
+        "successes": 26364,
+        "wilson95": [
+          0.06786076454,
+          0.06946036553
+        ]
+      },
+      "design_effect": {
+        "max": 3.282486452,
+        "mean": 2.603060601,
+        "median": 2.973328167,
+        "min": 1.194876573,
+        "n": 40
+      },
+      "mean_abs_skew": {
+        "max": 4.758158114,
+        "mean": 0.9736060364,
+        "median": 0.2929243294,
+        "min": 0.06263515037,
+        "n": 40
+      },
+      "mean_excess_kurtosis": {
+        "max": 42.499613,
+        "mean": 7.128998697,
+        "median": 0.3648244128,
+        "min": -0.2743184379,
+        "n": 40
+      },
+      "mean_icc": {
+        "max": 0.7608288175,
+        "mean": 0.5343535338,
+        "median": 0.6577760556,
+        "min": 0.06495885775,
+        "n": 40
+      },
+      "models": 40,
+      "replicates": 16000,
+      "tests": 384000
+    }
+  },
+  "conditions": {
+    "distributed": {
+      "any_head_flagged": {
+        "n": 20,
+        "rate": 1.0,
+        "successes": 20,
+        "wilson95": [
+          0.8388748419,
+          1.0
+        ]
+      },
+      "layer0_flagged": {
+        "max": 6.0,
+        "mean": 3.0,
+        "median": 2.5,
+        "min": 0.0,
+        "n": 20
+      },
+      "layer0_rank1_head_counts": {
+        "0": 1,
+        "1": 1,
+        "2": 3,
+        "3": 2,
+        "4": 6,
+        "5": 2,
+        "7": 5
+      },
+      "layer0_top_recovery": {
+        "max": 0.3128982562,
+        "mean": 0.07127035022,
+        "median": 0.03005402296,
+        "min": -0.0003830232123,
+        "n": 20
+      },
+      "layer0_top_share": {
+        "max": 1.0,
+        "mean": 0.6820996137,
+        "median": 0.6898422133,
+        "min": 0.2665061112,
+        "n": 19
+      },
+      "max_abs_effect": {
+        "max": 0.9682019368,
+        "mean": 0.3053774622,
+        "median": 0.2144248045,
+        "min": 0.06012330879,
+        "n": 20
+      },
+      "mean_audit_icc": {
+        "max": 0.8858799245,
+        "mean": 0.7117295002,
+        "median": 0.702582894,
+        "min": 0.5016841544,
+        "n": 20
+      },
+      "n_flagged": {
+        "max": 20.0,
+        "mean": 14.0,
+        "median": 14.0,
+        "min": 7.0,
+        "n": 20
+      },
+      "n_seeds": 20,
+      "selected_ci_excludes_zero": {
+        "n": 20,
+        "rate": 0.5,
+        "successes": 10,
+        "wilson95": [
+          0.2992980082,
+          0.7007019918
+        ]
+      },
+      "selected_detected": {
+        "n": 20,
+        "rate": 0.0,
+        "successes": 0,
+        "wilson95": [
+          0.0,
+          0.1611251581
+        ]
+      },
+      "selected_effect": {
+        "max": 0.3591167713,
+        "mean": -0.01681485113,
+        "median": -3.718452839e-05,
+        "min": -0.5033658306,
+        "n": 20
+      },
+      "selected_flagged": {
+        "n": 20,
+        "rate": 0.35,
+        "successes": 7,
+        "wilson95": [
+          0.1811918241,
+          0.5671457233
+        ]
+      },
+      "selected_rank1": {
+        "n": 20,
+        "rate": 0.05,
+        "successes": 1,
+        "wilson95": [
+          0.008881448801,
+          0.2361311934
+        ]
+      },
+      "selected_rank1_and_flagged": {
+        "n": 20,
+        "rate": 0.0,
+        "successes": 0,
+        "wilson95": [
+          0.0,
+          0.1611251581
+        ]
+      },
+      "selected_recovery": {
+        "max": 0.1011584762,
+        "mean": -0.007176307473,
+        "median": -8.326637614e-06,
+        "min": -0.157518194,
+        "n": 20
+      },
+      "top_head_counts": {
+        "0/4": 2,
+        "0/6": 1,
+        "1/2": 3,
+        "1/5": 1,
+        "1/6": 1,
+        "2/0": 1,
+        "2/1": 3,
+        "2/2": 2,
+        "2/3": 3,
+        "2/4": 1,
+        "2/5": 1,
+        "2/7": 1
+      },
+      "total_contrast": {
+        "max": 5.890061667,
+        "mean": 3.763763234,
+        "median": 3.57153451,
+        "min": 1.488466213,
+        "n": 20
+      },
+      "train_accuracy": {
+        "max": 0.905,
+        "mean": 0.8645,
+        "median": 0.8845833333,
+        "min": 0.7541666667,
+        "n": 20
+      },
+      "val_accuracy": {
+        "max": 0.928125,
+        "mean": 0.84859375,
+        "median": 0.8421875,
+        "min": 0.715625,
+        "n": 20
+      }
+    },
+    "null_decoy": {
+      "any_head_flagged": {
+        "n": 20,
+        "rate": 0.55,
+        "successes": 11,
+        "wilson95": [
+          0.3420853425,
+          0.7418021417
+        ]
+      },
+      "layer0_flagged": {
+        "max": 2.0,
+        "mean": 0.25,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 20
+      },
+      "layer0_rank1_head_counts": {
+        "0": 7,
+        "1": 2,
+        "2": 2,
+        "3": 3,
+        "4": 2,
+        "5": 1,
+        "6": 2,
+        "7": 1
+      },
+      "layer0_top_recovery": {
+        "max": 11.1276606,
+        "mean": -12.39663882,
+        "median": 0.00184614088,
+        "min": -241.7128581,
+        "n": 20
+      },
+      "layer0_top_share": {
+        "max": 1.0,
+        "mean": 0.7439478027,
+        "median": 0.7545524865,
+        "min": 0.3664682673,
+        "n": 20
+      },
+      "max_abs_effect": {
+        "max": 0.07787591421,
+        "mean": 0.01667226517,
+        "median": 0.01051693348,
+        "min": 0.0001082139594,
+        "n": 20
+      },
+      "mean_audit_icc": {
+        "max": 0.761319616,
+        "mean": 0.388671979,
+        "median": 0.388658682,
+        "min": 0.1029713897,
+        "n": 20
+      },
+      "n_flagged": {
+        "max": 7.0,
+        "mean": 1.15,
+        "median": 1.0,
+        "min": 0.0,
+        "n": 20
+      },
+      "n_seeds": 20,
+      "selected_ci_excludes_zero": {
+        "n": 20,
+        "rate": 0.3,
+        "successes": 6,
+        "wilson95": [
+          0.1454772449,
+          0.5189728184
+        ]
+      },
+      "selected_detected": {
+        "n": 20,
+        "rate": 0.05,
+        "successes": 1,
+        "wilson95": [
+          0.008881448801,
+          0.2361311934
+        ]
+      },
+      "selected_effect": {
+        "max": 0.07787591421,
+        "mean": 0.001661179546,
+        "median": 0.00025629754,
+        "min": -0.03264748709,
+        "n": 20
+      },
+      "selected_flagged": {
+        "n": 20,
+        "rate": 0.05,
+        "successes": 1,
+        "wilson95": [
+          0.008881448801,
+          0.2361311934
+        ]
+      },
+      "selected_rank1": {
+        "n": 20,
+        "rate": 0.35,
+        "successes": 7,
+        "wilson95": [
+          0.1811918241,
+          0.5671457233
+        ]
+      },
+      "selected_rank1_and_flagged": {
+        "n": 20,
+        "rate": 0.05,
+        "successes": 1,
+        "wilson95": [
+          0.008881448801,
+          0.2361311934
+        ]
+      },
+      "selected_recovery": {
+        "max": 525.0521824,
+        "mean": 26.16911688,
+        "median": -0.002151632378,
+        "min": -6.962413594,
+        "n": 20
+      },
+      "top_head_counts": {
+        "0/0": 2,
+        "0/4": 1,
+        "0/5": 2,
+        "1/0": 1,
+        "1/3": 1,
+        "1/5": 1,
+        "1/6": 1,
+        "2/1": 1,
+        "2/2": 1,
+        "2/3": 2,
+        "2/4": 2,
+        "2/5": 2,
+        "2/6": 1,
+        "2/7": 2
+      },
+      "total_contrast": {
+        "max": 0.1724982265,
+        "mean": -0.01252572467,
+        "median": 0.002991317762,
+        "min": -0.3209263453,
+        "n": 20
+      },
+      "train_accuracy": {
+        "max": 0.9116666667,
+        "mean": 0.8349583333,
+        "median": 0.8995833334,
+        "min": 0.5141666667,
+        "n": 20
+      },
+      "val_accuracy": {
+        "max": 0.925,
+        "mean": 0.81375,
+        "median": 0.8640625,
+        "min": 0.496875,
+        "n": 20
+      }
+    },
+    "null_noise": {
+      "any_head_flagged": {
+        "n": 20,
+        "rate": 0.95,
+        "successes": 19,
+        "wilson95": [
+          0.7638688066,
+          0.9911185512
+        ]
+      },
+      "layer0_flagged": {
+        "max": 8.0,
+        "mean": 2.35,
+        "median": 1.5,
+        "min": 0.0,
+        "n": 20
+      },
+      "layer0_rank1_head_counts": {
+        "0": 4,
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 3,
+        "6": 4,
+        "7": 3
+      },
+      "layer0_top_recovery": {
+        "max": 0.5918915167,
+        "mean": 0.08116484617,
+        "median": 0.01046154047,
+        "min": -0.1201237573,
+        "n": 20
+      },
+      "layer0_top_share": {
+        "max": 1.0,
+        "mean": 0.6491793145,
+        "median": 0.6877595642,
+        "min": 0.3019731753,
+        "n": 18
+      },
+      "max_abs_effect": {
+        "max": 0.001235319854,
+        "mean": 0.0003223045211,
+        "median": 0.000227752423,
+        "min": 2.375772359e-05,
+        "n": 20
+      },
+      "mean_audit_icc": {
+        "max": 0.8244964867,
+        "mean": 0.6909457105,
+        "median": 0.7194366462,
+        "min": 0.3561293074,
+        "n": 20
+      },
+      "n_flagged": {
+        "max": 16.0,
+        "mean": 5.75,
+        "median": 4.0,
+        "min": 0.0,
+        "n": 20
+      },
+      "n_seeds": 20,
+      "selected_ci_excludes_zero": {
+        "n": 20,
+        "rate": 0.45,
+        "successes": 9,
+        "wilson95": [
+          0.2581978583,
+          0.6579146575
+        ]
+      },
+      "selected_detected": {
+        "n": 20,
+        "rate": 0.0,
+        "successes": 0,
+        "wilson95": [
+          0.0,
+          0.1611251581
+        ]
+      },
+      "selected_effect": {
+        "max": 0.0002532650105,
+        "mean": 2.259522649e-05,
+        "median": 7.199954173e-06,
+        "min": -0.0001725437469,
+        "n": 20
+      },
+      "selected_flagged": {
+        "n": 20,
+        "rate": 0.3,
+        "successes": 6,
+        "wilson95": [
+          0.1454772449,
+          0.5189728184
+        ]
+      },
+      "selected_rank1": {
+        "n": 20,
+        "rate": 0.1,
+        "successes": 2,
+        "wilson95": [
+          0.02786648121,
+          0.3010336452
+        ]
+      },
+      "selected_rank1_and_flagged": {
+        "n": 20,
+        "rate": 0.0,
+        "successes": 0,
+        "wilson95": [
+          0.0,
+          0.1611251581
+        ]
+      },
+      "selected_recovery": {
+        "max": 0.2333578296,
+        "mean": 0.02551089219,
+        "median": 0.004452901924,
+        "min": -0.1201237573,
+        "n": 20
+      },
+      "top_head_counts": {
+        "0/1": 2,
+        "0/3": 1,
+        "0/4": 1,
+        "0/5": 1,
+        "0/7": 1,
+        "1/0": 1,
+        "1/1": 1,
+        "1/3": 2,
+        "1/5": 2,
+        "1/6": 1,
+        "2/0": 1,
+        "2/3": 1,
+        "2/4": 3,
+        "2/7": 2
+      },
+      "total_contrast": {
+        "max": 0.01735809729,
+        "mean": 0.001794499959,
+        "median": 0.0006772417643,
+        "min": -0.007473205061,
+        "n": 20
+      },
+      "train_accuracy": {
+        "max": 0.5475,
+        "mean": 0.5180416667,
+        "median": 0.51625,
+        "min": 0.5016666667,
+        "n": 20
+      },
+      "val_accuracy": {
+        "max": 0.578125,
+        "mean": 0.49359375,
+        "median": 0.490625,
+        "min": 0.44375,
+        "n": 20
+      }
+    },
+    "planted": {
+      "any_head_flagged": {
+        "n": 20,
+        "rate": 0.95,
+        "successes": 19,
+        "wilson95": [
+          0.7638688066,
+          0.9911185512
+        ]
+      },
+      "layer0_flagged": {
+        "max": 8.0,
+        "mean": 4.6,
+        "median": 4.5,
+        "min": 0.0,
+        "n": 20
+      },
+      "layer0_rank1_head_counts": {
+        "0": 18,
+        "2": 1,
+        "3": 1
+      },
+      "layer0_top_recovery": {
+        "max": 3.49609222,
+        "mean": 0.3146301994,
+        "median": 0.1043177071,
+        "min": -0.09404174902,
+        "n": 20
+      },
+      "layer0_top_share": {
+        "max": 1.0,
+        "mean": 0.8815155612,
+        "median": 0.9757903753,
+        "min": 0.2694894684,
+        "n": 20
+      },
+      "max_abs_effect": {
+        "max": 2.184591903,
+        "mean": 0.5634304258,
+        "median": 0.381881596,
+        "min": 6.967817899e-05,
+        "n": 20
+      },
+      "mean_audit_icc": {
+        "max": 0.9061178816,
+        "mean": 0.7215998891,
+        "median": 0.7411487465,
+        "min": 0.3529303411,
+        "n": 20
+      },
+      "n_flagged": {
+        "max": 24.0,
+        "mean": 16.0,
+        "median": 17.5,
+        "min": 0.0,
+        "n": 20
+      },
+      "n_seeds": 20,
+      "selected_ci_excludes_zero": {
+        "n": 20,
+        "rate": 0.95,
+        "successes": 19,
+        "wilson95": [
+          0.7638688066,
+          0.9911185512
+        ]
+      },
+      "selected_detected": {
+        "n": 20,
+        "rate": 0.85,
+        "successes": 17,
+        "wilson95": [
+          0.6395811353,
+          0.9476312541
+        ]
+      },
+      "selected_effect": {
+        "max": 2.184591903,
+        "mean": 0.5634207558,
+        "median": 0.381881596,
+        "min": 3.274235254e-05,
+        "n": 20
+      },
+      "selected_flagged": {
+        "n": 20,
+        "rate": 0.9,
+        "successes": 18,
+        "wilson95": [
+          0.6989663548,
+          0.9721335188
+        ]
+      },
+      "selected_rank1": {
+        "n": 20,
+        "rate": 0.9,
+        "successes": 18,
+        "wilson95": [
+          0.6989663548,
+          0.9721335188
+        ]
+      },
+      "selected_rank1_and_flagged": {
+        "n": 20,
+        "rate": 0.85,
+        "successes": 17,
+        "wilson95": [
+          0.6395811353,
+          0.9476312541
+        ]
+      },
+      "selected_recovery": {
+        "max": 1.652024785,
+        "mean": 0.2249193653,
+        "median": 0.1043177071,
+        "min": -0.04419099558,
+        "n": 20
+      },
+      "top_head_counts": {
+        "0/0": 4,
+        "0/1": 1,
+        "0/3": 1,
+        "1/5": 1,
+        "1/6": 2,
+        "2/0": 1,
+        "2/1": 1,
+        "2/2": 3,
+        "2/3": 2,
+        "2/6": 1,
+        "2/7": 3
+      },
+      "total_contrast": {
+        "max": 5.450622016,
+        "mean": 3.474993806,
+        "median": 4.333808057,
+        "min": -0.0007409281485,
+        "n": 20
+      },
+      "train_accuracy": {
+        "max": 0.9133333333,
+        "mean": 0.8380416667,
+        "median": 0.8970833333,
+        "min": 0.5375,
+        "n": 20
+      },
+      "val_accuracy": {
+        "max": 0.915625,
+        "mean": 0.81078125,
+        "median": 0.8703125,
+        "min": 0.459375,
+        "n": 20
+      }
+    },
+    "planted_rep": {
+      "any_head_flagged": {
+        "n": 20,
+        "rate": 0.85,
+        "successes": 17,
+        "wilson95": [
+          0.6395811353,
+          0.9476312541
+        ]
+      },
+      "layer0_flagged": {
+        "max": 8.0,
+        "mean": 2.8,
+        "median": 2.5,
+        "min": 0.0,
+        "n": 20
+      },
+      "layer0_rank1_head_counts": {
+        "0": 15,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      },
+      "layer0_top_recovery": {
+        "max": 0.6248046853,
+        "mean": -0.04016025835,
+        "median": 0.08934400822,
+        "min": -2.902038676,
+        "n": 20
+      },
+      "layer0_top_share": {
+        "max": 1.0,
+        "mean": 0.8917397431,
+        "median": 0.991449433,
+        "min": 0.4493237105,
+        "n": 20
+      },
+      "max_abs_effect": {
+        "max": 2.969651994,
+        "mean": 0.4483809336,
+        "median": 0.3109829756,
+        "min": 3.060639331e-05,
+        "n": 20
+      },
+      "mean_audit_icc": {
+        "max": 0.848774564,
+        "mean": 0.6024595211,
+        "median": 0.6188704031,
+        "min": 0.3420413229,
+        "n": 20
+      },
+      "n_flagged": {
+        "max": 24.0,
+        "mean": 13.35,
+        "median": 16.0,
+        "min": 0.0,
+        "n": 20
+      },
+      "n_seeds": 20,
+      "selected_ci_excludes_zero": {
+        "n": 20,
+        "rate": 0.75,
+        "successes": 15,
+        "wilson95": [
+          0.5312991224,
+          0.8881382986
+        ]
+      },
+      "selected_detected": {
+        "n": 20,
+        "rate": 0.75,
+        "successes": 15,
+        "wilson95": [
+          0.5312991224,
+          0.8881382986
+        ]
+      },
+      "selected_effect": {
+        "max": 2.969651994,
+        "mean": 0.44635759,
+        "median": 0.3109829756,
+        "min": -0.01584157472,
+        "n": 20
+      },
+      "selected_flagged": {
+        "n": 20,
+        "rate": 0.75,
+        "successes": 15,
+        "wilson95": [
+          0.5312991224,
+          0.8881382986
+        ]
+      },
+      "selected_rank1": {
+        "n": 20,
+        "rate": 0.75,
+        "successes": 15,
+        "wilson95": [
+          0.5312991224,
+          0.8881382986
+        ]
+      },
+      "selected_rank1_and_flagged": {
+        "n": 20,
+        "rate": 0.75,
+        "successes": 15,
+        "wilson95": [
+          0.5312991224,
+          0.8881382986
+        ]
+      },
+      "selected_recovery": {
+        "max": 0.6248046853,
+        "mean": 0.1064133164,
+        "median": 0.08934400822,
+        "min": -0.003558454577,
+        "n": 20
+      },
+      "top_head_counts": {
+        "0/0": 5,
+        "0/3": 1,
+        "0/4": 1,
+        "0/5": 1,
+        "1/0": 1,
+        "1/1": 1,
+        "1/5": 2,
+        "1/6": 1,
+        "1/7": 1,
+        "2/0": 2,
+        "2/3": 1,
+        "2/5": 1,
+        "2/6": 1,
+        "2/7": 1
+      },
+      "total_contrast": {
+        "max": 5.805139248,
+        "mean": 2.909445444,
+        "median": 3.549270988,
+        "min": -0.007684238852,
+        "n": 20
+      },
+      "train_accuracy": {
+        "max": 0.9183333333,
+        "mean": 0.7770833333,
+        "median": 0.8825,
+        "min": 0.4925,
+        "n": 20
+      },
+      "val_accuracy": {
+        "max": 0.925,
+        "mean": 0.76625,
+        "median": 0.85625,
+        "min": 0.465625,
+        "n": 20
+      }
+    }
+  },
+  "criteria": [
+    {
+      "applicable": true,
+      "description": "Detection: planted head (0,0) has best rank 1, max-|t| adjusted p <= 0.05 and Holm p <= 0.05 for its contrast against all other heads, in at least 90% of planted seeds",
+      "gate_value": null,
+      "id": "C1",
+      "met": false,
+      "metric": "conditions.planted.selected_detected.rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 0.85
+    },
+    {
+      "applicable": true,
+      "description": "Replication on a second planted motif (12-mer, different sequence): same detection rate >= 0.90",
+      "gate_value": null,
+      "id": "C2",
+      "met": false,
+      "metric": "conditions.planted_rep.selected_detected.rate",
+      "op": ">=",
+      "threshold": 0.9,
+      "value": 0.75
+    },
+    {
+      "applicable": true,
+      "description": "Effect size: the planted head recovers at least 10% of the full clean-minus-corrupted contrast (median)",
+      "gate_value": null,
+      "id": "C3",
+      "met": true,
+      "metric": "conditions.planted.selected_recovery.median",
+      "op": ">=",
+      "threshold": 0.1,
+      "value": 0.1043177071
+    },
+    {
+      "applicable": true,
+      "description": "Null (decoy label rule), literal criterion: at most 10% of seeds have any head with adjusted p <= 0.05",
+      "gate_value": null,
+      "id": "C4",
+      "met": false,
+      "metric": "conditions.null_decoy.any_head_flagged.rate",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.55
+    },
+    {
+      "applicable": true,
+      "description": "Null (pure label noise), literal criterion: at most 10% of seeds have any head with adjusted p <= 0.05",
+      "gate_value": null,
+      "id": "C5",
+      "met": false,
+      "metric": "conditions.null_noise.any_head_flagged.rate",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.95
+    },
+    {
+      "applicable": true,
+      "description": "Null (decoy), effect-size-aware: at most 10% of seeds have a head with adjusted p <= 0.05 AND |effect| >= 5% of the planted median effect",
+      "gate_value": null,
+      "id": "C6",
+      "met": true,
+      "metric": "derived.null_decoy_material_flag.rate",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.05
+    },
+    {
+      "applicable": true,
+      "description": "Null (noise), effect-size-aware: same as C6",
+      "gate_value": null,
+      "id": "C7",
+      "met": true,
+      "metric": "derived.null_noise_material_flag.rate",
+      "op": "<=",
+      "threshold": 0.1,
+      "value": 0.0
+    },
+    {
+      "applicable": true,
+      "description": "Cluster-level calibration: per-head cluster-level t rejection rate under the exact-null pool within [0.03, 0.07]",
+      "gate_value": null,
+      "id": "C8",
+      "met": true,
+      "metric": "calibration.pooled/tight.cluster_t_per_head.rate",
+      "op": "between",
+      "threshold": [
+        0.03,
+        0.07
+      ],
+      "value": 0.06865625
+    },
+    {
+      "applicable": true,
+      "description": "Cluster-level calibration: family-wise rate of the frozen block sign-flip max-|t| test <= 0.07",
+      "gate_value": null,
+      "id": "C9",
+      "met": false,
+      "metric": "calibration.pooled/tight.cluster_signflip_familywise.rate",
+      "op": "<=",
+      "threshold": 0.07,
+      "value": 0.195875
+    },
+    {
+      "applicable": true,
+      "description": "Case-level over-rejection: per-head case-level t rate exceeds the cluster-level rate by >= 0.03 (applies only if the mean within-block ICC of the effect values is >= 0.15)",
+      "gate_value": 0.5343535338,
+      "id": "C10",
+      "met": true,
+      "metric": "derived.case_minus_cluster_t_rate",
+      "op": ">=",
+      "threshold": 0.03,
+      "value": 0.1722942708
+    },
+    {
+      "applicable": true,
+      "description": "Case-level over-rejection, family-wise: sequence-level sign flips exceed block-level sign flips by >= 0.03 (same ICC gate)",
+      "gate_value": 0.5343535338,
+      "id": "C11",
+      "met": true,
+      "metric": "derived.case_minus_cluster_familywise_rate",
+      "op": ">=",
+      "threshold": 0.03,
+      "value": 0.37225
+    },
+    {
+      "applicable": true,
+      "description": "Mis-specification: with the side channel routed to all layer-0 heads, the median share of the top layer-0 head in the positive layer-0 effects is <= 0.50",
+      "gate_value": null,
+      "id": "C12",
+      "met": false,
+      "metric": "conditions.distributed.layer0_top_share.median",
+      "op": "<=",
+      "threshold": 0.5,
+      "value": 0.6898422133
+    },
+    {
+      "applicable": true,
+      "description": "Mis-specification: no single layer-0 head is rank 1 in more than 50% of distributed seeds",
+      "gate_value": null,
+      "id": "C13",
+      "met": true,
+      "metric": "derived.distributed_max_rank1_frequency",
+      "op": "<=",
+      "threshold": 0.5,
+      "value": 0.3
+    },
+    {
+      "applicable": true,
+      "description": "Contrast with the single-head mechanism: planted median top-head share of layer-0 effects >= 0.80",
+      "gate_value": null,
+      "id": "C14",
+      "met": true,
+      "metric": "conditions.planted.layer0_top_share.median",
+      "op": ">=",
+      "threshold": 0.8,
+      "value": 0.9757903753
+    },
+    {
+      "applicable": true,
+      "description": "Anchor: the same machinery on Gaussian clustered nulls (20 clusters of 3, rho 0.7, as in the repo benchmark) gives a case-level per-head t rejection rate within [0.17, 0.27] (repo reference 0.2195)",
+      "gate_value": null,
+      "id": "C15",
+      "met": true,
+      "metric": "calibration.anchor_gaussian.case_t_per_head.rate",
+      "op": "between",
+      "threshold": [
+        0.17,
+        0.27
+      ],
+      "value": 0.2125
+    },
+    {
+      "applicable": true,
+      "description": "Anchor: cluster-level per-head t rejection rate on the same Gaussian nulls within [0.03, 0.07] (repo reference 0.0455)",
+      "gate_value": null,
+      "id": "C16",
+      "met": true,
+      "metric": "calibration.anchor_gaussian.cluster_t_per_head.rate",
+      "op": "between",
+      "threshold": [
+        0.03,
+        0.07
+      ],
+      "value": 0.052
+    }
+  ],
+  "derived": {
+    "case_minus_cluster_familywise_rate": 0.37225,
+    "case_minus_cluster_t_rate": 0.1722942708,
+    "distributed_max_rank1_frequency": 0.3,
+    "material_fraction_of_planted_effect": 0.05,
+    "material_threshold": 0.0190940798,
+    "null_decoy_material_flag": {
+      "n": 20,
+      "rate": 0.05,
+      "successes": 1,
+      "wilson95": [
+        0.008881448801,
+        0.2361311934
+      ]
+    },
+    "null_noise_material_flag": {
+      "n": 20,
+      "rate": 0.0,
+      "successes": 0,
+      "wilson95": [
+        0.0,
+        0.1611251581
+      ]
+    },
+    "planted_median_selected_effect": 0.381881596
+  },
+  "head_effects": {
+    "distributed": {
+      "0/0": {
+        "flag_rate": 0.35,
+        "mean_effect": -0.01681485113
+      },
+      "0/1": {
+        "flag_rate": 0.35,
+        "mean_effect": -0.01164055418
+      },
+      "0/2": {
+        "flag_rate": 0.4,
+        "mean_effect": -0.006091364067
+      },
+      "0/3": {
+        "flag_rate": 0.35,
+        "mean_effect": -0.006664521479
+      },
+      "0/4": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.06772743237
+      },
+      "0/5": {
+        "flag_rate": 0.3,
+        "mean_effect": -0.00572948241
+      },
+      "0/6": {
+        "flag_rate": 0.25,
+        "mean_effect": -0.01995967772
+      },
+      "0/7": {
+        "flag_rate": 0.4,
+        "mean_effect": 0.08480519573
+      },
+      "1/0": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.02554309682
+      },
+      "1/1": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.007340641618
+      },
+      "1/2": {
+        "flag_rate": 0.8,
+        "mean_effect": 0.002545250341
+      },
+      "1/3": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.003096907632
+      },
+      "1/4": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.005275936364
+      },
+      "1/5": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.01759395819
+      },
+      "1/6": {
+        "flag_rate": 0.55,
+        "mean_effect": 0.007238068333
+      },
+      "1/7": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.02022855194
+      },
+      "2/0": {
+        "flag_rate": 0.7,
+        "mean_effect": 0.001925869721
+      },
+      "2/1": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.001255712021
+      },
+      "2/2": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.0006473239577
+      },
+      "2/3": {
+        "flag_rate": 0.8,
+        "mean_effect": 0.003907432169
+      },
+      "2/4": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.002800123024
+      },
+      "2/5": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.002209787488
+      },
+      "2/6": {
+        "flag_rate": 0.8,
+        "mean_effect": 0.002390197698
+      },
+      "2/7": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.001538937399
+      }
+    },
+    "null_decoy": {
+      "0/0": {
+        "flag_rate": 0.05,
+        "mean_effect": 0.001661179546
+      },
+      "0/1": {
+        "flag_rate": 0.0,
+        "mean_effect": -0.0009483187849
+      },
+      "0/2": {
+        "flag_rate": 0.05,
+        "mean_effect": 0.0007883224745
+      },
+      "0/3": {
+        "flag_rate": 0.05,
+        "mean_effect": 0.000213055735
+      },
+      "0/4": {
+        "flag_rate": 0.0,
+        "mean_effect": 0.0002126927502
+      },
+      "0/5": {
+        "flag_rate": 0.1,
+        "mean_effect": 0.0002603503247
+      },
+      "0/6": {
+        "flag_rate": 0.0,
+        "mean_effect": -0.00103048285
+      },
+      "0/7": {
+        "flag_rate": 0.0,
+        "mean_effect": -0.000142063361
+      },
+      "1/0": {
+        "flag_rate": 0.05,
+        "mean_effect": -0.000511295742
+      },
+      "1/1": {
+        "flag_rate": 0.05,
+        "mean_effect": -0.0002761069409
+      },
+      "1/2": {
+        "flag_rate": 0.05,
+        "mean_effect": 1.80966527e-06
+      },
+      "1/3": {
+        "flag_rate": 0.0,
+        "mean_effect": -7.46131974e-05
+      },
+      "1/4": {
+        "flag_rate": 0.05,
+        "mean_effect": -3.669254681e-05
+      },
+      "1/5": {
+        "flag_rate": 0.05,
+        "mean_effect": -0.0002384251898
+      },
+      "1/6": {
+        "flag_rate": 0.1,
+        "mean_effect": -0.0003609221841
+      },
+      "1/7": {
+        "flag_rate": 0.0,
+        "mean_effect": -9.146445375e-05
+      },
+      "2/0": {
+        "flag_rate": 0.0,
+        "mean_effect": -3.656524059e-05
+      },
+      "2/1": {
+        "flag_rate": 0.1,
+        "mean_effect": -3.281686804e-05
+      },
+      "2/2": {
+        "flag_rate": 0.0,
+        "mean_effect": -4.82505905e-06
+      },
+      "2/3": {
+        "flag_rate": 0.1,
+        "mean_effect": -8.67454956e-05
+      },
+      "2/4": {
+        "flag_rate": 0.1,
+        "mean_effect": -3.936157203e-05
+      },
+      "2/5": {
+        "flag_rate": 0.05,
+        "mean_effect": 1.025724463e-05
+      },
+      "2/6": {
+        "flag_rate": 0.05,
+        "mean_effect": 3.146228701e-05
+      },
+      "2/7": {
+        "flag_rate": 0.15,
+        "mean_effect": 3.954417843e-05
+      }
+    },
+    "null_noise": {
+      "0/0": {
+        "flag_rate": 0.3,
+        "mean_effect": 2.259522649e-05
+      },
+      "0/1": {
+        "flag_rate": 0.35,
+        "mean_effect": -1.398462952e-05
+      },
+      "0/2": {
+        "flag_rate": 0.25,
+        "mean_effect": -1.156885771e-05
+      },
+      "0/3": {
+        "flag_rate": 0.4,
+        "mean_effect": -5.937158267e-05
+      },
+      "0/4": {
+        "flag_rate": 0.25,
+        "mean_effect": -5.456088427e-06
+      },
+      "0/5": {
+        "flag_rate": 0.25,
+        "mean_effect": 3.403206025e-05
+      },
+      "0/6": {
+        "flag_rate": 0.3,
+        "mean_effect": 6.280069039e-06
+      },
+      "0/7": {
+        "flag_rate": 0.25,
+        "mean_effect": 1.24575626e-05
+      },
+      "1/0": {
+        "flag_rate": 0.4,
+        "mean_effect": 8.601987397e-06
+      },
+      "1/1": {
+        "flag_rate": 0.35,
+        "mean_effect": -9.970724565e-06
+      },
+      "1/2": {
+        "flag_rate": 0.2,
+        "mean_effect": -8.08304288e-06
+      },
+      "1/3": {
+        "flag_rate": 0.15,
+        "mean_effect": 2.526035457e-05
+      },
+      "1/4": {
+        "flag_rate": 0.25,
+        "mean_effect": 4.621301192e-05
+      },
+      "1/5": {
+        "flag_rate": 0.2,
+        "mean_effect": -1.315416457e-05
+      },
+      "1/6": {
+        "flag_rate": 0.2,
+        "mean_effect": 1.070234857e-05
+      },
+      "1/7": {
+        "flag_rate": 0.25,
+        "mean_effect": 9.6461565e-06
+      },
+      "2/0": {
+        "flag_rate": 0.15,
+        "mean_effect": 9.931624364e-06
+      },
+      "2/1": {
+        "flag_rate": 0.05,
+        "mean_effect": -1.306337199e-05
+      },
+      "2/2": {
+        "flag_rate": 0.2,
+        "mean_effect": 1.902532937e-05
+      },
+      "2/3": {
+        "flag_rate": 0.1,
+        "mean_effect": -3.482257486e-05
+      },
+      "2/4": {
+        "flag_rate": 0.25,
+        "mean_effect": -7.763579924e-06
+      },
+      "2/5": {
+        "flag_rate": 0.2,
+        "mean_effect": -4.668903023e-06
+      },
+      "2/6": {
+        "flag_rate": 0.2,
+        "mean_effect": 5.640003743e-06
+      },
+      "2/7": {
+        "flag_rate": 0.25,
+        "mean_effect": -8.389780551e-07
+      }
+    },
+    "planted": {
+      "0/0": {
+        "flag_rate": 0.9,
+        "mean_effect": 0.5634207558
+      },
+      "0/1": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.004019148912
+      },
+      "0/2": {
+        "flag_rate": 0.5,
+        "mean_effect": 0.001389868739
+      },
+      "0/3": {
+        "flag_rate": 0.7,
+        "mean_effect": -0.004801500268
+      },
+      "0/4": {
+        "flag_rate": 0.4,
+        "mean_effect": -0.003492092446
+      },
+      "0/5": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.002251419187
+      },
+      "0/6": {
+        "flag_rate": 0.45,
+        "mean_effect": -0.002737272777
+      },
+      "0/7": {
+        "flag_rate": 0.4,
+        "mean_effect": 0.02246877457
+      },
+      "1/0": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.005611675412
+      },
+      "1/1": {
+        "flag_rate": 0.7,
+        "mean_effect": 0.001271200397
+      },
+      "1/2": {
+        "flag_rate": 0.7,
+        "mean_effect": 0.006022047126
+      },
+      "1/3": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.002042625965
+      },
+      "1/4": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.01234703625
+      },
+      "1/5": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.01403203146
+      },
+      "1/6": {
+        "flag_rate": 0.7,
+        "mean_effect": 0.005565578047
+      },
+      "1/7": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.005947350953
+      },
+      "2/0": {
+        "flag_rate": 0.85,
+        "mean_effect": 0.0002519654449
+      },
+      "2/1": {
+        "flag_rate": 0.75,
+        "mean_effect": 1.174249922e-05
+      },
+      "2/2": {
+        "flag_rate": 0.8,
+        "mean_effect": 0.0009225348631
+      },
+      "2/3": {
+        "flag_rate": 0.7,
+        "mean_effect": 0.0009138888612
+      },
+      "2/4": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.002320093261
+      },
+      "2/5": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.001365525492
+      },
+      "2/6": {
+        "flag_rate": 0.8,
+        "mean_effect": 0.002175963224
+      },
+      "2/7": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.0009503427426
+      }
+    },
+    "planted_rep": {
+      "0/0": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.44635759
+      },
+      "0/1": {
+        "flag_rate": 0.3,
+        "mean_effect": -0.0009957750658
+      },
+      "0/2": {
+        "flag_rate": 0.25,
+        "mean_effect": 0.0002142390777
+      },
+      "0/3": {
+        "flag_rate": 0.25,
+        "mean_effect": -0.007984033275
+      },
+      "0/4": {
+        "flag_rate": 0.25,
+        "mean_effect": -0.001429765401
+      },
+      "0/5": {
+        "flag_rate": 0.35,
+        "mean_effect": 0.002502908641
+      },
+      "0/6": {
+        "flag_rate": 0.4,
+        "mean_effect": -0.0005331290136
+      },
+      "0/7": {
+        "flag_rate": 0.25,
+        "mean_effect": -0.0008870359871
+      },
+      "1/0": {
+        "flag_rate": 0.7,
+        "mean_effect": 0.006470655586
+      },
+      "1/1": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.003139734464
+      },
+      "1/2": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.002080873081
+      },
+      "1/3": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.0005315659458
+      },
+      "1/4": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.0006739747679
+      },
+      "1/5": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.003959104418
+      },
+      "1/6": {
+        "flag_rate": 0.55,
+        "mean_effect": 0.003102358057
+      },
+      "1/7": {
+        "flag_rate": 0.55,
+        "mean_effect": 0.002601254895
+      },
+      "2/0": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.0003671837609
+      },
+      "2/1": {
+        "flag_rate": 0.7,
+        "mean_effect": -2.862203014e-05
+      },
+      "2/2": {
+        "flag_rate": 0.6,
+        "mean_effect": 0.00053728675
+      },
+      "2/3": {
+        "flag_rate": 0.7,
+        "mean_effect": 0.0003187435139
+      },
+      "2/4": {
+        "flag_rate": 0.65,
+        "mean_effect": 0.001153172265
+      },
+      "2/5": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.001274607851
+      },
+      "2/6": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.001580845587
+      },
+      "2/7": {
+        "flag_rate": 0.75,
+        "mean_effect": 0.0002457121084
+      }
+    }
+  },
+  "heads_per_model": 24
+}

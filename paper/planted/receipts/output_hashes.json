@@ -1,0 +1,12 @@
+{
+  "design_sha256": "ea01256d3f5a4ae96162b50a81deee041f391666d5999627751209ff3bda77e9",
+  "sha256_lf": {
+    "anchor.csv": "462cbd1cf7fba2ea3e7f9f1e3910943eea65e9cb7e516e7c05ed54f22faa8f45",
+    "calibration.csv": "559f81b3ba843609b0cd6f2b9ea0a30bb79ed19c22404947f45df05ba791ed9c",
+    "head_effects.csv": "fd1c834d629d9588171c606dceb91c31142d36dcf100ab400da1962e84217a0f",
+    "per_seed.csv": "a78894d6583d5aba4cdc63118f9bd6d171d408a21e43ef957307797d0e728aad",
+    "report.md": "3ce1c77e0bc6f84942dbe979d7f62609c88e2f30f9a236b749420050fcef8053",
+    "run_metadata.json": "97348322051fc454060c80dc4df05175c54ff7111b3d6368466ce89f8d62673c",
+    "summary.json": "eaf053f9c7c6cf06efad6c7aec2b73f884589cfcc71bbd33404cd81bbc45e898"
+  }
+}

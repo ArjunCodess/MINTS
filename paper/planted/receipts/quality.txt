@@ -1,0 +1,9 @@
+== ruff
+All checks passed!
+== mypy
+Success: no issues found in 3 source files
+== pytest
+...................                                                      [100%]
+19 passed in 9.07s
+== check
+check ok: 100 per-seed rows, design ea01256d3f5a, criteria met 10/16

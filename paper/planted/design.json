@@ -1,0 +1,309 @@
+{
+  "audit": {
+    "edit": "transition substitution (A<->G, C<->T) at every base of the span",
+    "endpoint": "(patched - corrupted) of the motif edit minus the same quantity of its sham edit, averaged within sequence",
+    "inherited_key_names": "contrast keys vs_other_143 / vs_other_11_same_layer keep their 144-head names; here they mean 'against all other heads' and 'against the other heads of layer 0'",
+    "intervention": "edit-position denoising: the clean per-head context at the edited rows replaces the corrupted run's head context in that layer; the decision score (logit) is read from the patched run",
+    "motif_edit": "the planted motif span of a clean (motif-carrying) audit sequence",
+    "selected_head": [
+      0,
+      0
+    ],
+    "sham_edit": "a span of the same length and the same substitution, uniform over the motif start range, never overlapping the motif span or a decoy span; edits_per_sequence sham draws per sequence",
+    "statistics": "src.round3_heads.analyse_heads imported unchanged: block percentile bootstrap, CR0 studentised t, max-|t| block sign flips across all heads, contrasts with Holm; flag = adjusted p <= 0.05"
+  },
+  "audit_layouts": {
+    "loose": {
+      "jitter": 6,
+      "mutation_rate": 0.05,
+      "share_sham": false
+    },
+    "tight": {
+      "jitter": 0,
+      "mutation_rate": 0.01,
+      "share_sham": true
+    }
+  },
+  "calibration_arm": "per trained null model, a pool of pool_blocks independent blocks is audited; each head is centred at its pool mean so the population null holds exactly; calibration_replicates audits of audit_blocks blocks drawn with replacement are tested by case-level t (sequences independent), cluster-level t (block means), and the max-|t| sign-flip test with block flips (frozen procedure) and with sequence flips",
+  "claim_boundary": "Synthetic sequences and a toy transformer. The control shows what the audit procedure does on models whose mechanism is known by construction. It says nothing about DNABERT-2, about real genomic motifs or about any biological system. The mechanism is planted in the architecture: a convolutional side channel into the keys and values of exactly one layer-0 head (or of all layer-0 heads in the mis-specification arm).",
+  "code_sha256_lf": {
+    "src/planted_control.py": "4ff2cf5f10c39e1b8a6d67148a23baaeb02825f71e12e8c3904b23456fce0e5d",
+    "src/round3_heads.py": "c6fbe7d59a9e0f4b4ffeeed143fe5bd7ea80bd932610d7e92b02ee117c3a867c",
+    "tools/run_planted_control.py": "09eb4ab715f9e2014a5f784c72f5634dbf41a2223bdf0aa2f0b46634f313ea5e"
+  },
+  "conditions": [
+    {
+      "label_rule": "motif",
+      "motif": "A",
+      "name": "planted",
+      "role": "mechanism",
+      "routing": "single"
+    },
+    {
+      "label_rule": "decoy",
+      "motif": "A",
+      "name": "null_decoy",
+      "role": "null",
+      "routing": "single"
+    },
+    {
+      "label_rule": "noise",
+      "motif": "A",
+      "name": "null_noise",
+      "role": "null",
+      "routing": "single"
+    },
+    {
+      "label_rule": "motif",
+      "motif": "A",
+      "name": "distributed",
+      "role": "distributed",
+      "routing": "all"
+    },
+    {
+      "label_rule": "motif",
+      "motif": "B",
+      "name": "planted_rep",
+      "role": "replication",
+      "routing": "single"
+    }
+  ],
+  "criteria": [
+    {
+      "description": "Detection: planted head (0,0) has best rank 1, max-|t| adjusted p <= 0.05 and Holm p <= 0.05 for its contrast against all other heads, in at least 90% of planted seeds",
+      "id": "C1",
+      "metric": "conditions.planted.selected_detected.rate",
+      "op": ">=",
+      "threshold": 0.9
+    },
+    {
+      "description": "Replication on a second planted motif (12-mer, different sequence): same detection rate >= 0.90",
+      "id": "C2",
+      "metric": "conditions.planted_rep.selected_detected.rate",
+      "op": ">=",
+      "threshold": 0.9
+    },
+    {
+      "description": "Effect size: the planted head recovers at least 10% of the full clean-minus-corrupted contrast (median)",
+      "id": "C3",
+      "metric": "conditions.planted.selected_recovery.median",
+      "op": ">=",
+      "threshold": 0.1
+    },
+    {
+      "description": "Null (decoy label rule), literal criterion: at most 10% of seeds have any head with adjusted p <= 0.05",
+      "id": "C4",
+      "metric": "conditions.null_decoy.any_head_flagged.rate",
+      "op": "<=",
+      "threshold": 0.1
+    },
+    {
+      "description": "Null (pure label noise), literal criterion: at most 10% of seeds have any head with adjusted p <= 0.05",
+      "id": "C5",
+      "metric": "conditions.null_noise.any_head_flagged.rate",
+      "op": "<=",
+      "threshold": 0.1
+    },
+    {
+      "description": "Null (decoy), effect-size-aware: at most 10% of seeds have a head with adjusted p <= 0.05 AND |effect| >= 5% of the planted median effect",
+      "id": "C6",
+      "metric": "derived.null_decoy_material_flag.rate",
+      "op": "<=",
+      "threshold": 0.1
+    },
+    {
+      "description": "Null (noise), effect-size-aware: same as C6",
+      "id": "C7",
+      "metric": "derived.null_noise_material_flag.rate",
+      "op": "<=",
+      "threshold": 0.1
+    },
+    {
+      "description": "Cluster-level calibration: per-head cluster-level t rejection rate under the exact-null pool within [0.03, 0.07]",
+      "id": "C8",
+      "metric": "calibration.pooled/tight.cluster_t_per_head.rate",
+      "op": "between",
+      "threshold": [
+        0.03,
+        0.07
+      ]
+    },
+    {
+      "description": "Cluster-level calibration: family-wise rate of the frozen block sign-flip max-|t| test <= 0.07",
+      "id": "C9",
+      "metric": "calibration.pooled/tight.cluster_signflip_familywise.rate",
+      "op": "<=",
+      "threshold": 0.07
+    },
+    {
+      "applies_if": {
+        "metric": "calibration.pooled/tight.mean_icc.mean",
+        "op": ">=",
+        "threshold": 0.15
+      },
+      "description": "Case-level over-rejection: per-head case-level t rate exceeds the cluster-level rate by >= 0.03 (applies only if the mean within-block ICC of the effect values is >= 0.15)",
+      "id": "C10",
+      "metric": "derived.case_minus_cluster_t_rate",
+      "op": ">=",
+      "threshold": 0.03
+    },
+    {
+      "applies_if": {
+        "metric": "calibration.pooled/tight.mean_icc.mean",
+        "op": ">=",
+        "threshold": 0.15
+      },
+      "description": "Case-level over-rejection, family-wise: sequence-level sign flips exceed block-level sign flips by >= 0.03 (same ICC gate)",
+      "id": "C11",
+      "metric": "derived.case_minus_cluster_familywise_rate",
+      "op": ">=",
+      "threshold": 0.03
+    },
+    {
+      "description": "Mis-specification: with the side channel routed to all layer-0 heads, the median share of the top layer-0 head in the positive layer-0 effects is <= 0.50",
+      "id": "C12",
+      "metric": "conditions.distributed.layer0_top_share.median",
+      "op": "<=",
+      "threshold": 0.5
+    },
+    {
+      "description": "Mis-specification: no single layer-0 head is rank 1 in more than 50% of distributed seeds",
+      "id": "C13",
+      "metric": "derived.distributed_max_rank1_frequency",
+      "op": "<=",
+      "threshold": 0.5
+    },
+    {
+      "description": "Contrast with the single-head mechanism: planted median top-head share of layer-0 effects >= 0.80",
+      "id": "C14",
+      "metric": "conditions.planted.layer0_top_share.median",
+      "op": ">=",
+      "threshold": 0.8
+    },
+    {
+      "description": "Anchor: the same machinery on Gaussian clustered nulls (20 clusters of 3, rho 0.7, as in the repo benchmark) gives a case-level per-head t rejection rate within [0.17, 0.27] (repo reference 0.2195)",
+      "id": "C15",
+      "metric": "calibration.anchor_gaussian.case_t_per_head.rate",
+      "op": "between",
+      "threshold": [
+        0.17,
+        0.27
+      ]
+    },
+    {
+      "description": "Anchor: cluster-level per-head t rejection rate on the same Gaussian nulls within [0.03, 0.07] (repo reference 0.0455)",
+      "id": "C16",
+      "metric": "calibration.anchor_gaussian.cluster_t_per_head.rate",
+      "op": "between",
+      "threshold": [
+        0.03,
+        0.07
+      ]
+    }
+  ],
+  "environment_at_freeze": {
+    "numpy": "2.4.4",
+    "torch": "2.11.0+cpu"
+  },
+  "motifs": {
+    "A": {
+      "decoy": "GGTACCTAGC",
+      "sequence": "TCGAGGATCA"
+    },
+    "B": {
+      "decoy": "TTAGGCCAATGC",
+      "sequence": "CATTGCGACTAG"
+    }
+  },
+  "params": {
+    "audit_blocks": 24,
+    "audit_layout": "tight",
+    "audit_per_block": 4,
+    "batch_size": 64,
+    "block_presence_sd": 1.0,
+    "bootstrap_draws": 10000,
+    "calibration_layouts": [
+      "tight",
+      "loose"
+    ],
+    "calibration_replicates": 400,
+    "calibration_signflips": 999,
+    "d_model": 64,
+    "edits_per_sequence": 2,
+    "epochs": 20,
+    "ff_mult": 2,
+    "head_dropout": 0.5,
+    "jitter": 6,
+    "label_noise": 0.1,
+    "learning_rate": 0.005,
+    "length": 128,
+    "margin": 8,
+    "mutation_rate": 0.05,
+    "n_heads": 8,
+    "n_layers": 3,
+    "n_seeds": 20,
+    "per_block": 8,
+    "pool_blocks": 120,
+    "seed_offset": 0,
+    "side_dim": 16,
+    "signflip_draws": 9999,
+    "train_blocks": 150,
+    "val_blocks": 40,
+    "weight_decay": 0.01
+  },
+  "pilot_receipt_sha256": "8bf8f117f3e4ce37493887d1536858028ad13a1f73cad672013ba5e1b05fc7f2",
+  "schema_version": 1,
+  "seeds": {
+    "master_seed": 20261224,
+    "n_seeds": 20,
+    "pilot_seed_offset": 1000,
+    "purposes": {
+      "audit": 3,
+      "batches": 5,
+      "bootstrap": 7,
+      "calibration": 9,
+      "init": 6,
+      "noise_labels": 10,
+      "pool": 4,
+      "signflip": 8,
+      "train": 1,
+      "val": 2
+    },
+    "seed_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "seed_offset": 0,
+    "stream": "numpy PCG64 SeedSequence(entropy=master_seed, spawn_key=(purpose, seed + offset, motif_index)); the planted, null_decoy, null_noise and distributed conditions of one seed share their data streams (same sequences, same label-noise mask) and differ only in the label rule or the routing"
+  },
+  "smoke": false,
+  "task": {
+    "alphabet": "ACGT",
+    "blocks": "each block shares a random template (sequences are copies with per-base resampling at mutation_rate) and a block-level motif/decoy propensity sigmoid(N(0, block_presence_sd)); motif start = block base position + uniform jitter",
+    "label_rules": {
+      "decoy": "label = decoy k-mer present XOR flip(label_noise) (same flips); the motif is planted at the same rate and is independent of the label",
+      "motif": "label = motif present XOR flip(label_noise)",
+      "noise": "label ~ Bernoulli(0.5) independent of every sequence feature"
+    },
+    "length": 128
+  },
+  "title": "Planted-mechanism and matched-null control for the head-attribution audit (synthetic)"
+}

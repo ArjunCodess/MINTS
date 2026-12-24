@@ -1,0 +1,5 @@
+planted: learned 16/20; detected among learned 16/16 wilson (0.806, 1.0); any-flag among learned 16/16; not-learned seeds [3, 9, 18, 19]
+planted_rep: learned 14/20; detected among learned 13/14 wilson (0.685, 0.987); any-flag among learned 14/14; not-learned seeds [0, 2, 3, 5, 7, 12]
+distributed: learned 17/20; detected among learned 0/17 wilson (0.0, 0.184); any-flag among learned 17/17; not-learned seeds [0, 6, 13]
+null_decoy: learned 15/20; detected among learned 1/15 wilson (0.012, 0.298); any-flag among learned 7/15; not-learned seeds [1, 2, 9, 10, 18]
+null_noise: learned 0/20; detected among learned 0/0 wilson None; any-flag among learned 0/0; not-learned seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]

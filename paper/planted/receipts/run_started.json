@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "tools/run_planted_control.py",
+    "run",
+    "--workers",
+    "8"
+  ],
+  "code_sha256_lf": {
+    "src/planted_control.py": "4ff2cf5f10c39e1b8a6d67148a23baaeb02825f71e12e8c3904b23456fce0e5d",
+    "src/round3_heads.py": "c6fbe7d59a9e0f4b4ffeeed143fe5bd7ea80bd932610d7e92b02ee117c3a867c",
+    "tools/run_planted_control.py": "09eb4ab715f9e2014a5f784c72f5634dbf41a2223bdf0aa2f0b46634f313ea5e"
+  },
+  "design_sha256": "ea01256d3f5a4ae96162b50a81deee041f391666d5999627751209ff3bda77e9",
+  "git": {
+    "dirty_paths": [
+      "M docs/citation_audit.md",
+      " M paper/references.bib",
+      "?? paper/planted/",
+      "?? paper/related_work.tex",
+      "?? src/planted_control.py",
+      "?? tests/test_planted_control.py",
+      "?? tools/run_planted_control.py"
+    ],
+    "head": "0be0c31d3dedbe9e6d0e589faf20e197dcb2dc41"
+  },
+  "smoke": false,
+  "started_utc": "2026-12-24T12:35:44Z"
+}
