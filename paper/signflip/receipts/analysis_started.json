@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "tools/run_signflip_calibration.py",
+    "run"
+  ],
+  "design_sha256": "84ec91bafd66c8f5904470acf8281146615d5dfdd8cd0e7cd5c37a2e4aba2bcb",
+  "started_utc": "2026-12-26T10:38:40.131723+00:00",
+  "source_sha256": {
+    "paper/planted/per_seed.csv": "a78894d6583d5aba4cdc63118f9bd6d171d408a21e43ef957307797d0e728aad",
+    "paper/planted/head_effects.csv": "fd1c834d629d9588171c606dceb91c31142d36dcf100ab400da1962e84217a0f",
+    "paper/planted/calibration.csv": "559f81b3ba843609b0cd6f2b9ea0a30bb79ed19c22404947f45df05ba791ed9c",
+    "paper/round3/heads/sequence_values.csv": "7fa2bbabfef4a7e4c4335dc232ccf9083ca504d3c522bda06b0fdb239dfda4ed",
+    "paper/round3/heads/head_effects.csv": "f3bcd6d04102926b50e6b5bfff85010a91213681deacbc317b64c24ef1da8ae3",
+    "paper/round3/heads/edit_baselines.csv": "79a169f2a0eac18f448596a73805025ad58ef038af5abad878c0d9857f454d10"
+  },
+  "code_sha256": {
+    "src/signflip_calibration.py": "e8ddf3b703981ff116cce2eefff2cebf4045f37ce770a549be84b3ca49684ef9",
+    "tools/run_signflip_calibration.py": "3d685f75d8e5b1275691ff466eda98a570e6d5258770d3f609f17ec36f934ab3"
+  }
+}

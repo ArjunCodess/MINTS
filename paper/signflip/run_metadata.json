@@ -1,0 +1,46 @@
+{
+  "analysis_seconds": 9.758379100007005,
+  "analysis_threads": 1,
+  "argv": [
+    "tools/run_signflip_calibration.py",
+    "run"
+  ],
+  "code_sha256": {
+    "src/signflip_calibration.py": "e8ddf3b703981ff116cce2eefff2cebf4045f37ce770a549be84b3ca49684ef9",
+    "tools/run_signflip_calibration.py": "3d685f75d8e5b1275691ff466eda98a570e6d5258770d3f609f17ec36f934ab3"
+  },
+  "design_sha256": "84ec91bafd66c8f5904470acf8281146615d5dfdd8cd0e7cd5c37a2e4aba2bcb",
+  "finished_utc": "2026-12-26T10:38:49.890097+00:00",
+  "numpy": "2.4.4",
+  "output_sha256": {
+    "calibration.csv": "9036ee8ffe60a6112a63073d316897930d7712cd977ba6ec5014c7e7a997cf19",
+    "planted.csv": "6fb86cc6dd40c083a32dae8748427ddb40888ba19692710b51d1249e0f6a8f3f",
+    "report.md": "b0a7105129c3c6ee93d2338181b4d65283ed1580f283b9fdda4817cd8940ccfd",
+    "round3.csv": "b429e5927378076d373bb094a480767decc056ce3e0cc3e1baafa29939ebb11c",
+    "scales.csv": "9609c63dcf123ea36e307a6bb3ce000db910bb5e7415c9e473d90bc339020bbf",
+    "summary.json": "76f975d57eeb6cfdeabd4b29c201c1083864d5abc97b0ca40ad560890949110e"
+  },
+  "python": "3.14.0",
+  "replay_seconds": 698.3091331000032,
+  "replay_workers": 8,
+  "scipy": "1.17.1",
+  "seeds": {
+    "alternatives": 20261226,
+    "planted": 20261224,
+    "replayed_model_indices": [
+      0,
+      1
+    ],
+    "round3": 20261223
+  },
+  "source_sha256": {
+    "paper/planted/calibration.csv": "559f81b3ba843609b0cd6f2b9ea0a30bb79ed19c22404947f45df05ba791ed9c",
+    "paper/planted/head_effects.csv": "fd1c834d629d9588171c606dceb91c31142d36dcf100ab400da1962e84217a0f",
+    "paper/planted/per_seed.csv": "a78894d6583d5aba4cdc63118f9bd6d171d408a21e43ef957307797d0e728aad",
+    "paper/round3/heads/edit_baselines.csv": "79a169f2a0eac18f448596a73805025ad58ef038af5abad878c0d9857f454d10",
+    "paper/round3/heads/head_effects.csv": "f3bcd6d04102926b50e6b5bfff85010a91213681deacbc317b64c24ef1da8ae3",
+    "paper/round3/heads/sequence_values.csv": "7fa2bbabfef4a7e4c4335dc232ccf9083ca504d3c522bda06b0fdb239dfda4ed"
+  },
+  "started_utc": "2026-12-26T10:38:40.131723+00:00",
+  "torch": "2.11.0+cpu"
+}

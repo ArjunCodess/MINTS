@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "planted_design_sha256": "ea01256d3f5a4ae96162b50a81deee041f391666d5999627751209ff3bda77e9",
+    "round3_design_sha256": "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc"
+  },
+  "replay": {
+    "conditions": ["null_decoy", "null_noise", "planted", "planted_rep"],
+    "seed_indices": [0, 1],
+    "selection": "First two frozen seed indices for each condition. One eight-worker batch, no result-dependent expansion.",
+    "planted_master_seed": 20261224,
+    "layout": "tight",
+    "replicates": 400,
+    "null_draws": 999,
+    "audit_draws": 9999,
+    "baseline_rng": "Exact frozen calibration stream including consumption of unused sequence flips, and exact frozen direct-audit sign-flip streams. Replay baseline counts and effects checked against archived artifacts.",
+    "alternative_rng": "PCG64 SeedSequence(20261226, spawn_key=(condition index in replay conditions, seed index, arm, replicate, method stream)); arm 0 exact null, 1 direct audit, 2 Round 3 with condition and seed indices 0. Method streams 0 pairs bootstrap, 1 Webb."
+  },
+  "methods": {
+    "signflip": "Frozen sequence-weighted mean, CR0 max-absolute-t with whole-block Rademacher flips. Requires independent block vectors with joint symmetry for the complete-null randomization calibration.",
+    "cr2_holm": "Intercept-only CR2 with block leverage n_g/N, Satterthwaite degrees of freedom under independent homoskedastic sequence working model, two-sided marginal t and Holm. Approximate with independent blocks and variance estimated by cluster scores.",
+    "pairs_bootstrap": "Sample whole blocks with replacement, recompute the sequence-weighted cluster-ratio mean and CR0, and center each resample's numerator at the original mean. Max-absolute-t, add-one tails. Requires independent identically distributed blocks and stable studentization.",
+    "webb": "Restricted null wild cluster bootstrap with equal mass on plus/minus sqrt(1/2), 1 and sqrt(3/2), shared across all heads within each block, using uncentered scores (intercept fixed at zero) and recomputed CR0. Max-absolute-t, add-one tails. Approximate, requiring independent blocks and sufficiently representative cluster scores.",
+    "median_sign_holm": "Exact two-sided sign-count permutation tiebroken by discarding zero block means, then Holm across heads. Requires independent fair signs conditional on nonzero block effects, not symmetry of magnitudes. Targets a block-median/sign-balance null, not the centered sequence-mean null. No exchangeability of motif and sham roles is assumed or claimed.",
+    "material_signflip": "Sign-flip adjusted p at most alpha and absolute effect at least the specified material threshold. Identical adjusted p to signflip. This bounds a material false-flag outcome and does not repair mean-null p-values."
+  },
+  "alpha": 0.05,
+  "false_flag_bar": 0.07,
+  "power_bar": 0.9,
+  "selection_rule": "Same-mean-null methods compared against the observed false-flag bar in both null conditions and power bar in both planted conditions. Wilson 95% intervals are descriptive; model-level generalization cannot be inferred from two seeds per condition. Median and material decision results do not qualify as repaired mean-null tests.",
+  "power": "Fraction of models with planted head (0,0) flagged, irrespective of rank or pairwise head contrasts. Saved all-seed baseline reported separately.",
+  "materiality": {
+    "fraction": 0.05,
+    "synthetic_scale": "Median absolute selected effect across all 20 archived primary planted models.",
+    "round3_scale": "Synthetic scale divided by median absolute archived primary planted total contrast, then multiplied by absolute archived Round 3 total clean-minus-corrupted motif-minus-sham contrast, using original edit then sequence aggregation. This transfers a recovery fraction across score scales."
+  },
+  "round3": {
+    "selected_head": [5, 8],
+    "master_seed": 20261223,
+    "source": "Archived sequence_values.csv and edit_baselines.csv. No model inference.",
+    "draws": 9999
+  }
+}

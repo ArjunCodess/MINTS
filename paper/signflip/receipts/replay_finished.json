@@ -1,0 +1,63 @@
+{
+  "argv": [
+    "tools/run_signflip_calibration.py",
+    "replay",
+    "--workers",
+    "8"
+  ],
+  "block_csv_sha256": {
+    "audit_planted_0.csv": "1fdfa5498f4c3a9a3b3e5f41c5d6db61fe75a12b171e57f70045a53471e5756b",
+    "audit_planted_1.csv": "d6b3f543dd8268a05c6ad1dcd894558c965233c0467dfc7251a33b693f140a7f",
+    "audit_planted_rep_0.csv": "dc166053f9376ddd77bd162a8164ad7246bc1370490c25fe19e5e013b74c16f8",
+    "audit_planted_rep_1.csv": "266374dcd68e129347abface8a232b702388659109263097451863706ace211f",
+    "pool_null_decoy_0.csv": "67274af469f7c495391af37758f1a5eb86b8d870128c5999b43579a282b778d6",
+    "pool_null_decoy_1.csv": "fc8bf654905ae0b31d790894d173c2f6afdd2b16b627f045689b6513179be24a",
+    "pool_null_noise_0.csv": "8fddf01131fc451cd4ded744ce6db5275a311834dd9a69bf088dd8c796b9b72d",
+    "pool_null_noise_1.csv": "931e51535cc605b1223528539eb960c3bf1202ad4fb3c3aee104892e6466cfbd"
+  },
+  "design_sha256": "84ec91bafd66c8f5904470acf8281146615d5dfdd8cd0e7cd5c37a2e4aba2bcb",
+  "elapsed_seconds": 698.3091331000032,
+  "finished_utc": "2026-12-26T10:38:35.237371+00:00",
+  "jobs": [
+    [
+      "planted",
+      0
+    ],
+    [
+      "planted",
+      1
+    ],
+    [
+      "null_decoy",
+      0
+    ],
+    [
+      "null_decoy",
+      1
+    ],
+    [
+      "null_noise",
+      0
+    ],
+    [
+      "null_noise",
+      1
+    ],
+    [
+      "planted_rep",
+      0
+    ],
+    [
+      "planted_rep",
+      1
+    ]
+  ],
+  "numpy": "2.4.4",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.14.0",
+  "source_commit": "703f9e863d3450b72baadb3fd1bb3f97fd1d11ff",
+  "started_utc": "2026-12-26T10:26:56.928130+00:00",
+  "threads_per_worker": 1,
+  "torch": "2.11.0+cpu",
+  "workers": 8
+}

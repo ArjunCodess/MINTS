@@ -1,0 +1,51 @@
+{
+  "design_sha256": "84ec91bafd66c8f5904470acf8281146615d5dfdd8cd0e7cd5c37a2e4aba2bcb",
+  "started_utc": "2026-12-26T10:26:56.928130+00:00",
+  "argv": [
+    "tools/run_signflip_calibration.py",
+    "replay",
+    "--workers",
+    "8"
+  ],
+  "python": "3.14.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "numpy": "2.4.4",
+  "torch": "2.11.0+cpu",
+  "workers": 8,
+  "threads_per_worker": 1,
+  "source_commit": "703f9e863d3450b72baadb3fd1bb3f97fd1d11ff",
+  "jobs": [
+    [
+      "planted",
+      0
+    ],
+    [
+      "planted",
+      1
+    ],
+    [
+      "null_decoy",
+      0
+    ],
+    [
+      "null_decoy",
+      1
+    ],
+    [
+      "null_noise",
+      0
+    ],
+    [
+      "null_noise",
+      1
+    ],
+    [
+      "planted_rep",
+      0
+    ],
+    [
+      "planted_rep",
+      1
+    ]
+  ]
+}
