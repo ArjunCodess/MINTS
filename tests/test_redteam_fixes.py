@@ -120,7 +120,7 @@ def test_no_stale_not_yet_observed_hosted_claim_remains():
     """The strict Linux job has been observed green on hosted Ubuntu 24.04 (a18b9b9, both zlib variants, three runs)."""
     stale = ("not yet been observed", "not yet observed", "has not been observed to run", "new, non-blocking",
              "Not yet observed", "no hosted run exercised")
-    for name in HOSTED_DOCS + ("paper/main.tex", "paper/supplement.tex", "paper/venues/cbm.tex", "paper/venues/glbio.tex"):
+    for name in HOSTED_DOCS + ("paper/main.tex", "paper/supplement.tex", "paper/venues/cbm.tex"):
         body = text(name)
         for phrase in stale:
             assert phrase not in body, (name, phrase)

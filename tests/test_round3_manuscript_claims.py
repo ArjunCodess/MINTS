@@ -271,31 +271,29 @@ def test_citation_audit_keeps_unverified_candidates_out_of_the_bibliography():
 
 def test_venue_abstract_numbers_match_the_saved_values_and_limits():
     module = venue_module()
-    for abstract in (module.COMMUNITY, module.plain(module.STRUCTURED)):
-        assert len(abstract.split()) <= 250
-        assert "ranks 10 of 144" in abstract and "0.162" in abstract
+    abstract = (ROOT / "paper/venues/cbm_abstract.txt").read_text(encoding="utf-8")
+    assert len(abstract.split()) <= 250
+    assert "ranks 10 of 144" in abstract and "0.162" in abstract
     assert "0.162" in macro("HeadsSelectedAdjP") and macro("HeadsRankBest") == "10"
     assert "ranks 10 of 144" in module.ROUND3_ALT["heads"].replace("which ranks", "ranks") or "ranks 10 of 144" in module.ROUND3_ALT["heads"]
     assert any("10 of 144" in item and len(item) <= 85 for item in module.HIGHLIGHTS)
-    assert "Round 3" in module.STRUCTURED
 
 
-def test_glbio_candidate_stays_within_its_page_limit_and_omissions_are_marked():
-    checks = json.loads(text("docs/venue_checks.json"))
-    entry = checks.get("final_pass_rebuild") or checks["round3_rebuild"]
-    assert entry["pdfs"]["glbio"]["pages"] <= 9
+def test_venue_candidates_match_the_checked_page_counts_and_the_iscb_venues_are_gone():
     import hashlib
 
+    checks = json.loads(text("docs/venue_checks.json"))
+    entry = checks["x4_rebuild"]
     for name, info in entry["pdfs"].items():
-        path = ROOT / ("paper/venues/%s.pdf" % name if name != "main" and name != "supplement" else "paper/%s.pdf" % name)
+        path = ROOT / info.get("path", "paper/venues/%s.pdf" % name if name not in ("main", "supplement", "workshop") else "paper/%s.pdf" % name)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == info["sha256"], name
     main = text("paper/main.tex")
-    assert main.count("% venue:glbio-omit-begin") == main.count("% venue:glbio-omit-end")
-    glbio = text("paper/venues/glbio.tex")
-    assert "venue:glbio" not in glbio
-    cbm = text("paper/venues/cbm.tex")
-    assert "Selection support and synthetic calibration (descriptive)" in cbm
-    assert "Selection support and synthetic calibration (descriptive)" not in glbio
+    # the GLBIO omission markers were removed with the venue; the full text is in every build
+    assert "venue:glbio" not in main
+    assert "Selection support and synthetic calibration (descriptive)" in text("paper/venues/cbm.tex")
+    for name in ("glbio.tex", "glbio.pdf", "glbio_abstract.pdf", "glbio_abstract.txt", "ismb_abstract.txt", "oup_waiver_request.txt"):
+        assert not (ROOT / "paper/venues" / name).exists(), name
+    assert not (ROOT / "paper/venues/vendor").exists()
 
 
 FORBIDDEN = (

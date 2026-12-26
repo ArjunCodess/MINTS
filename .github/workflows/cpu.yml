@@ -56,6 +56,20 @@ jobs:
         run: python tools/run_planted_control.py check
       - name: Planted control tests
         run: python -m pytest -q -p no:cacheprovider tests/test_planted_control.py tests/test_planted_manuscript_claims.py
+      # Naive-versus-repaired (X1), severity-matched (X2) and sign-flip calibration (X3) packages: receipts, design hashes and
+      # saved outputs verified read-only (no model is loaded and no torch work happens in these checks), the generated
+      # manuscript inserts compared with a fresh rendering, then the package and manuscript-claim tests. Also run by
+      # tools/reproduce_cpu.py.
+      - name: X1 naive versus repaired check
+        run: python tools/run_naive_vs_repaired.py check
+      - name: X2 severity matched check
+        run: python tools/run_severity_matched.py --check
+      - name: X3 sign-flip calibration check
+        run: python tools/run_signflip_calibration.py check
+      - name: X report inserts check
+        run: python tools/build_x_reports.py check
+      - name: X package and manuscript-claim tests
+        run: python -m pytest -q -p no:cacheprovider tests/test_naive_vs_repaired.py tests/test_severity_matched.py tests/test_signflip_calibration.py tests/test_x_manuscript_claims.py
       # Blinded copies: no identifying string in the blinded sources or, where pdftotext exists (hosted Ubuntu), the PDFs.
       - name: Blinded copies check
         run: python tools/check_blind.py

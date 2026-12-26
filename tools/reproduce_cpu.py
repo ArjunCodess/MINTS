@@ -15,7 +15,9 @@ NEW_MODULES = ["src/mapped_robustness.py", "src/selection_bounds.py",
                "src/round2_support.py", "src/round2_benchmark.py",
                "tools/build_sensitivity.py", "tools/build_round2.py", "tools/build_round3.py",
                "tools/verify_linux_reports.py", "tools/reproduce_cpu.py", "src/reviewer_diagnostics.py", "tools/count_historical_correspondence.py",
-               "src/planted_control.py", "tools/run_planted_control.py", "tools/build_blind.py", "tools/check_blind.py", "tools/build_pdfs.py"]
+               "src/planted_control.py", "tools/run_planted_control.py", "tools/build_blind.py", "tools/check_blind.py", "tools/build_pdfs.py",
+               "src/naive_vs_repaired.py", "tools/run_naive_vs_repaired.py", "src/severity_matched.py", "tools/run_severity_matched.py",
+               "src/signflip_calibration.py", "tools/run_signflip_calibration.py", "tools/build_x_reports.py"]
 QUALITY = [
     ("ruff", [PY, "-m", "ruff", "check", "--isolated", "--no-cache", *NEW_MODULES]),
     ("mypy", [PY, "-m", "mypy", "--follow-imports=silent", "--ignore-missing-imports",
@@ -39,6 +41,14 @@ STEPS = [
     # per-seed CSV files; no training. The planted tests and the blinded-copy check are surfaced as their own steps.
     ("planted control check", [PY, "tools/run_planted_control.py", "check"]),
     ("planted control tests", [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_planted_control.py", "tests/test_planted_manuscript_claims.py"]),
+    # Naive-versus-repaired (X1), severity-matched (X2) and sign-flip calibration (X3): receipts, design hashes and outputs
+    # recomputed from the saved files. No model is loaded; the severity check verifies provenance and file digests only.
+    ("naive vs repaired check", [PY, "tools/run_naive_vs_repaired.py", "check"]),
+    ("severity matched check", [PY, "tools/run_severity_matched.py", "--check"]),
+    ("signflip calibration check", [PY, "tools/run_signflip_calibration.py", "check"]),
+    ("x report inserts check", [PY, "tools/build_x_reports.py", "check"]),
+    ("x package tests", [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_naive_vs_repaired.py", "tests/test_severity_matched.py",
+                         "tests/test_signflip_calibration.py", "tests/test_x_manuscript_claims.py"]),
     ("blinded copies check", [PY, "tools/check_blind.py"]),
     ("tests (not artifact)", [PY, "-m", "pytest", "-q", "-m", "not artifact",
                              "--basetemp", (TEST_RUN_PLACEHOLDER / "unit").as_posix()]),

@@ -104,7 +104,7 @@ def test_main_text_keeps_the_negative_results_next_to_the_positive_framing():
         assert phrase in main, phrase
     # nothing pushed to an appendix: the head, native and NT results are in the numbered main sections
     results = main.split(r"\section{Results}", 1)[1].split(r"\section{Discussion}", 1)[0]
-    for phrase in (r"\paragraph{The selected head is not head-unique.}", r"\paragraph{The native endpoint responds to gross context ablation only.}", r"\paragraph{Second tokenizer and checkpoint.}"):
+    for phrase in (r"\paragraph{The selected head is not head-unique.}", r"\paragraph{The native endpoint responds to gross context ablation; motif-scale sensitivity was not shown.}", r"\paragraph{Second tokenizer and checkpoint.}"):
         assert phrase in results, phrase
 
 
@@ -115,15 +115,15 @@ def test_no_forbidden_wording_in_the_new_files(name):
         assert not re.search(pattern, content, re.IGNORECASE), (name, pattern)
 
 
-HOSTED_CPU, HOSTED_STRICT = "51344378331", "51344378375"
+HOSTED_CPU, HOSTED_STRICT = "51615426932", "51615426754"  # hosted runs at 6b75d41; earlier runs stay in the known set below
 
 
 @pytest.mark.parametrize("name", ("paper/main.tex", "paper/workshop.tex", "paper/supplement.tex", "README.md", "docs/final_pass.md"))
 def test_hosted_ci_wording_cites_only_the_observed_runs(name):
     content = text(name)
-    assert HOSTED_CPU in content and HOSTED_STRICT in content and "0be0c31" in content, name
+    assert HOSTED_CPU in content and HOSTED_STRICT in content and "6b75d41" in content, name
     # no run id is cited for a commit that was not pushed when this text was written: every long run id is a known one
-    known = {"51344378331", "51344378375", "51150084577", "51150084365", "51235179047", "51235179087", "51240710558", "51240710607",
+    known = {"51615426932", "51615426754", "51344378331", "51344378375", "51150084577", "51150084365", "51235179047", "51235179087", "51240710558", "51240710607",
              "51319958271", "51341991655", "51341991598", "51007500786", "50828121507", "51339083364"}
     unknown = set(re.findall(r"\b[45]\d{10}\b", content)) - known
     assert not unknown, (name, sorted(unknown))

@@ -16,6 +16,7 @@ from src.intervention_study import intervention_clusters, secondary_corrections
 from src.variant_statistics import cluster_summary
 from src import reviewer_diagnostics
 from tools.audit_mapped_variant import audit
+from tools.build_x_reports import x_inserts
 from tools.count_historical_correspondence import sha256_text_lf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -374,11 +375,12 @@ def build():
     (TEX / 'supp_reviewer.tex').write_text(reviewer_diagnostics.render_supplement(diagnostics_report, historical), newline='\n')
     round3_inserts(inputs)
     planted_inserts(inputs)
+    x_inserts(inputs)
     outputs = [p for p in OUT.iterdir() if p.is_file() and p.name not in ('lineage.json', 'historical_correspondence.json')] + list(TEX.glob('*.tex'))
     write_json(OUT / 'lineage.json', dict(revision='public-paper-reporting-v2-journal-route', scientific_revision=REVISION,
         scope='Saved-evidence reporting revision; no model inference, membership, protocols or gates changed',
         inputs={p.relative_to(ROOT).as_posix(): sha256_file(p) for p in sorted(inputs)},
-        generators={p.relative_to(ROOT).as_posix(): sha256_file(p) for p in [Path(__file__), ROOT/'src/intervention_study.py', ROOT/'tools/audit_mapped_variant.py', ROOT/'src/inference.py', ROOT/'src/assay_stats.py', ROOT/'src/variant_statistics.py', ROOT/'src/reviewer_diagnostics.py']},
+        generators={p.relative_to(ROOT).as_posix(): sha256_file(p) for p in [Path(__file__), ROOT/'src/intervention_study.py', ROOT/'tools/audit_mapped_variant.py', ROOT/'src/inference.py', ROOT/'src/assay_stats.py', ROOT/'src/variant_statistics.py', ROOT/'src/reviewer_diagnostics.py', ROOT/'tools/build_x_reports.py']},
         outputs={p.relative_to(ROOT).as_posix(): sha256_file(p) for p in outputs}))
     print('Public paper artifacts rebuilt; mapped headlines recomputed; original execution receipts retained.')
     return OUT

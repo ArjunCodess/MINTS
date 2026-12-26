@@ -71,3 +71,55 @@ The hosted runs observed for commit `0be0c31` are `cpu checks` 51344378331 and `
 | `python tools/run_planted_control.py check` | passed (100 per-seed rows, criteria met 10/16) |
 | `python tools/check_blind.py --strict` | passed (3 sources and PDFs, 17 forbidden patterns) |
 | Linux or hosted run of these commits | not run; none claimed |
+
+## Astra review fixes (2026-12-26)
+
+Date: 2026-12-26. This pass was done by an AI agent acting for the author, in response to a review relayed with the task for this pass; no new review text is reproduced here. It adds three retrospective analyses, tightens claims in both directions and retargets the venues. Nothing here changes an earlier result, number, receipt, frozen runner or design file; no negative result was removed or moved out of the main text. No commit was made by this pass; the next step commits it.
+
+### What changed
+
+| Area | Change |
+| --- | --- |
+| Three analyses | The paper (new methods subsection and three results subsections), the supplement (section "Packages X1--X3", ten generated tables), the workshop paper and the blinded copies now report: X1 naive versus repaired inference and correspondence (`paper/naive_vs_repaired/`), X2 severity-matched controls for head 5/8 (`paper/severity/`) and X3 calibration of sign-flip alternatives (`paper/signflip/`). Numbers come from `tools/build_x_reports.py` (macros `\xnv...`, `\xsm...`, `\xsf...` and the `x_table_*` inserts); `tests/test_x_manuscript_claims.py` recomputes the headline counts from the per-row CSV files. |
+| What they say | X1: small cost on the real layouts (mapped contrast -0.0159 against -0.0160 nats, interval-width ratio 0.98; one changed decision among 144 heads, head 6/7), a null rejection difference of about 0.2 and 1.0 percentage points in matched simulations, and a large cost under tight clustering (63.1% against 34.1% decoy and 50.5% against 5.05% noise family-wise flags). X2: overlap inadequate (32 of 135 edits, 23.7%, against a 70% requirement fixed in advance); matched head 5/8 contrast 0.0047 [-0.0157, 0.0225], rank 25 of 144; the original contrast cannot be separated from perturbation severity in this readout, and the data neither support nor exclude a motif-specific effect. X3: none of six sign-flip variants met both the 0.07 false-flag and 0.9 power bars in a replay of two seeds per condition; head 5/8 is unflagged under every method. |
+| Freeze status | The design hash of X1 and X3 is in a receipt written before each run, but neither design was committed before the run, so their ordering rests on the receipts and not on repository history; only the X2 design was committed first (`703f9e8`). The paper, supplement, workshop paper, README and status table say so. The aborted first X3 replay attempt is kept in its receipts. |
+| Single-checkpoint limitation | A bold paragraph near the start of the introduction (main and workshop), the does-not-show box, the scope paragraph, the README and the model and data card state that all head-intervention evidence is from DNABERT-2, that the second checkpoint was used only for tokenizer correspondence and residual-feature prediction, that only two motifs and tasks were studied, and that the planted control is a toy. |
+| Claim strength | The native endpoint is now described as responding to gross context ablation without a response at motif scale having been shown (the old wording "only" was removed from headings and boxes); the head 5/8 reading is weakened by the severity-matched control; the sign-flip flags of the audit are described as not calibrated family-wise evidence; negative results use "did not find", "cannot distinguish" and "consistent with" wording. |
+| Reframing | The abstract, introduction and conclusion now begin with the contributions: a frozen calibration benchmark and reusable audit toolkit (`mints-benchmark`), correspondence and selection-support audits with measured prevalence, evidence that cluster-level inference matters (small on real layouts, large under tight clustering), sign-robustness (at least 29 of 60 clusters), planted-control validation with its limits, strict cross-platform regeneration and a freeze-before-run protocol with preserved failure receipts. The negative results are stated as findings about evaluation practice and stay in the main text. |
+| Venues | The ISCB policy on large language models forbids LLM-drafted sections and abstracts, so the GLBIO and ISMB/ECCB materials were removed from the build (`git rm` of `paper/venues/glbio*`, `ismb_abstract.txt`, `oup_waiver_request.txt`, the OUP class and styles and `vendor/`), `tools/build_venue_materials.py` was reduced to the CBM fallback and the XAI and workshop abstracts, the `% venue:glbio-omit` markers were removed from `paper/main.tex`, and the routes were retargeted (see `docs/submission_routes.md`). |
+| CI wording | Hosted runs are cited only where observed: `cpu checks` 51615426932 and `linux strict regeneration` 51615426754 at `6b75d41`. Hosted CI for the commits that add X1 to X3 will be recorded after they are pushed. `tools/reproduce_cpu.py` and `.github/workflows/cpu.yml` gained read-only check steps for the three packages and the generated inserts (no model is loaded). |
+
+### Edits to existing tests
+
+- `tests/test_planted_manuscript_claims.py`: the hosted-run constants now name the `6b75d41` runs (the old run ids stay in the known set), and the heading phrase for the native paragraph was updated. Reason: the CI wording and the heading changed as above.
+- `tests/test_round3_manuscript_claims.py`: the GLBIO page-limit test was replaced by a check of the venue rebuild record (`x4_rebuild` in `docs/venue_checks.json`, hashes of the main, supplement, workshop, blinded and CBM PDFs) and of the removal of the ISCB files, and the venue-abstract test now reads `paper/venues/cbm_abstract.txt`. Reason: the GLBIO candidate and its abstracts no longer exist.
+- `tests/test_round2_manuscript_claims.py`, `tests/test_venue_bundle.py`, `tests/test_redteam_fixes.py`: the clean-checkout copies now also include `paper/workshop.tex` (the builder reads it for the workshop abstract), the local ZIP path became `submission/cbm-fallback/cbm-source.zip`, the removed `COMMUNITY` and `STRUCTURED` abstract checks were dropped (the main abstract is still limited to 250 words and must keep the seed), and `paper/venues/glbio.tex` left the stale-claim list. Reason: the same removal.
+
+### Open items for the owner
+
+- XAI World Conference 2027: obtain the official Springer LNCS class and condense the paper to 10 to 16 pages; the XAI dual-submission ban applies across every route.
+- Computers in Biology and Medicine: decide whether the AI-written manuscript meets the journal's authorship rule (the journal's own guide returned 403) before using that fallback.
+- FM4Science requires primarily human-authored contributions and is not a target; the ICLR workshop list and MLCB's 2027 call are unverified.
+- The CBM cover letter now contains a sentence about AI use written for the author to confirm.
+- Hosted CI for the new commits is not claimed until pushed; local gates are listed below.
+
+### Gates (local, X4 pass, 2026-12-26)
+
+Windows 10, CPython 3.14.0 in `.venv-cpu-check`, working tree on top of `703f9e8` (uncommitted). None of these is a hosted run.
+
+| Gate | Result |
+| --- | --- |
+| `pytest -m "not artifact"` | 936 passed, 48 deselected |
+| `pytest -m artifact` | 48 passed, 936 deselected |
+| ruff and mypy (as configured in `tools/reproduce_cpu.py`) | clean, 23 files |
+| `python tools/reproduce_cpu.py` | exit 0 (quality, round 2 and round 3 checks, sensitivity check, paper artifacts, both test sets) |
+| `python tools/verify_linux_reports.py` | PASS (run on Windows, not in a container) |
+| `python tools/build_round3.py check --strict` | passed |
+| `python tools/run_planted_control.py check` | passed (100 per-seed rows, criteria met 10/16) |
+| `python tools/run_naive_vs_repaired.py check` | passed |
+| `python tools/run_severity_matched.py --check` | passed (design, receipts and 8 outputs) |
+| `python tools/run_signflip_calibration.py check` | passed |
+| `python tools/build_x_reports.py check` | passed |
+| `python tools/check_blind.py --strict` | passed (3 sources and PDFs, 18 forbidden patterns) |
+
+Page counts after the final local rebuild: `paper/main.pdf` 30, `paper/supplement.pdf` 39, `paper/workshop.pdf` 8, the three blinded PDFs 30, 39 and 8, `paper/venues/cbm.pdf` 30. Abstracts: main and CBM and XAI 246 words, workshop 235 words. The pages that carry the new material were rendered and inspected; the logs show no overfull boxes. Hosted CI for the new commits will be recorded after they are pushed.

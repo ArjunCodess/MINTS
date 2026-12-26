@@ -12,7 +12,6 @@ Neither license covers third-party resources. In particular, a license for upstr
 | ADASTRA 6.1 | Upstream CC-BY-4.0, with attribution retained. |
 | JASPAR | Upstream CC-BY-4.0; retain source attribution and version. |
 | ENCODE and UCSC genome resources | Their own source-specific terms apply. Full genomes and biological reads are not redistributed. |
-| OUP authoring template | Upstream LPPL terms; private fallback template is not original MINTS code. |
 
 The local reviewer archive contains mixed-license material and preserved source receipts. Before depositing it, resolve the dataset excerpt permissions and checkpoint-related output uncertainty documented in the local resource review. Describe the license scopes explicitly in deposit metadata; selecting CC-BY-4.0 for original outputs cannot relicense the whole archive.
 
@@ -26,4 +25,4 @@ No third-party weights, full genomes or raw biological reads are included in the
 
 The [public versioned reproduction dataset](https://doi.org/10.5281/zenodo.23267982) contains original computed observations and all 61 unchanged numeric logit files under CC-BY-4.0. It excludes upstream input DNA windows, dataset distributions, checkpoint weights and tokenizer files. The separately preserved mixed-resource reviewer archive remains private. This scoped deposit does not establish new permissions for upstream resources or independently reconstruct excluded sequence inputs.
 
-The unchanged OUP authoring bundle in paper/venues/vendor/oup-authoring-template and its identical root class/style copies retain LPPL 1.3-or-later and the individual bibliography-file redistribution notices. These are third-party layout sources, not MIT-licensed original MINTS code. Venue manuscript presentations and original abstracts retain the original scientific-output CC-BY-4.0 scope. No model weights, upstream DNA inputs or mixed-resource reviewer archive are added to those venue deliverables.
+The OUP authoring template that the removed GLBIO candidate used (LPPL 1.3-or-later, with individual bibliography-file notices) was deleted from the tree on 2026-12-26 with that candidate; it remains in git history and is not original MINTS code. Venue manuscript presentations and original abstracts retain the original scientific-output CC-BY-4.0 scope. No model weights, upstream DNA inputs or mixed-resource reviewer archive are added to those venue deliverables.

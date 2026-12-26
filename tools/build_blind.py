@@ -36,6 +36,8 @@ BLIND_LINE = re.compile(r"^%BLIND% ?", re.MULTILINE)
 # (pattern, replacement, description). Each rule must match somewhere in at least one source.
 RULES = [
     (r" \+05:30", "", "time-zone offset of commit times"),
+    (r"\s*\(\\texttt\{mints-benchmark\}\)", "", "benchmark command name (parenthetical); the command is named after the repository"),
+    (r", \\texttt\{mints-benchmark\},", "", "benchmark command name (appositive)"),
     (r"The Round 3 plan was drafted by an AI model \(GPT-6\.3 Astra\) and the design, code, runs, reviews and this integration were produced by Claude AI agents acting for the author\.",
      "AI-assisted tooling was used for the Round 3 plan, design, code, runs, reviews and this integration.", "AI-use sentence of the supplement"),
     (r"are available at \\url\{https://github\.com/ArjunCodess/MINTS\}", "are available in an anonymous repository provided to reviewers", "repository link"),

@@ -1,7 +1,16 @@
-"""Build venue presentations from the scientific master, without submitting."""
+"""Build venue presentations from the scientific master, without submitting.
+
+The ISCB large-language-model policy forbids LLM-drafted sections and abstracts, so the GLBIO, ISMB and ECCB materials
+(proceedings candidate, extended abstract, community abstracts and the OUP class files they needed) were removed from
+this build. What remains: the Computers in Biology and Medicine fallback candidate (see ``docs/submission_routes.md``
+for the unresolved authorship-rule question), the abstracts used for the XAI 2027 and workshop routes, the shared
+figure description and the manifest. No official style file is vendored for the XAI (Springer LNCS) or workshop
+routes; the owner swaps one in when it is verified.
+"""
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -12,14 +21,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper/venues"
 TITLE = "MINTS: Nucleotide correspondence and control feasibility in DNABERT-2 interventions"
 CODE = "https://github.com/ArjunCodess/MINTS"
-MIRROR = "https://anonymous.4open.science/r/MINTS/"
-DATA = "https://doi.org/10.5281/zenodo.23267982"
-COMMUNITY = "Genomic transformers split DNA into variable-length tokens, so equal activation shapes can conceal interventions at different nucleotide positions. We build a validity audit for such interventions and apply it to one checkpoint (DNABERT-2; CTCF and TATA). The audit quantifies the problem: in saved historical pairs, 253 of 327 TATA and 3,513 of 13,303 splice-donor pairs have equal token counts but different nucleotide intervals, and only 61 of 433 eligible natural-variant scenarios (14%) can be matched. Its inference choices are tested by simulation: a case-level paired t test rejects a true clustered null too often while the cluster-level test holds its level, and a synthetic planted-mechanism control detects the planted head in 17 of 20 seeds, although its any-head test also flags 11 and 19 of 20 null models with tiny effects. In a protocol-frozen exploratory mapped-query study of 61 cases in 60 clusters, the variant-minus-sham contrast is -0.015966 nats [-0.024454, -0.009146]; it keeps its sign when any one cluster is omitted, and the sensitivity gate was not met. For one head fixed before held-out scoring, patching restores about 5% of the clean-minus-corrupted gap of a weak trained CTCF readout (effect 0.0157, interval [0.0066, 0.0251]), yet frozen follow-up controls find that the head ranks 10 of 144 (adjusted p 0.162), the native endpoint responds only to gross context masking, and a second checkpoint's residual features add nothing over the motif baseline. No independent replication or biological binding causality is established."
-STRUCTURED = r"""\textbf{Motivation:} Variable-length tokenization can invalidate genomic component interventions even when tensors have equal shapes. We audit one checkpoint, DNABERT-2.
-\textbf{Results:} In saved historical pairs, 253 of 327 TATA and 3,513 of 13,303 splice-donor pairs have equal token counts but different nucleotide intervals, and 61 of 433 eligible natural-variant scenarios (14\%) can be matched. A case-level paired $t$ test rejects a true clustered null too often while the cluster-level test holds its level; a synthetic planted-mechanism control detects the planted head in 17 of 20 seeds, although its any-head test flags 11 and 19 of 20 null models with tiny effects. In a protocol-frozen exploratory mapped-query study of 61 cases in 60 clusters the variant-minus-sham contrast is -0.015966 nats, with a 95\% cluster-bootstrap interval [-0.024454, -0.009146]; the sign survives any single-cluster omission, but the sensitivity gate was not met. For one head fixed before held-out scoring, repaired CTCF patching restores about 5\% of the clean-minus-corrupted gap of a weak trained readout (0.0157). Four Round 3 controls (frozen before they ran, retrospective on the same cohort) qualify this: the head ranks 10 of 144 and is not head-unique after maximum-statistic correction (adjusted $p=0.162$); context masking moves the native endpoint, showing sensitivity to gross disruption only; a second checkpoint\textquotesingle s residual features do not improve on the motif baseline. Biological binding causality is not established.
-\textbf{Availability and Implementation:} Earlier code snapshot: \url{https://anonymous.4open.science/r/MINTS/}. Current code: \url{https://github.com/ArjunCodess/MINTS}. Sequence-free reproduction data: \url{https://doi.org/10.5281/zenodo.23267982}.
-\textbf{Contact:} arjunv.prakash12345@gmail.com.
-\textbf{Supplementary Information:} A separate supplement supplies diagnostics and reproduction."""
 ALT = "Scatterplot of 60 genomic cluster means for 61 mapped-query cases. Most variant-minus-sham contrasts in Jensen--Shannon divergence lie below zero. The vertical axis lists clusters in saved table order and does not encode a biological measurement. The equal-cluster mean is -0.015966 nats, with a 95 percent cluster-bootstrap interval from -0.024454 to -0.009146. In this matched sample the sham shifts exceed the variant shifts, so the sensitivity gate is not met; this is not a biological binding effect."
 ROUND3_ALT = {
     "heads": "Two panels for the 144 DNABERT-2 heads. Panel A is a heat map of each head's mean motif-minus-sham effect on a trained frozen readout by layer and head, with layer 5 head 8 outlined. Panel B orders the heads by effect with unadjusted 95 percent block intervals and marks the selected head, which ranks 10 of 144. The effects concern a trained readout, not binding.",
@@ -31,7 +32,7 @@ HIGHLIGHTS = [
     "Equal activation shapes can conceal mismatched nucleotide interventions.",
     "253 of 327 TATA pairs have equal shapes but unequal nucleotide intervals.",
     "Case-level t rejects clustered nulls in 0.2195 of runs, cluster-level in 0.0455.",
-    "A planted toy-model head is detected in 17 of 20 seeds; null flags need effect sizes.",
+    "A severity-matched control cannot separate head 5/8 from perturbation severity.",
     "The selected CTCF head ranks 10 of 144 and is not head-unique after correction.",
 ]
 
@@ -50,21 +51,26 @@ def inline_round3(text, alt=None):
     return re.sub(r"\\input\{generated/(round3_(?:table|figure)_\w+)\}", expand, text)
 
 
-def omit_for_glbio(text):
-    """Drop passages the author marked for the page-limited proceedings candidate.
-
-    A block runs from a ``% venue:glbio-omit-begin <replacement>`` line to a ``% venue:glbio-omit-end`` line;
-    the replacement (a pointer to the supplement) takes its place. Other venues keep the full text.
-    """
-    pattern = re.compile(r"^% venue:glbio-omit-begin ?([^\n]*)\n.*?^% venue:glbio-omit-end\n", re.S | re.M)
-    return pattern.sub(lambda m: (m.group(1) + "\n\n") if m.group(1) else "", text)
-
-
 def plain(text):
     text = text.replace("{,}", ",")
     text = re.sub(r"\\(?:textbf|url|path|texttt)\{([^{}]*)\}", r"\1", text)
     text = re.sub(r"\$([^$]+)\$", r"\1", text)
     return text.replace(r"\%", "%").replace("--", "-")
+
+
+def word_macros(master):
+    """Macros defined by the generated inserts, to expand the abstract's \\name{} calls into plain text."""
+    numbers = (ROOT / "paper/generated/numbers.tex").read_text(encoding="utf-8")
+    macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}", numbers))
+    for name in ("round3_macros", "planted_macros", "x_macros"):
+        macros.update(re.findall(r"\\providecommand\{\\(\w+)\}\{(.*)\}", (ROOT / "paper/generated" / (name + ".tex")).read_text(encoding="utf-8")))
+    return macros
+
+
+def expand(text, macros):
+    for name, value in macros.items():
+        text = text.replace("\\" + name + "{}", value)
+    return text
 
 
 def build(compile_pdfs=False):
@@ -79,55 +85,18 @@ def build(compile_pdfs=False):
 
     body = prepare(inline_round3(source_body))
     abstract = master.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0].strip()
-    numbers = (ROOT / "paper/generated/numbers.tex").read_text()
-    macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}", numbers))
-    macros.update(re.findall(r"\\providecommand\{\\(\w+)\}\{(.*)\}", (ROOT / "paper/generated/round3_macros.tex").read_text()))
-    macros.update(re.findall(r"\\providecommand\{\\(\w+)\}\{(.*)\}", (ROOT / "paper/generated/planted_macros.tex").read_text()))
-    for name, value in macros.items():
-        abstract = abstract.replace("\\" + name + "{}", value)
+    macros = word_macros(master)
+    abstract = expand(abstract, macros)
     header = master[:master.index(r"\begin{document}")].replace(r"\input{generated/", r"\input{../generated/")
     cbm = header + "\\begin{document}\\maketitle\n\\begin{abstract}\n" + abstract + "\n\\end{abstract}\n"
     cbm += r"\noindent\textbf{Keywords:} genomic transformers; nucleotide correspondence; activation patching; control feasibility." + "\n" + body
     cbm += r"\clearpage\bibliographystyle{plainnat}\bibliography{references}\end{document}" + "\n"
     (OUT / "cbm.tex").write_text(cbm, encoding="utf-8", newline="\n")
-    oup_body = omit_for_glbio(prepare(inline_round3(source_body, ROUND3_ALT))).replace(r"\FloatBarrier", "")
-    oup_body = oup_body.replace(r"\begin{table}", r"\begin{table*}").replace(r"\end{table}", r"\end{table*}")
-    oup_body = oup_body.replace("GM12878 DNase ENCSR000EMT", r"GM12878 DNase \path{ENCSR000EMT}")
-    oup_body = oup_body.replace(r"Q=\{(a,b,v):\ \forall r\in\{0,1,2\},\ \exists i_r\text{ with }" + "\n" + r"s_{i_r}(x^{(r)})=[a,b),\ v_{i_r}(x^{(r)})=v\}.", r"\begin{aligned}Q=\{(a,b,v):\ &\forall r\in\{0,1,2\},\ \exists i_r\text{ with }\\" + "\n" + r"&s_{i_r}(x^{(r)})=[a,b),\ v_{i_r}(x^{(r)})=v\}.\end{aligned}")
-    # Use the supplied code mirror without removing the accessible canonical code.
-    oup_body = oup_body.replace("Public code, the main paper, supplement and build inputs are at", "Earlier code snapshot mirror: \\url{" + MIRROR + "}. Public code, the main paper, supplement and build inputs are at")
-    oup_body = re.sub(r"\\begin\{figure\}.*?\\end\{figure\}", lambda m: m.group(0) if r"\figalttext" in m.group(0) else m.group(0).replace(r"\end{figure}", r"\figalttext{" + ALT + "}" + "\n" + r"\end{figure}"), oup_body, flags=re.S)
-    oup_header = r"""\documentclass[unnumsec,webpdf,modern,large,namedate]{oup-authoring-template}
-\usepackage{amsmath,amssymb,booktabs,graphicx,xurl}
-\input{../generated/numbers}
-\input{../generated/round3_macros}
-\input{../generated/planted_macros}
-\newcommand{\societylogo}{}
-\begin{document}
-\journaltitle{Bioinformatics Advances}\DOI{}\copyrightyear{}\pubyear{}\vol{}\issue{}\access{}\appnotes{}
-"""
-    oup_header += r"\title[MINTS]{" + TITLE + "}\n"
-    oup_header += r"""\author[1,$\ast$]{Arjun Vijay Prakash}
-\address[1]{\orgname{Independent Researcher, City Montessori School, Lucknow, India}}
-\address[$\ast$]{Corresponding author. \texttt{arjunv.prakash12345@gmail.com}}
-"""
-    glbio = oup_header + r"\abstract{" + STRUCTURED + "}\n" + r"\keywords{genomic transformers, nucleotide correspondence, activation patching}" + "\n\\maketitle\n" + oup_body
-    glbio += r"\bibliographystyle{oup-abbrvnat}\bibliography{references}\end{document}" + "\n"
-    (OUT / "glbio.tex").write_text(glbio, encoding="utf-8", newline="\n")
-    extended = r"""\documentclass[10pt,letterpaper]{article}
-\usepackage[margin=1in]{geometry}\usepackage[T1]{fontenc}\usepackage{lmodern,url,xurl}
-"""
-    extended += r"\title{" + TITLE + "}\n"
-    extended += r"""\author{Arjun Vijay Prakash\\Independent Researcher, City Montessori School, Lucknow, India\\\texttt{arjunv.prakash12345@gmail.com}}\date{}
-\begin{document}\maketitle
-""" + COMMUNITY.replace("%", r"\%") + "\n\n"
-    extended += r"The correspondence certificate checks declared span maps and constraints, allowing shifted indices and unequal token counts. It does not establish tokenizer provenance or isolate segmentation elsewhere. The support audit and synthetic benchmark are retrospective and descriptive: they add no data, reopen no stopped gate, and support no inference about unmatched scenarios or the real study's power. Original memberships, endpoints, timestamps and stopped studies remain intact. Numerical reproduction uses saved clusters; fresh inference requires upstream resources under their own terms." + "\n\n"
-    extended += r"Code: \url{" + CODE + "}. Reproduction data: \\url{" + DATA + "}.\n\\end{document}\n"
-    (OUT / "glbio_abstract.tex").write_text(extended, encoding="utf-8", newline="\n")
-    (OUT / "glbio_abstract.txt").write_text(COMMUNITY + "\n", encoding="utf-8", newline="\n")
-    (OUT / "ismb_abstract.txt").write_text(COMMUNITY + "\n", encoding="utf-8", newline="\n")
-    (OUT / "glbio_full_abstract.txt").write_text(plain(STRUCTURED) + "\n", encoding="utf-8", newline="\n")
+    workshop = (ROOT / "paper/workshop.tex").read_text(encoding="utf-8")
+    workshop_abstract = expand(workshop.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0].strip(), macros)
     (OUT / "cbm_abstract.txt").write_text(plain(abstract) + "\n", encoding="utf-8", newline="\n")
+    (OUT / "xai2027_abstract.txt").write_text(plain(abstract) + "\n", encoding="utf-8", newline="\n")
+    (OUT / "workshop_abstract.txt").write_text(plain(workshop_abstract) + "\n", encoding="utf-8", newline="\n")
     (OUT / "cbm_highlights.txt").write_text("\n".join("- " + h for h in HIGHLIGHTS) + "\n", encoding="utf-8", newline="\n")
     highlights_tex = r"\documentclass{article}\begin{document}\section*{Highlights}\begin{itemize}" + "\n"
     highlights_tex += "\n".join(r"\item " + h for h in HIGHLIGHTS)
@@ -136,34 +105,28 @@ def build(compile_pdfs=False):
     (OUT / "figure_alt_text.txt").write_text(ALT.replace("--", "-") + "\n", encoding="utf-8", newline="\n")
     # Normalize the presentation copy, leaving the original worktree untouched.
     (OUT / "references.bib").write_text((ROOT / "paper/references.bib").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
-    counts = {"glbio_full_abstract": len(plain(STRUCTURED).split()), "glbio_community_abstract": len(COMMUNITY.split()), "cbm_abstract": len(plain(abstract).split()), "ismb_portable_abstract": len(COMMUNITY.split())}
+    counts = {"cbm_abstract": len(plain(abstract).split()), "xai2027_abstract": len(plain(abstract).split()), "workshop_abstract": len(plain(workshop_abstract).split())}
     assert all(count <= 250 for count in counts.values())
     assert all(len(h) <= 85 for h in HIGHLIGHTS)
     if compile_pdfs:
-        for name in ("glbio", "glbio_abstract", "cbm"):
+        for name in ("cbm",):
             build_dir = ROOT / "submission/build/venues" / name
             build_dir.mkdir(parents=True, exist_ok=True)
-            result = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-outdir=" + str(build_dir), name + ".tex"], cwd=OUT, capture_output=True, text=True, check=False)
+            # bibtex runs in the output directory, so name the folder of references.bib explicitly (a global copy may exist)
+            env = {**os.environ, "BIBINPUTS": str(OUT)}
+            result = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "-outdir=" + str(build_dir), name + ".tex"], cwd=OUT, env=env, capture_output=True, text=True, check=False)
             (build_dir / "build.log").write_text(result.stdout + result.stderr, encoding="utf-8")
             if result.returncode:
                 raise RuntimeError(f"{name} compilation failed; see {build_dir}/build.log")
             log = (build_dir / (name + ".log")).read_text(errors="replace")
             overflow = [line for line in log.splitlines() if "Overfull" in line]
-            # The unmodified OUP Modern Large running head emits these two
-            # diagnostics even in a three-page control containing only
-            # "Control.". Preserve the class and record them, rather than
-            # changing journal fonts or spacing. Check rendered pages too.
-            vendor_head_warnings = {
-                r"Overfull \hbox (261.76535pt too wide) has occurred while \output is active",
-                r"Overfull \vbox (3.0pt too high) has occurred while \output is active []",
-            }
-            unexpected = [line for line in overflow if name != "glbio" or line not in vendor_head_warnings]
-            if unexpected or "There were undefined" in log:
+            if overflow or "There were undefined" in log:
                 raise RuntimeError(f"{name} has unresolved layout or references")
             shutil.copyfile(build_dir / (name + ".pdf"), OUT / (name + ".pdf"))
-    inputs = [ROOT / "paper/main.tex", ROOT / "paper/references.bib", Path(__file__)]
+    inputs = [ROOT / "paper/main.tex", ROOT / "paper/workshop.tex", ROOT / "paper/references.bib", Path(__file__)]
     inputs += sorted((ROOT / "paper/generated").glob("*.tex"))
     inputs += sorted((ROOT / "paper/figures").glob("*.pdf"))
+
     def input_bytes(path):
         if path == ROOT / "paper/references.bib":
             return path.read_text(encoding="utf-8").encode("utf-8")
@@ -205,7 +168,7 @@ def build(compile_pdfs=False):
                     pending.append(match)
     sources = sorted(sources)
     source_manifest = {p.relative_to(ROOT).as_posix(): hashlib.sha256(input_bytes(p)).hexdigest() for p in sources}
-    archive = ROOT / "submission/glbio-selected/cbm-source.zip"
+    archive = ROOT / "submission/cbm-fallback/cbm-source.zip"
     archive.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
         for source in sources:

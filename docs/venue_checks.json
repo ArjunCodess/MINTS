@@ -1,524 +1,146 @@
 {
-  "checked_at_utc": "2026-10-10T10:19:54.686553+00:00",
-  "selected_first_review": "GLBIO 2027 full paper",
-  "submission_state": "prepared, not uploaded",
-  "pdfs": {
-    "glbio": {
-      "pages": 6,
-      "sha256": "8a81fb733869d165d1add6214ff74855f22620448d12c0f171d8081bc53dc322"
+  "checked_at": "2026-12-26",
+  "submission_state": "prepared, not uploaded; no route selected",
+  "note": "Facts in `routes` and `policies` were read from the official pages by the delegating agent on the access date and recorded here as supplied; the paper/docs agent (X4) did not re-fetch them. Anything listed under unverified must be checked at the page before use.",
+  "removed_routes": {
+    "reason": "ISCB policy on acceptable use of large language models forbids LLM-drafted sections and abstracts; the manuscript text was largely AI-drafted (declared in the paper).",
+    "policy": {
+      "url": "https://www.iscb.org/about-iscb/policy-statements-bylaws-and-legal-documents/acceptable-use-of-large-language-models-policy",
+      "accessed": "2026-12-26"
     },
-    "glbio_abstract": {
-      "pages": 1,
-      "sha256": "750abb9022de3932ba393d7cf9524a6d665d0651cf651a8d90c8c839a8ee8ef8"
-    },
-    "cbm": {
-      "pages": 8,
-      "sha256": "4208f3e2c26d70abcabc3472c3b3787daff7c466763c9fd9a355781fac79656f"
-    }
+    "routes": [
+      "GLBIO 2027 proceedings",
+      "GLBIO 2027 abstract and poster",
+      "ISMB/ECCB abstract"
+    ],
+    "materials": "removed with git rm from paper/venues and tools/build_venue_materials.py; still in git history"
   },
-  "abstract_word_counts": {
-    "glbio_full_abstract": 138,
-    "glbio_community_abstract": 202,
-    "cbm_abstract": 196,
-    "ismb_portable_abstract": 202
-  },
-  "visually_reviewed_pages": 15,
-  "ordinary_tests_passed": 199,
-  "artifact_tests_passed": 21,
-  "original_result_hashes_preserved": 734,
-  "deposited_files_verified": 125,
-  "raw_cases_reproduced": 61,
-  "scope": "Existing saved evidence; no new model inference, endpoints or gate changes",
-  "source_verification": "Full detached public checkout: 214 tests passed; all 15 candidate pages reproduce identical text and pixels",
-  "vendor_layout_warnings": "Unmodified OUP Modern Large running-head warnings reproduced in an independent three-page control; no body overflow",
   "routes": {
-    "glbio_full": {
-      "open": true,
-      "deadline_aoe": "2027-01-07 23:59",
-      "notifications": "2027-02-02",
-      "blind_review": false,
-      "source": "https://www.iscb.org/glbio2027/call-for-submissions/proceedings"
+    "xai2027": {
+      "name": "XAI World Conference 2027, Mechanistic Interpretability track",
+      "url": "https://xaiworldconference.com/2027/call-for-papers/",
+      "accessed": "2026-12-26",
+      "verified": {
+        "upload_deadline": "2027-02-01",
+        "review": "single-blind",
+        "format": "Springer LNCS",
+        "short_paper_pages": "10-16",
+        "dual_submission": "not allowed",
+        "ai_tools": "allowed; authors responsible"
+      },
+      "unverified": [
+        "deadline time zone",
+        "whether references/appendix count toward pages",
+        "track-specific rules",
+        "notification and camera-ready dates",
+        "fees",
+        "Springer generative-AI wording",
+        "official LNCS class (not vendored)"
+      ]
     },
-    "glbio_abstract": {
-      "open": true,
-      "activation": "Conditional fallback after full-paper rejection; avoid duplicate solo presentations",
-      "deadline_aoe": "2027-03-11 23:59",
-      "max_words": 250,
-      "source": "https://www.iscb.org/glbio2027/call-for-submissions/abstracts"
+    "iclr2027_workshops": {
+      "name": "ICLR 2027 workshops",
+      "url": "https://iclr.cc/Conferences/2027/WorkshopGuidelines",
+      "accessed": "2026-12-26",
+      "verified": {
+        "suggested_deadline": "2027-02-01 (suggestion, not universal)"
+      },
+      "unverified": [
+        "accepted workshop list",
+        "per-workshop page limit, anonymity, archival and overlap rules, AI policy, deadline"
+      ]
+    },
+    "fm4science": {
+      "name": "FM4Science",
+      "url": "https://fm-science.github.io/cfp.html",
+      "accessed": "2026-12-26",
+      "verified": {
+        "status": "NOT TARGETABLE with AI-written text: contributions must be primarily human-authored; page labelled workshop proposal"
+      },
+      "unverified": [
+        "everything else"
+      ]
+    },
+    "mlcb": {
+      "name": "MLCB",
+      "url": "https://www.mlsb.io/",
+      "accessed": "2026-12-26",
+      "verified": {
+        "status": "merging with MLSB into MLBio"
+      },
+      "unverified": [
+        "2027 call",
+        "dates",
+        "page limit",
+        "anonymity",
+        "AI policy"
+      ]
     },
     "cbm": {
-      "activation": "Only after GLBIO rejection or confirmed withdrawal",
-      "review": "single anonymized",
-      "abstract_max_words": 250,
-      "keywords": "1 to 7",
-      "highlights": "Required, 3 to 5, each <=85 characters",
-      "source_format": "Editable .tex or .doc/.docx; PDF alone insufficient",
-      "graphical_abstract": "Encouraged, not required",
-      "subscription_publication_fee": "No author publication fee",
-      "retrieval": "Verified through collaborative browser after ordinary HTTP returned 403",
-      "guide": "https://www.sciencedirect.com/journal/computers-in-biology-and-medicine/publish/guide-for-authors",
-      "fees": "https://www.sciencedirect.com/journal/computers-in-biology-and-medicine/about/insights",
-      "prior_abstracts": "Explicitly excepted from prior-publication prohibition; disclose any actual presentation"
-    },
-    "ismb_abstract": {
-      "regular_deadline_aoe": "2027-04-08 23:59",
-      "late_breaking_opens": "2027-04-12",
-      "late_breaking_deadline_aoe": "2027-05-06 23:59",
-      "final_call": "Redirects to ISCB login; word limit, opening and overlap rules unverified",
-      "schedule": "https://transition.iscb.org/cms_addon/conferences/ismbeccb2027/schedule/abstracts?keydate="
+      "name": "Computers in Biology and Medicine (conditional fallback)",
+      "accessed": "2026-12-26",
+      "verified": {},
+      "unverified": [
+        "journal's own guide for authors (HTTP 403 on the access date)",
+        "authorship rule against how this manuscript was written (owner decision)",
+        "2026-10-10 observations (single anonymized review, 250-word abstract, 1-7 keywords, 3-5 highlights <= 85 characters, LaTeX source, no author fee) were not re-verified"
+      ]
     }
   },
-  "mirror": {
-    "url": "https://anonymous.4open.science/r/MINTS/",
-    "browser_status": "Public site works",
-    "files": 871,
-    "source_commit_display": "Oct 6, 2026",
-    "snapshot_ready_display": "Oct 10, 2026",
-    "new_verifier": "File not found; refresh snapshot before treating as current code"
+  "policies": {
+    "elsevier_generative_ai": {
+      "url": "https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals",
+      "accessed": "2026-12-26",
+      "verified": "requires an AI-use declaration; bars generating sections without genuine author contribution"
+    }
   },
-  "author_dependencies": [
-    "OUP waiver decision or publication charge arrangement, separate attendance costs",
-    "Refresh anonymous snapshot if using it as current code",
-    "CBM author-confirmed CRediT roles and publisher competing-interest form",
-    "Final accessible ISMB call and track overlap rules",
-    "Author-controlled portal upload and review of assembled PDF"
+  "owner_items": [
+    "decide whether XAI is acceptable and obtain the LNCS class",
+    "XAI dual-submission ban applies across routes",
+    "CBM authorship rule versus how the manuscript was written",
+    "FM4Science excluded",
+    "ICLR workshop and MLCB rules unverified"
   ],
-  "public_tests_passed": 214,
-  "editable_source_zip": "25 files pass checksums and reproduce byte-identically; extracted supplement builds all 14 pages with identical text and pixels",
-  "validation_status": "verified local preparation; external author actions remain",
-  "previous_presentation_revision": "03cd4b5db6b4fbbce35e2e082582e8c3946cdbed",
-  "author_format_update": {
-    "checked_at_utc": "2026-10-10T21:08:30.417218+00:00",
-    "base_revision": "0d791bcb49a6da95e57126305084b527c88bb431",
-    "author": "Arjun Vijay Prakash",
-    "template": "All nine supplied OUP_General_Template bundle files and three active class/style files are byte-identical to the existing vendor files",
-    "pdfs": {
-      "paper/main.pdf": {
-        "pages": 8,
-        "changed_pages": [
-          1,
-          7
-        ],
-        "other_pages_pixel_identical": 6,
-        "sha256": "92490c21281f97105e613b190cbab7e218edc0a815ae2f348bc1f0275d651b0d"
-      },
-      "paper/supplement.pdf": {
-        "pages": 14,
-        "changed_pages": [
-          1,
-          13
-        ],
-        "other_pages_pixel_identical": 12,
-        "sha256": "e244b657ec03d11a24f6dc3c52a2a623dac8c2eb71905dfc25f52d2d7422514e"
-      },
-      "paper/venues/glbio.pdf": {
-        "pages": 6,
-        "changed_pages": [
-          1,
-          5
-        ],
-        "other_pages_pixel_identical": 4,
-        "sha256": "2fc43d9c463fc54dc83dca25f1fab9963b5b14ac1d55b7c263f7fadcd179f454"
-      },
-      "paper/venues/glbio_abstract.pdf": {
-        "pages": 1,
-        "changed_pages": [
-          1
-        ],
-        "other_pages_pixel_identical": 0,
-        "sha256": "149a4b259100572413ecf2d3efe8242e64e36c01e686d2f6877150f0f75c8bae"
-      },
-      "paper/venues/cbm.pdf": {
-        "pages": 8,
-        "changed_pages": [
-          1,
-          7
-        ],
-        "other_pages_pixel_identical": 6,
-        "sha256": "a665ec57688f8bda8078e56f96d8dbe30275ee33484d08e30f08cd017edd123c"
-      }
-    },
-    "changed_pages_visually_reviewed": 9,
-    "unchanged_pages_pixel_identical": 28,
-    "targeted_artifact_tests_passed": 3,
-    "text_check": "Only the requested author spelling differs across all 37 PDF pages",
-    "scientific_changes": "none"
-  },
-  "writing_review": {
-    "checked_at_utc": "2026-10-10T21:22:10.692365+00:00",
-    "base_revision": "2880792acdd443a673e3b12816fe9f2d0645e5e1",
-    "scope": "Wording, bibliography spacing and requested repository-root URL only; no model runs, experimental code, gates, results, numerical inserts or figure changes",
-    "pdfs": {
-      "paper/venues/glbio.pdf": {
-        "pages": 6,
-        "sha256": "8a81fb733869d165d1add6214ff74855f22620448d12c0f171d8081bc53dc322"
-      },
-      "paper/venues/glbio_abstract.pdf": {
-        "pages": 1,
-        "sha256": "750abb9022de3932ba393d7cf9524a6d665d0651cf651a8d90c8c839a8ee8ef8"
-      },
-      "paper/venues/cbm.pdf": {
-        "pages": 8,
-        "sha256": "4208f3e2c26d70abcabc3472c3b3787daff7c466763c9fd9a355781fac79656f"
-      },
-      "paper/main.pdf": {
-        "pages": 8,
-        "sha256": "d384a7806ae0603dc98a8dfa9367b49c63784cf3f23c288b2672a3fe09915c24"
-      },
-      "paper/supplement.pdf": {
-        "pages": 14,
-        "sha256": "0ee9de6cecb8210e710accc3e3a83fce2b7d5fcf72863c7f8b06085ff5ab2bb0"
-      }
-    },
-    "pages_visually_reviewed": 37,
-    "targeted_artifact_tests_passed": 3,
-    "manifest_hashes": "All current venue input and output hashes verified",
-    "current_code_url": "https://github.com/ArjunCodess/MINTS",
-    "template": "Unmodified OUP class and styles",
-    "review_state": "Writing review complete; portal and attendance actions remain external"
-  },
-  "sensitivity_editorial_rebuild": {
-    "checked_at_utc": "2026-12-21T14:54:40+00:00",
-    "base_revision": "97dc7d8c21356a776db4e4e06f11e26f1b7cb67b",
-    "scope": "Retrospective sensitivity reporting and presentation, verified from archived evidence",
-    "pdfs": {
-      "paper/main.pdf": {
-        "pages": 9,
-        "sha256": "7578025be61ecdbe4353a975b8f983d070c174fca4e430a80c80ce3f39a563a4"
-      },
-      "paper/supplement.pdf": {
-        "pages": 16,
-        "sha256": "d0f192f3fc669839886452d145eff5e5e26827e98644cd4ed161f1336385c0e2"
-      },
-      "paper/venues/glbio.pdf": {
-        "pages": 6,
-        "sha256": "d4cf5c570891b18cfd5f4848bce91baf36d72dfaa32501533d0ea9e587a8e80c"
-      },
-      "paper/venues/glbio_abstract.pdf": {
-        "pages": 1,
-        "sha256": "33b1ed0c235333db686e0b5cc092081de3360eae9dcb7c69bd3ca639b1947d85"
-      },
-      "paper/venues/cbm.pdf": {
-        "pages": 9,
-        "sha256": "33d3555444c93c9fb395a6e5f035d4bc4bd03bd1bbef626434eafd5f6bb48c0e"
-      }
-    },
-    "pages_visually_reviewed": 41,
-    "abstract_word_counts": {
-      "glbio_full_abstract": 162,
-      "glbio_community_abstract": 228,
-      "cbm_abstract": 241,
-      "ismb_portable_abstract": 228
-    },
-    "ordinary_tests_passed": 314,
-    "artifact_tests_passed": 22,
-    "saved_logit_cases_verified": 61,
-    "sensitivity_strict_check": "Byte-identical on Windows",
-    "venue_manifest_hashes_verified": 37,
-    "paper_lineage_hashes_verified": 53,
-    "editable_source_zip": {
-      "sha256": "4d2c1f99ffa85eb07ec52d9e9aa896f69cf005bb73ce7468e481d066a69b46bd",
-      "source_files_verified": 27,
-      "rebuild": "Article and supplement match the tracked PDF text and rendered pixels at 72 dpi. Highlights compile and match the supplied text."
-    }
-  },
-  "round2_editorial_rebuild": {
-    "pdfs": {
-      "paper/main.pdf": {
-        "pages": 11,
-        "sha256": "72a2de0e6c1afcfd411628f3cc63b17398843364640f3b59ffc36812cd556055"
-      },
-      "paper/supplement.pdf": {
-        "pages": 20,
-        "sha256": "8fc7acee67e549b1a84a4fa955cccfc5acc45a2ff9419d8ca135ff589c0101b8"
-      },
-      "paper/venues/glbio.pdf": {
-        "pages": 8,
-        "sha256": "bbb877815e016ad96ff0865805f606e57ee35d141be6f3767b0d9f3e27af0ca2"
-      },
-      "paper/venues/glbio_abstract.pdf": {
-        "pages": 1,
-        "sha256": "0b91813bce4a5f363f5ee1f9eb4ba5247324d9920235abd4b27081e601ee3916"
-      },
-      "paper/venues/cbm.pdf": {
-        "pages": 11,
-        "sha256": "1a79bf3c8bfac3b84ac4d00afd997eba1183a38a2a967f2a45f313b5aa655d59"
-      }
-    },
-    "abstract_word_counts": {
-      "glbio_full_abstract": 241,
-      "glbio_community_abstract": 249,
-      "cbm_abstract": 249,
-      "ismb_portable_abstract": 249
-    },
-    "venue_manifest_hashes_verified": 37,
-    "paper_lineage_hashes_verified": 47,
-    "editable_source_zip": {
-      "sha256": "4355b5d86c8c5b88582397db3a77a4ce6f5a9201c46d7c57657f7901de26c750",
-      "source_files_verified": 29,
-      "rebuild": "Clean extraction includes the Round 2 TeX insert and figure. Article and supplement match the tracked PDFs in extracted text and rendered pixels at 72 dpi. Highlights compile and match the supplied text."
-    },
-    "checked_at_utc": "2026-12-22T08:06:01.451555+00:00",
-    "generator_revision": "123d41214ee7620a92935b2095d549538cbe72dc",
-    "benchmark_seed": 2026122202,
-    "scope": "Local Windows integration of the saved support audit and synthetic benchmark",
-    "toolchain": {
-      "python": "CPython 3.14.0 (.venv-cpu-check/Scripts/python.exe)",
-      "latexmk": "4.87",
-      "pdflatex": "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
-      "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)",
-      "poppler": "24.04.0"
-    },
-    "build_commands": [
-      "python tools/build_paper_artifacts.py",
-      "latexmk -pdf -cd -interaction=nonstopmode -halt-on-error \"-outdir=$scratch\" main.tex supplement.tex (from paper/)",
-      "python tools/build_venue_materials.py --compile (in a scratch copy of the build inputs)",
-      "latexmk -pdf -interaction=nonstopmode -halt-on-error ENTRY.tex (in the extracted source directory for cbm, cbm_highlights and supplement)"
-    ],
-    "pages_visually_reviewed": 51,
-    "layout_and_citations": "Final logs have no unresolved citations or cross-references and no body overflow. GLBIO emits the existing OUP running-head, font and bookmark warnings. The supplement adjusts four float placement specifiers.",
-    "ordinary_tests_passed": 443,
-    "artifact_tests_passed": 40,
-    "saved_logit_cases_verified": 61,
-    "deposited_files_verified": 125,
-    "deposit_software_files_verified": 116,
-    "round2_strict_check": "Support and full grid recomputed, including byte-identical figure regeneration on Windows",
-    "sensitivity_strict_check": "Byte-identical regeneration on Windows",
-    "hosted_ci": "Superseded by hosted_linux_documentation_update: hosted runs at a18b9b9 passed (cpu checks 51150084577; strict Linux regeneration 51150084365)."
-  },
-  "redteam_fix_pass_rebuild": {
-    "pdfs": {
-      "paper/main.pdf": {
-        "pages": 13,
-        "sha256": "53cc6fb32ae1712eaa6f620b474cbaa3841088108ec659c38c4b9d79df8cd190"
-      },
-      "paper/supplement.pdf": {
-        "pages": 23,
-        "sha256": "2dc0885910fd47f288e1d073f603e56eae491a7bec651a95d4df3a2d4e6679a1"
-      },
-      "paper/venues/glbio.pdf": {
-        "pages": 9,
-        "sha256": "e6e1888f18ad55a1d08369f1c9a471ac4cb0566a10f6ac8eebe6dd734127cd88"
-      },
-      "paper/venues/glbio_abstract.pdf": {
-        "pages": 1,
-        "sha256": "e538986c0e6d3e971fcb41e29afdfe1b662a8121f30f04cb2475c18110357669"
-      },
-      "paper/venues/cbm.pdf": {
-        "pages": 13,
-        "sha256": "2d69a55c2877b4006d15630439e2da20c24797ed9ed513311d00a8bdd0b6767a"
-      }
-    },
-    "abstract_word_counts": {
-      "glbio_full_abstract": 202,
-      "glbio_community_abstract": 249,
-      "cbm_abstract": 248,
-      "ismb_portable_abstract": 249
-    },
-    "editable_source_zip": {
-      "sha256": "122717ec18bf4b3400beb6259a3f44cdc463abd3199bbb600ae3afbb58fda088",
-      "source_files_verified": 29,
-      "note": "Git-ignored; rewritten by tools/build_venue_materials.py --compile in the working tree; the extracted sources were not re-compiled by hand in this pass."
-    },
-    "checked_at_utc": "2026-12-22 (local, Windows); exact time not recorded",
-    "scope": "Text, presentation and post hoc diagnostics only: saved evidence, results/, paper/round2/ and paper/sensitivity/ unchanged",
-    "toolchain": {
-      "python": "CPython 3.14.0 (.venv-cpu-check/Scripts/python.exe)",
-      "latex": "MiKTeX latexmk with BIBINPUTS set to the paper directory; PDFs built in a scratch directory and copied"
-    },
-    "build_commands": [
-      "python tools/build_paper_artifacts.py",
-      "latexmk -pdf -cd -interaction=nonstopmode -halt-on-error \"-outdir=$scratch\" main.tex supplement.tex (from paper/, BIBINPUTS set)",
-      "python tools/build_venue_materials.py --compile (in a scratch copy of the build inputs, BIBINPUTS set to its paper/venues)"
-    ],
-    "glbio_page_limit": "nine pages (GLBIO proceedings); the build is nine pages, at the limit",
-    "layout_and_citations": "Main and supplement logs show no undefined citations or references and no overfull box in the supplement: the 5 pt overfull box (the post hoc subsets table in generated/supp_reviewer.tex) was removed by a 4 pt tabcolsep in src/reviewer_diagnostics.py, and \\belowcaptionskip is now 4 pt in supplement.tex so a table caption no longer touches the toprule beneath it (the supplement grew from 22 to 23 pages). Main has five mild underfull-box warnings in a table. Known and left unchanged: in the supplement the legend of the frozen calibration figure (results/hardened/figures/calibration.png, hash-bound in several manifests) overlaps the top of one bar, and two float pages are about half empty. Venue PDFs were not changed by this pass (same SHA-256 as above); GLBIO is nine pages and its OUP vendor warnings were not re-inspected.",
-    "pages_visually_reviewed": 51,
-    "visual_review": "Rendered with pdftoppm at 70 dpi and inspected: main 13 of 13 pages, supplement 22 of 22 pages of the build before the caption-spacing change (the 23-page final build was checked by log and per-page word counts, and pages 16 and 17 were zoomed on the earlier build), GLBIO 9 of 9, GLBIO abstract 1 of 1, CBM 6 of 13 (pages 1-3 and 7-9). Fixed layout defects are listed under layout_and_citations; no clipped tables, missing figures or bad breaks were seen otherwise.",
-    "ordinary_tests_passed": 502,
-    "artifact_tests_passed": 43,
-    "gates": "python tools/reproduce_cpu.py exited 0 on Windows and, separately, on Linux (ruff, mypy over ten files, audits, round 2 bundle check, sensitivity check, 502 unit and 43 artifact tests on Windows; 499 and 43 on Linux in the saved CPU-route log, 502 and 43 in a later re-run without a log); tools/verify_linux_reports.py passed on Windows (its checks include build_round2.py check --full --strict and build_sensitivity.py --check --strict on the committed bundles) and tools/count_historical_correspondence.py --check passed on Windows; tools/verify_linux_reports.py also passed twice in a local Linux Docker container (Debian 12, CPython 3.14.0) on committed HEAD ef8e3d1 (docs/linux_container_run_2026-12-22.log; the second run used the committed Dockerfile.repro unchanged, docs/linux_container_run_2026-12-22_committed_dockerfile.log); the full synthetic benchmark comparison against paper/round2/benchmark.json was last run on Windows by an earlier pass (160 rows, 0 mismatches) and was not repeated here outside the verifier",
-    "hosted_ci": "Superseded by hosted_linux_documentation_update: run 51007500786 at a5d8700 is outdated; hosted runs at a18b9b9 passed (cpu checks 51150084577; strict Linux regeneration 51150084365, observed green in 3 runs, both zlib variants)."
-  },
-  "hosted_linux_documentation_update": {
-    "checked_at_utc": "2026-12-22 (hosted runs); documentation rebuilt locally on Windows 2026-12-23",
-    "scope": "Text only: hosted CI observation recorded in README, docs, main.tex and supplement.tex; paper/round2/, paper/sensitivity/ and results/ unchanged.",
-    "pdfs": {
-      "paper/main.pdf": {
-        "pages": 13,
-        "sha256": "6a0856dd2801825ed0365c79e1652c7d6d9ab263c4cdf95046965457109d7360"
-      },
-      "paper/supplement.pdf": {
-        "pages": 23,
-        "sha256": "4539521a403e67acef1aaf25b2629b1382397dacc1dfc606b29c834e8db71c19"
-      },
-      "paper/venues/glbio.pdf": {
-        "pages": 9,
-        "sha256": "5a0655f0e2b6981410a366013d7d0162259ba8519309de6cce766475ba07c881"
-      },
-      "paper/venues/glbio_abstract.pdf": {
-        "pages": 1,
-        "sha256": "e538986c0e6d3e971fcb41e29afdfe1b662a8121f30f04cb2475c18110357669"
-      },
-      "paper/venues/cbm.pdf": {
-        "pages": 13,
-        "sha256": "fd09a85073e9774aece4d748c77c79d62c4e5a0200e9b9d079896d90ffd6f111"
-      }
-    },
-    "build_commands": [
-      "python tools/build_paper_artifacts.py (no change)",
-      "latexmk -pdf -cd -interaction=nonstopmode -halt-on-error -outdir=<scratch> main.tex supplement.tex (from paper/, BIBINPUTS set)",
-      "python tools/build_venue_materials.py --compile (BIBINPUTS set to paper/venues)"
-    ],
-    "pages_visually_reviewed": 0,
-    "visual_review": "Not repeated: only the scope paragraph text changed; page counts equal the previous build (13, 23, 9, 1, 13); no undefined reference or overfull box in the main and supplement logs.",
-    "hosted_ci": {
-      "commit": "a18b9b9",
-      "cpu_checks": {
-        "run": "https://github.com/ArjunCodess/MINTS/actions/runs/51150084577",
-        "result": "success on synthetic (ubuntu-latest) and synthetic (windows-latest); CPython 3.14.11; 500 non-artifact and 39 artifact tests on each OS; default tolerant checks"
-      },
-      "linux_strict_regeneration": {
-        "run": "https://github.com/ArjunCodess/MINTS/actions/runs/51150084365",
-        "result": "success, both matrix jobs (system zlib 1.3 and zlib-ng 2.2.4), on attempt 1 and two re-runs (attempts 2 and 3): observed green in 3 runs",
-        "platform": "Ubuntu 24.04 runner image 20261129.29.1, glibc 2.39, x86-64, CPython 3.14.0",
-        "pdf_comparison": "zlib-ng 2.2.4: byte-identical including PDFs; system zlib: PDFs identical by decoded content only (compressed bytes differ); rendered pages not compared"
-      },
-      "not_tested": "other Linux distributions, CPU architectures, Python patch releases other than the pinned 3.14.0 (default runners use 3.14.11)",
-      "job_blocking": "continue-on-error removed from linux-strict-regen after the three green runs"
-    },
-    "ordinary_tests_passed": 503,
-    "artifact_tests_passed": 43,
-    "gates": "python tools/reproduce_cpu.py exited 0 on Windows (ruff, mypy over ten files, audits, round 2 and sensitivity checks, 503 non-artifact and 43 artifact tests; the hosted runs count 500 and 39 because six local-only git-ignored tests are absent from a clean checkout)"
-  },
-  "round3_rebuild": {
-    "checked_at_utc": "2026-12-23 (local Windows rebuild; no hosted run observed for these commits)",
-    "scope": "Round 3 protocol and results added to main.tex and supplement.tex; Round 3 report inserts copied by tools/build_paper_artifacts.py; venue abstracts, highlights and figure alt text updated; GLBIO proceedings text omits marked secondary passages and the three Round 3 floats to stay at nine pages (numbers remain in text; tables and figures are in the supplement). paper/round3/, paper/round2/, paper/sensitivity/ and results/ unchanged.",
-    "toolchain": {
-      "python": "CPython 3.14.0 (.venv-cpu-check)",
-      "latexmk": "4.87",
-      "pdflatex": "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
-      "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
-    },
-    "build_commands": [
-      "python tools/build_paper_artifacts.py",
-      "latexmk -pdf -interaction=nonstopmode -outdir=<scratch> main.tex supplement.tex (from paper/)",
-      "python tools/build_venue_materials.py --compile (BIBINPUTS set to paper/venues)"
-    ],
+  "x4_rebuild": {
+    "base_revision": "703f9e8",
+    "state": "local rebuild of uncommitted working tree; no commit, no push, no upload",
     "pdfs": {
       "main": {
-        "pages": 17,
-        "sha256": "9f40cb6a009ece5b9ec805e89d986a4a33eedfe349187a37e3901446a0027414"
+        "pages": 30,
+        "sha256": "77424b06ddd26c1f0d04076d807ed1c42badd2d844c274394ebc59dfbb7a843e"
       },
       "supplement": {
-        "pages": 33,
-        "sha256": "017f3e996e38390048f4f1987b9ed5f75424412ff1d2fab684c1d4312be669f4"
+        "pages": 39,
+        "sha256": "59e31ca5b9255d05bd750e83220869ad029b53b2e94ca19803d53fe6e10f350f"
       },
-      "glbio": {
-        "pages": 9,
-        "sha256": "f41656c24884a3d4043ae928a1fe1fc2b224a87893b27eba4b350afbc9d05950"
-      },
-      "glbio_abstract": {
-        "pages": 1,
-        "sha256": "394a4dcb55289cee686996e72a1cc3ba0162d7223e7c0303b333fff9258e84db"
-      },
-      "cbm": {
-        "pages": 17,
-        "sha256": "683bbfe971eb6311149d67c2a07bdff23f118984dcdd3108cad8be80ab995173"
-      }
-    },
-    "abstract_word_counts": {
-      "glbio_full_abstract": 249,
-      "glbio_community_abstract": 243,
-      "cbm_abstract": 247,
-      "ismb_portable_abstract": 243
-    },
-    "glbio_page_limit": "nine pages (GLBIO proceedings); the build is nine pages, at the limit",
-    "editable_source_zip": {
-      "sha256": "7f0f99fddba2cb6c8240322235093624b5a1f92a4e94370fd661deead431eff1",
-      "files": 49,
-      "note": "git-ignored under submission/; rebuilt by the venue builder; the bundle test checks a clean extraction"
-    },
-    "pages_visually_reviewed": "main (contact sheet, all pages), supplement pages 7-19 and tail, glbio pages 1-9, cbm all 17 pages at low resolution; layout acceptable; some half-empty float pages remain in the supplement and main",
-    "visual_review": "Low-resolution contact sheets, not a pixel comparison; vendor template pages not compared against the previous round",
-    "hosted_ci": "Not observed for the Round 3 commits (unpushed). Last hosted green runs are listed in README.md.",
-    "ordinary_tests_passed": 841,
-    "artifact_tests_passed": 48,
-    "gates": "python tools/reproduce_cpu.py exited 0 on Windows (ruff, mypy over eleven files, audits, round 2, round 3 and sensitivity checks, 841 non-artifact and 48 artifact tests); python tools/build_round3.py check --strict and python tools/verify_linux_reports.py passed locally; no Linux or hosted run for these commits"
-  },
-  "final_pass_rebuild": {
-    "checked_at_utc": "2026-12-24 (local Windows rebuild; no hosted run for these commits, hosted CI will be recorded after push)",
-    "scope": "Final pass: related work integrated, planted-mechanism control (main text and supplement), reframed abstract/introduction/conclusion with the does-and-does-not-show box, workshop paper, double-blind copies, new venue abstracts and highlights. GLBIO stays within nine pages through marked omissions. paper/round2, paper/round3, paper/sensitivity, results/ and the frozen runners are unchanged. The workshop PDF uses a neutral layout; the venue style file is to be swapped in by the owner.",
-    "toolchain": {
-      "python": "CPython 3.14.0 (.venv-cpu-check)",
-      "latexmk": "4.87",
-      "pdflatex": "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
-      "bibtex": "MiKTeX-BibTeX 4.2 (MiKTeX 25.12)"
-    },
-    "build_commands": [
-      "python tools/build_paper_artifacts.py",
-      "python tools/build_pdfs.py (main, supplement, workshop and blinded copies, built in submission/build)",
-      "python tools/build_venue_materials.py --compile (BIBINPUTS set to paper/venues)",
-      "python tools/check_blind.py --strict"
-    ],
-    "pdfs": {
-      "main": {
-        "pages": 26,
-        "sha256": "20492795c91d3454136cf4faecd09ac9253dac6ee510b394601f8f82bb812f4e"
-      },
-      "supplement": {
-        "pages": 35,
-        "sha256": "296c26b7372f45cd2adf752362ac982167de09f92bf57838ee4e94199b21ca3f"
-      },
-      "glbio": {
-        "pages": 9,
-        "sha256": "29b55014306f363330d7dbf3eb22de4f42124cf1ad0334b1f2974d25bb125534"
-      },
-      "glbio_abstract": {
-        "pages": 1,
-        "sha256": "bedf883a91176978c5f9dc75365a207dc4377f79911a6457e6207943b865670c"
-      },
-      "cbm": {
-        "pages": 26,
-        "sha256": "69f91fff42dc4bb1c0d95a17d342e7ebd5891f200fc7c26b34f67ed199166ffb"
-      }
-    },
-    "abstract_word_counts": {
-      "glbio_full_abstract": 247,
-      "glbio_community_abstract": 239,
-      "cbm_abstract": 247,
-      "ismb_portable_abstract": 239
-    },
-    "glbio_page_limit": "nine pages (GLBIO proceedings); the build is nine pages, at the limit",
-    "editable_source_zip": {
-      "sha256": "7f0f99fddba2cb6c8240322235093624b5a1f92a4e94370fd661deead431eff1",
-      "files": 49,
-      "note": "git-ignored under submission/; rebuilt by the venue builder; the bundle test checks a clean extraction"
-    },
-    "pages_visually_reviewed": "workshop all 7 pages and main pages 9-26 and supplement 19-35 at low resolution; supplement page 20 at higher resolution after the table fix; layout acceptable; some half-empty float pages remain in the extended paper and supplement",
-    "visual_review": "Low-resolution contact sheets, not a pixel comparison; the blinded PDFs were checked by tools/check_blind.py and were not re-read page by page",
-    "hosted_ci": "None for the final-pass commits (unpushed when recorded). Runs 51344378331 and 51344378375 are for 0be0c31 only.",
-    "ordinary_tests_passed": 907,
-    "artifact_tests_passed": 48,
-    "gates": "python tools/reproduce_cpu.py exited 0 on Windows (ruff and mypy over sixteen files, audits, round 2 and round 3 checks, planted control check and tests, blinded copies check, 907 non-artifact and 48 artifact tests); python tools/build_round3.py check --strict, python tools/verify_linux_reports.py, python tools/run_planted_control.py check and python tools/check_blind.py --strict passed locally; no Linux or hosted run for these commits",
-    "other_pdfs": {
       "workshop": {
-        "pages": 7,
-        "sha256": "10757575eb9743d55a40a9487071ad3b8f54462657b9f864ead21c3918d51b00"
+        "pages": 8,
+        "sha256": "42f7e77372c2bebd9b7c4e575a5aa54b324a0a4dfcd2c49e7be791877f286e25"
       },
-      "blind_extended": {
-        "pages": 26,
-        "sha256": "6912075eed41f42ff2e5d047bf91fc821546a304672e2dd4ebe08db078cb02ac"
+      "cbm": {
+        "pages": 30,
+        "sha256": "c7c2c9fa91293cb5cca9bad592cc2ffdba4ff30c9c930ce7e7f3b1c742bdc339"
       },
-      "blind_workshop": {
-        "pages": 7,
-        "sha256": "cd16aa67d9315b8221f32b64f63ef2ab1b0514201ae5429fe5ec2701435fd70c"
+      "extended_blind": {
+        "pages": 30,
+        "sha256": "4f3518b02a92e9383ec4c6106fc06d75c43837f853039190f751b4168851089e",
+        "path": "paper/blind/extended_blind.pdf"
       },
-      "blind_supplement": {
-        "pages": 35,
-        "sha256": "fbdae47844198b94a85d8d3fec26bd948b2d140b9f3837166ff89c558c6e7563"
+      "supplement_blind": {
+        "pages": 39,
+        "sha256": "962b517b3b4aa7d95d1061468141777e6ae27dfa488be9b8e269977b944b7188",
+        "path": "paper/blind/supplement_blind.pdf"
+      },
+      "workshop_blind": {
+        "pages": 8,
+        "sha256": "90be7a5cbd73bbae4b9811271ace39e4cf090f7819aac7752d11833b4c729b25",
+        "path": "paper/blind/workshop_blind.pdf"
       }
     },
-    "workshop_body_pages": 5
+    "abstract_word_counts": {
+      "cbm_abstract": 246,
+      "xai2027_abstract": 246,
+      "workshop_abstract": 235
+    }
   }
 }

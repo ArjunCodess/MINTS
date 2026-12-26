@@ -212,3 +212,7 @@ model (arXiv 2507.07486); Kmiec et al., Hidden State Genomics (bioRxiv 10.64898/
 - `paper/venues/manifest.json` records the previous `references.bib` hash; the venue bundle needs rebuilding.
 - `tools/build_venue_materials.py` rewrites only `\input{generated/` paths, so paste the fragment into
   `paper/main.tex` or extend the rewrite before building venue files.
+
+## X1 to X3 pass (2026-12-26)
+
+No bibliography entry was added in this pass, so there is nothing new to verify here: `paper/references.bib` is unchanged. The new text names standard procedures (CR2 with Satterthwaite degrees of freedom, a restricted wild cluster bootstrap with Webb weights, a pairs bootstrap, exact sign-count tests, Holm correction, Wilson intervals) without attributing a claim to a specific paper. Adding primary citations for CR2, the Webb weights and the Wilson interval is a follow-up for the owner and must be verified against the records before they enter `paper/references.bib`; none is claimed here. The unverified candidates listed above stay unadded.

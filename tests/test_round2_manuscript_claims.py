@@ -354,8 +354,6 @@ def test_abstract_and_highlight_limits_hold_with_round2_text():
     assert module.plain(r"$-0.019561$ and $t$ for Jensen--Shannon at 95\%") == (
         "-0.019561 and t for Jensen-Shannon at 95%"
     )
-    assert len(module.COMMUNITY.split()) <= 250
-    assert len(module.plain(module.STRUCTURED).split()) <= 250
     assert 3 <= len(module.HIGHLIGHTS) <= 5 and all(len(h) <= 85 for h in module.HIGHLIGHTS)
     main_text = text("paper/main.tex")
     main_abstract = main_text.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
@@ -366,9 +364,9 @@ def test_abstract_and_highlight_limits_hold_with_round2_text():
     for value in (str(SEED), "0.2195", "0.0455", f6(SUPPORT["estimands"]["standardized_mean"]), f6(SUPPORT["estimands"]["retained_matched_case_mean"]), "372"):
         assert value in main_text, value
     for value in ("20261221", "253 of 327", "3,513 of 13,303"):
-        assert value in module.COMMUNITY or value in module.STRUCTURED or value in main_abstract, value
-    for value in (str(SEED), "0.2195", "0.0455", "-0.019561"):
-        assert value not in module.COMMUNITY and value not in module.STRUCTURED, value  # not claimed in venue abstracts
+        assert value in main_abstract, value
+    # the GLBIO and ISMB abstracts (module.COMMUNITY / module.STRUCTURED) were removed with the ISCB venues
+    assert not hasattr(module, "COMMUNITY") and not hasattr(module, "STRUCTURED")
 
 
 def test_supplement_inputs_round2_insert_and_figure_exist():
@@ -401,13 +399,13 @@ def test_clean_extraction_build_packages_round2_insert_and_figure(tmp_path):
     }
     generated = {p.relative_to(ROOT).as_posix() for p in (ROOT / "paper/generated").glob("*.tex")}
     sources = {"paper/supplement.tex", "paper/references.bib", "paper/sensitivity/sensitivity.tex", "paper/round2/round2.tex"}
-    for name in figures | generated | sources | {builder, "paper/main.tex"}:
+    for name in figures | generated | sources | {builder, "paper/main.tex", "paper/workshop.tex"}:
         target = checkout / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
     result = subprocess.run([sys.executable, builder], check=False, cwd=checkout, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
-    with zipfile.ZipFile(checkout / "submission/glbio-selected/cbm-source.zip") as bundle:
+    with zipfile.ZipFile(checkout / "submission/cbm-fallback/cbm-source.zip") as bundle:
         manifest = json.loads(bundle.read("source-manifest.json"))
         assert {"paper/round2/round2.tex", "paper/round2/round2.pdf", "paper/supplement.tex"} <= manifest.keys()
         assert {"paper/figures/round3_heads.pdf", "paper/figures/round3_native.pdf", "paper/figures/round3_auroc.pdf", "paper/figures/round3_tokenizer.pdf"} <= manifest.keys()

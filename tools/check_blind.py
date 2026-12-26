@@ -37,6 +37,7 @@ FIXED = [
     ("affiliation (school)", r"Montessori"),
     ("affiliation (status)", r"Independent Researcher"),
     ("project name MINTS", r"\bMINTS\b"),
+    ("repository command name", r"mints-benchmark|mints_benchmark"),
     ("AI tool name", r"Claude|Anthropic|Codex|OpenAI|ChatGPT|Gemini|Copilot|Astra|\bGPT-(?!2\b)\d"),
     ("time zone of the author", r"\+05:30"),
 ]

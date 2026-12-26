@@ -6,7 +6,8 @@
     "src/reviewer_diagnostics.py": "8662fa350bb79826efb978dbe6972ba50ed576145615a47f50fe461db10b13a5",
     "src/variant_statistics.py": "5b676bd3f53346f1ee8c501015f021504942cd60078e520306d9c82c39e0fd34",
     "tools/audit_mapped_variant.py": "775b8152b310e95eec320f522b57203230e8f10d705cd7334769fda38f33a29e",
-    "tools/build_paper_artifacts.py": "0bc30ed35a0c29cfe6bb20ed24219d3bdf2fe5949cedac924871e0253989786d"
+    "tools/build_paper_artifacts.py": "a9e6973886ab43bb06dd304cd801a10b6489f2b9e15372ab96603a80d4a04795",
+    "tools/build_x_reports.py": "97b5426c11ade0a3363dcd8e9cbb9768bca8f6dc6b1950403fd7d8dfe3d5775b"
   },
   "inputs": {
     "paper/cohort_balance.tex": "ffe3b214b7eb1a861a720cf9d2d725acb2908a86c7684d1cb032d0a416af5be7",
@@ -14,6 +15,8 @@
     "paper/figures/historical_correspondence.json": "8fee3e74e165ab4d1897b6178a4586159552a8d5625f9692db3752152dc38622",
     "paper/hardened_results.tex": "8ea04c65df309ac700601b8f8b309119e09d22254226f44d50f949e590a06b04",
     "paper/mapped_variant.tex": "f831ecc94f26aa492e938da5bfbaee31a4ed512d3669e9bcadb1a29c4a7a12cd",
+    "paper/naive_vs_repaired/head_family.csv": "b5633443439abedc724e958e48640d97528824889128b362fb23e86f3c2cb3cb",
+    "paper/naive_vs_repaired/summary.json": "f3f7d8e877082c6f0ef4f401dc5455ce6624d2c07be8b8fa7b6f5310f483e924",
     "paper/native_endpoint.tex": "ad04e4d2e703b5bc0309f0366b52ff8d449457072964483108c545c87c6e0995",
     "paper/native_followup.tex": "5b28acf47fffc74c33d7ca56557b506808bd19f58e43adc32f2ee69a3e471c6d",
     "paper/planted/receipts/posthoc_training_success.txt": "dbf420d3c611a70117d1cc367ceafa375fd00c3d12301ce1a26666219332b8a5",
@@ -29,6 +32,8 @@
     "paper/round3/report/lineage.json": "0b2b1e9cb54c80c109f2a45b31ddf3f76233786425c5bc07ec6947dbce70fafa",
     "paper/round3/report/macros.tex": "51518eb96f3a84dfbb9a0974320fb68561612a0285395e0c9e9861a5312853cd",
     "paper/round3/report/tables.tex": "e55de46d96607b579db3fe28dc796fff28050f889254eceb0ace97ab41c8d742",
+    "paper/severity/results.json": "0e626f8643f39cffa8264a138d7633d400a6842743e379d0078fd5941d0f9891",
+    "paper/signflip/summary.json": "76f975d57eeb6cfdeabd4b29c201c1083864d5abc97b0ca40ad560890949110e",
     "results/correspondence_audit/query_certificate.json": "37ba9eb12e4477d9dccbfe11c0ef622a26ce0b0f6545b791e09a67410e4dfcd9",
     "results/hardened/ctcf/ctcf_accessible_peak_overlap_metrics.csv": "c84847e2b8290949908d680ef6c6e2450a3e67faf438ac61ad0b7bf7829848f5",
     "results/hardened/ctcf/ctcf_accessible_peak_overlap_paired_comparisons.csv": "1cb55268624ac332293ff6dea74bb373ec307e9a8ab10841542ce30b00ab5690",
@@ -96,7 +101,18 @@
     "paper/generated/supp_native_endpoint.tex": "ad04e4d2e703b5bc0309f0366b52ff8d449457072964483108c545c87c6e0995",
     "paper/generated/supp_native_followup.tex": "394e9c31091cf458479f95745df636ba9e75783c3d601ea80ec6dbdef6cd76c5",
     "paper/generated/supp_results.tex": "44d826f54378e918b51672ead5941bc8bbe86959dbdabfee64425c969b92fadf",
-    "paper/generated/supp_reviewer.tex": "7b361f30763a4659f2383146d55f9378ad3efd5648e233dcd581731922b17655"
+    "paper/generated/supp_reviewer.tex": "7b361f30763a4659f2383146d55f9378ad3efd5648e233dcd581731922b17655",
+    "paper/generated/x_macros.tex": "bfc23d881179a792b6d04bcaa97a4440e26bb848d474b32a74784b73869c2086",
+    "paper/generated/x_table_naive_correspondence.tex": "c5f5a901dfe98b9ac6741842247bb54cb6ca558cecb02888b9b3b8eece29eadc",
+    "paper/generated/x_table_naive_layouts.tex": "39a18c22c6efacf744350000434bf571d9b78db697cce1ced199bca003d4e3a5",
+    "paper/generated/x_table_naive_observed.tex": "3a34f6636faf26e211fbc1ef19e0d017ff7c6f1189076567b3f504807798e131",
+    "paper/generated/x_table_naive_replay.tex": "841bfa97ad7c5078cde31e3d9bd7bbfa6130de83d36a82e17be98227ec490c62",
+    "paper/generated/x_table_naive_simulation.tex": "b3c842f24a12755096c0718b7d6e1aa08cdda9de64050ba8e338b3d82277b158",
+    "paper/generated/x_table_severity_balance.tex": "16bdcece8e1a71ffb8379f10ce0585740a88d872399e32651424be3c24ed0cd8",
+    "paper/generated/x_table_severity_contrast.tex": "7d2a74a10cf203d6cd4f99d43b65324981b5dc226fbdbb3db860c314bc72268a",
+    "paper/generated/x_table_severity_regression.tex": "9c26ca6afc1eee8c126f74767ffb57071b4ab57642eb213436f2b89bccf25778",
+    "paper/generated/x_table_signflip_archive.tex": "91569bd1ee5cb261b5957059088a2d48de2a2251c67d12e7164927f622678af8",
+    "paper/generated/x_table_signflip_methods.tex": "2bedc2c0f9b960dad6610e0afdd2a8e32dad4b20a81a6ae35b65648f6da109f4"
   },
   "revision": "public-paper-reporting-v2-journal-route",
   "scientific_revision": "cc09923652f0b361f73a36f382c4358dcf8b8100",

@@ -66,3 +66,9 @@ Round 3 (`docs/round3_evidence.md`) re-uses the archived CTCF cohort and confirm
 - **Related work** (`docs/citation_audit.md`): 51 entries were added to `paper/references.bib`; they are bibliographic records, not redistributed material.
 - **Blinded copies** (`paper/blind/`) are built from the same sources with identifying text removed; the CC-BY-4.0 terms of the manuscript text apply to them as to the unblinded copies.
 - Limits unchanged: one checkpoint and two motifs for every DNABERT-2 result, a second checkpoint for tokenization and prediction only, and no cross-checkpoint head intervention.
+
+## X1 to X3 additions (2026-12-26)
+
+- **Naive versus repaired** (`paper/naive_vs_repaired/`, `src/naive_vs_repaired.py`), **severity-matched controls** (`paper/severity/`, `src/severity_matched.py`) and **sign-flip calibration** (`paper/signflip/`, `src/signflip_calibration.py`) reuse the archived CTCF cohort and confirmation edits, the 61 mapped cases, the saved historical pairs and the saved planted-control and Round 3 outputs. They add no dataset, genome or biological measurement. X2 additionally scores 480 sham candidates in the already inspected sequences with the pinned DNABERT-2 checkpoint on CPU; X1 and X3 load no model.
+- Scope limits: all head-intervention evidence is from one checkpoint (DNABERT-2) and two motifs; the severity-matched control has inadequate overlap (32 of 135 edits) and a trained peak-overlap readout; the sign-flip replay covers two seeds per condition of a toy architecture in one block layout. Only X2's design was committed before its run.
+- Out of scope: a statement that head 5/8 has or lacks a motif-specific effect; calibration of any sign-flip method for DNABERT-2.

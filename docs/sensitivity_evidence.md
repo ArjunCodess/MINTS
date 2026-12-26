@@ -57,7 +57,7 @@ The bounds assume only that every unobserved paired Jensen-Shannon difference li
 | `paper/main.tex` | Abstract (seed only), Methods paragraph "Retrospective sensitivity diagnostics", Results paragraph after the mapped-query gate, claims-table row, Discussion lineage note and Conclusion sentence. Values are typed literals; the checks below compare them with the JSON. |
 | `paper/supplement.tex`, `paper/sensitivity/sensitivity.tex` | Section "Exploratory mapped-contrast sensitivity" with seed, denominator and unrun-item paragraphs; the generated tables and figure. |
 | `README.md`, `docs/offline_cpu.md` | Commands, seeds, hashes and limits. |
-| `tools/build_venue_materials.py` | GLBIO structured abstract and community abstract (source of `paper/venues/*.txt`, `glbio_abstract.tex`). The CBM abstract is derived from `paper/main.tex`. |
+| `tools/build_venue_materials.py` | CBM candidate and abstracts (the GLBIO and ISMB outputs were removed on 2026-12-26 under the ISCB policy on large language models). The CBM, XAI and workshop abstracts are derived from `paper/main.tex` and `paper/workshop.tex`. |
 
 ## Not run, not established
 
