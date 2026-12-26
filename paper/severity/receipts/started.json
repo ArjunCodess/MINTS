@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "C:\\Users\\USER\\Desktop\\code\\MINTS\\.venv-cpu-check\\Scripts\\python.exe",
+    "tools/run_severity_matched.py",
+    "--run"
+  ],
+  "design_sha256": "350cb233e2249f19d6c6aa80f915db29407082f9978167bfbec3a4b903d0baed",
+  "freeze_commit": "703f9e863d3450b72baadb3fd1bb3f97fd1d11ff",
+  "head": "703f9e863d3450b72baadb3fd1bb3f97fd1d11ff",
+  "inference": {
+    "bootstrap_draws": 10000,
+    "interpretation": "If fewer than 70% of edits match or fewer than 20 blocks remain, report inadequate severity overlap as the primary finding, with any estimable matched results descriptive. With adequate overlap, the original positive contrast survives matching only if the matched 95% interval has positive lower endpoint and at least 50% of the positive full-cohort original contrast remains. If these conditions fail, the survival criterion is unmet. For severity adjustment, report whether the motif coefficient's interval is entirely positive in each stack and the separate 144-head adjusted p-values. These are statistical checks of the trained readout on already inspected sequences; residual contextual differences, gap direction, overlap selection and the common linear slope limit interpretation.",
+    "interval": "Two-sided 95% percentile interval, linear quantiles, sampling whole frozen blocks with replacement within each support.",
+    "package_id": 5,
+    "retention_threshold": 0.5,
+    "rng": "PCG64 with SeedSequence(entropy=seed, spawn_key=(package_id, stream_id)). Original full uses stream 0 for bootstrap and 1 for flips. The three matched-subset contrasts/regressions reuse stream 2 for bootstrap and 3 for flips. The original full regression reuses full-cohort arrays.",
+    "seed": 20261223,
+    "sign_flip_draws": 9999
+  },
+  "inputs": {
+    "data/20260412145746_JASPAR2026_individual_matrices_2313119_jaspar/MA0139.1.jaspar": "e5d0e1042cc98f305ebce5f3a34515e486d7f0b3b7efbd3be4bb105050f43305",
+    "paper/round3/design.json": "f6634c88f9aae47f12e9db7270b76da77b351529e4ec5c1ba2329a5ef9340ccc",
+    "paper/round3/heads/edit_baselines.csv": "79a169f2a0eac18f448596a73805025ad58ef038af5abad878c0d9857f454d10",
+    "paper/round3/heads/edit_scores.csv": "fadda4c4648d1e9fc348766aca7d9a34b6ce3863d285a2508d12fdd34acc5c76",
+    "results/hardened/ctcf/ctcf_case_control.tsv": "abad8f8d485dc46f8c916dc4852c7dd05d38a0664ef2eb89bab086e91dfc7ee8",
+    "results/hardened/ctcf/ctcf_fresh_residuals.npz": "f03e70d3ee8093d10f942fdf3e1b07f08e7cf932fe6cc46cb9071e646134c3c2",
+    "results/hardened/ctcf/interventions/controlled_pairs.jsonl": "73176d77d339633c8c5727044a12d375a9700eaa8e1a2b2ceaf48bd57f9dfd34",
+    "results/hardened/ctcf/interventions/frozen_selection.json": "4af001ace29c03c8eb0a2d8985dff115b7d41563d33765118cf7d446c0f01dd9"
+  },
+  "sources": {
+    "src/assay_alignment.py": "cc193663f2f40a37173c113ced0f4d5e56c4d26f5c55c933df2edfffe89cce5e",
+    "src/config.py": "59515a9a8be06fe617b065a449788861196894d7fb2a4474009185167a6d2afb",
+    "src/controlled_edits.py": "a3d91083a3e7e5a664a61de2ab4924a1f473771d6d6d2741ae7cdc39741a6282",
+    "src/intervention_study.py": "fa6dba6729560c4fb441e9205ee49d51d5e2fe6ee94b1de6072fd30e20292ef0",
+    "src/modeling.py": "06300e1c149f45765a21707bf43d9f4e77f500dde0a410fe1d7a43beb228db91",
+    "src/motif_scoring.py": "e6f265a22d434d59448220c47d9593ce714b673b8376ba191ec18bc0697e905c",
+    "src/round3_heads.py": "c6fbe7d59a9e0f4b4ffeeed143fe5bd7ea80bd932610d7e92b02ee117c3a867c",
+    "src/severity_matched.py": "58eda56a8599553fac038b011bf3ac4ade3ee6d96b0f5efd70e0697f9b4a198a",
+    "tools/run_severity_matched.py": "eabf1329cd97c0b676b22aca3c9183a7c82ab33210e6cf0ef866f1175acba2b8"
+  },
+  "utc": "2026-12-26T10:31:24.353346+00:00"
+}

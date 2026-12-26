@@ -1,0 +1,246 @@
+{
+  "balance": {
+    "matched": {
+      "blocks": 24,
+      "discordant_edit_count": 22,
+      "distance_edit_max": 0.048346186385477496,
+      "distance_edit_median": 0.019844833124999905,
+      "distance_mean": 0.020976340186297904,
+      "edits": 32,
+      "sequences": 25,
+      "severity_difference": -0.0007405260180046447,
+      "severity_means": [
+        0.2463667713902494,
+        0.24710729740825405
+      ],
+      "severity_smd": -0.0045549194223232685,
+      "signed_gap_means": [
+        0.15911334607647515,
+        -0.05981573163446381
+      ]
+    },
+    "original_full": {
+      "blocks": 45,
+      "discordant_edit_count": 57,
+      "distance_edit_max": 1.312451484417236,
+      "distance_edit_median": 0.23563803768419822,
+      "distance_mean": 0.31216999477563834,
+      "edits": 135,
+      "sequences": 64,
+      "severity_difference": 0.18019158846679456,
+      "severity_means": [
+        0.4016609479447292,
+        0.2214693594779346
+      ],
+      "severity_smd": 0.7181723856637344,
+      "signed_gap_means": [
+        0.3134008341800786,
+        0.0696619947195123
+      ]
+    },
+    "original_on_matched": {
+      "blocks": 24,
+      "discordant_edit_count": 19,
+      "distance_edit_max": 0.4875916404041978,
+      "distance_edit_median": 0.04700763738005842,
+      "distance_mean": 0.0998864384065523,
+      "edits": 32,
+      "sequences": 25,
+      "severity_difference": 0.008026526212935509,
+      "severity_means": [
+        0.2463667713902494,
+        0.2383402451773139
+      ],
+      "severity_smd": 0.046683199845906916,
+      "signed_gap_means": [
+        0.15911334607647515,
+        0.032407396765079505
+      ]
+    }
+  },
+  "candidate_pool": {
+    "max": 15,
+    "median": 3.0,
+    "min": 1,
+    "original_selected": 16,
+    "total": 480
+  },
+  "contrasts": {
+    "matched": {
+      "adjusted_p": 1.0,
+      "ci": [
+        -0.01568671008881757,
+        0.02252791738316609
+      ],
+      "cr0": 0.009894931721229204,
+      "estimate": 0.004694475347135428,
+      "rank": {
+        "best_rank": 25,
+        "exact_enumeration": "uniform over the heads; probabilities are counts over the head grid, no sampling",
+        "heads": 144,
+        "random_head_prob_effect_ge_selected": 0.1736111111111111,
+        "random_head_prob_effect_gt_selected": 0.16666666666666666,
+        "selected_effect": 0.004694475347135428,
+        "tied_with_selected": 0,
+        "worst_rank": 25
+      }
+    },
+    "original_full": {
+      "adjusted_p": 0.1613,
+      "ci": [
+        0.005877918879647268,
+        0.025221344235798283
+      ],
+      "cr0": 0.0047964941661128874,
+      "estimate": 0.01573344128268179,
+      "rank": {
+        "best_rank": 10,
+        "exact_enumeration": "uniform over the heads; probabilities are counts over the head grid, no sampling",
+        "heads": 144,
+        "random_head_prob_effect_ge_selected": 0.06944444444444445,
+        "random_head_prob_effect_gt_selected": 0.0625,
+        "selected_effect": 0.01573344128268179,
+        "tied_with_selected": 0,
+        "worst_rank": 10
+      }
+    },
+    "original_on_matched": {
+      "adjusted_p": 1.0,
+      "ci": [
+        -0.008840997573100202,
+        0.025220054728451066
+      ],
+      "cr0": 0.008763042137001855,
+      "estimate": 0.009573176994202815,
+      "rank": {
+        "best_rank": 14,
+        "exact_enumeration": "uniform over the heads; probabilities are counts over the head grid, no sampling",
+        "heads": 144,
+        "random_head_prob_effect_ge_selected": 0.09722222222222222,
+        "random_head_prob_effect_gt_selected": 0.09027777777777778,
+        "selected_effect": 0.009573176994202815,
+        "tied_with_selected": 0,
+        "worst_rank": 14
+      }
+    }
+  },
+  "coverage": {
+    "adequate": false,
+    "edit_fraction": 0.23703703703703705,
+    "matched_blocks": 24,
+    "matched_edits": 32,
+    "matched_sequences": 25,
+    "total_blocks": 45,
+    "total_edits": 135,
+    "total_sequences": 64
+  },
+  "design_sha256": "350cb233e2249f19d6c6aa80f915db29407082f9978167bfbec3a4b903d0baed",
+  "inference": {
+    "bootstrap_draws": 10000,
+    "interpretation": "If fewer than 70% of edits match or fewer than 20 blocks remain, report inadequate severity overlap as the primary finding, with any estimable matched results descriptive. With adequate overlap, the original positive contrast survives matching only if the matched 95% interval has positive lower endpoint and at least 50% of the positive full-cohort original contrast remains. If these conditions fail, the survival criterion is unmet. For severity adjustment, report whether the motif coefficient's interval is entirely positive in each stack and the separate 144-head adjusted p-values. These are statistical checks of the trained readout on already inspected sequences; residual contextual differences, gap direction, overlap selection and the common linear slope limit interpretation.",
+    "interval": "Two-sided 95% percentile interval, linear quantiles, sampling whole frozen blocks with replacement within each support.",
+    "package_id": 5,
+    "retention_threshold": 0.5,
+    "rng": "PCG64 with SeedSequence(entropy=seed, spawn_key=(package_id, stream_id)). Original full uses stream 0 for bootstrap and 1 for flips. The three matched-subset contrasts/regressions reuse stream 2 for bootstrap and 3 for flips. The original full regression reuses full-cohort arrays.",
+    "seed": 20261223,
+    "sign_flip_draws": 9999
+  },
+  "regression": {
+    "matched": {
+      "invalid_bootstrap_draws": 0,
+      "motif_coefficient": {
+        "adjusted_p": 1.0,
+        "ci": [
+          -0.015884338810245535,
+          0.0225122277164923
+        ],
+        "estimate": 0.004688155891404051,
+        "score_cr0": 0.00992386611387319
+      },
+      "motif_rank": {
+        "best_rank": 26,
+        "exact_enumeration": "uniform over the heads; probabilities are counts over the head grid, no sampling",
+        "heads": 144,
+        "random_head_prob_effect_ge_selected": 0.18055555555555555,
+        "random_head_prob_effect_gt_selected": 0.1736111111111111,
+        "selected_effect": 0.004688155891404051,
+        "tied_with_selected": 0,
+        "worst_rank": 26
+      },
+      "severity_slope": {
+        "adjusted_p": null,
+        "ci": [
+          -0.07152992536314096,
+          0.04968272261738795
+        ],
+        "estimate": -0.008533738960849118,
+        "score_cr0": null
+      },
+      "sham_intercept_at_zero": {
+        "adjusted_p": null,
+        "ci": [
+          -0.00991718999463932,
+          0.04453914675771997
+        ],
+        "estimate": 0.015006422362143577,
+        "score_cr0": null
+      },
+      "valid_bootstrap_draws": 10000
+    },
+    "original_full": {
+      "invalid_bootstrap_draws": 0,
+      "motif_coefficient": {
+        "adjusted_p": 0.5535,
+        "ci": [
+          0.0032687439579990652,
+          0.021348642295107002
+        ],
+        "estimate": 0.012404509107475807,
+        "score_cr0": 0.004556750736972906
+      },
+      "motif_rank": {
+        "best_rank": 7,
+        "exact_enumeration": "uniform over the heads; probabilities are counts over the head grid, no sampling",
+        "heads": 144,
+        "random_head_prob_effect_ge_selected": 0.04861111111111111,
+        "random_head_prob_effect_gt_selected": 0.041666666666666664,
+        "selected_effect": 0.012404509107475807,
+        "tied_with_selected": 0,
+        "worst_rank": 7
+      },
+      "severity_slope": {
+        "adjusted_p": null,
+        "ci": [
+          -0.002010011353248389,
+          0.03986565409970649
+        ],
+        "estimate": 0.018474403847210868,
+        "score_cr0": null
+      },
+      "sham_intercept_at_zero": {
+        "adjusted_p": null,
+        "ci": [
+          -0.01328404110284232,
+          0.0075919769896786666
+        ],
+        "estimate": -0.003418647468785137,
+        "score_cr0": null
+      },
+      "valid_bootstrap_draws": 10000
+    }
+  },
+  "replay_max_abs": {
+    "clean": 0.0,
+    "corrupted": 0.0,
+    "patched_effect_first_edit": 0.0
+  },
+  "retention": {
+    "original_full": 0.2983756231577106,
+    "original_on_matched": 0.49037799572474633
+  },
+  "selected_head": [
+    5,
+    8
+  ],
+  "verdict": "inadequate_overlap"
+}

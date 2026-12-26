@@ -1,0 +1,16 @@
+{
+  "design_sha256": "350cb233e2249f19d6c6aa80f915db29407082f9978167bfbec3a4b903d0baed",
+  "outputs": {
+    "candidates.csv": "30187d17fa14735047f09f6be0a20e184b96f1942055c36467917640e75946e9",
+    "head_effects.csv": "245e0a857abd6f70f5abd0428faacfabf6fd771374b3902a5fd784875c3b3181",
+    "matched_patch_scores.csv": "069288cda62448db5c3168401fec9ab2e2a9a4662c5b3ba8b099f3350679e50c",
+    "matches.csv": "4b54672f727633fefdcd5478a9522f3c058f19af1278b46c46999f245800bcd1",
+    "regression.csv": "9ec807fd0cf3a799dcd2c6d3ffa29a5ae1bcf68b2c61dc6d0051ff2fd43bccbf",
+    "report.md": "854ca786d84f12acab0357cf13edb48767718b95a39f3889832755cf0e78d893",
+    "results.json": "0e626f8643f39cffa8264a138d7633d400a6842743e379d0078fd5941d0f9891",
+    "run_metadata.json": "d5758485510c54ce787d035bd3ba11ef9345d4f844f108ceffca4bc2dd4d6285"
+  },
+  "started_sha256": "b0456ebc8b3d4a3fbbaaeece1a25e4e6793229cf8ee0fe0a8638f25765fdbf3c",
+  "status": "completed",
+  "utc": "2026-12-26T10:36:31.620802+00:00"
+}

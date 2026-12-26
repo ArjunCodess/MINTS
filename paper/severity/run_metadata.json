@@ -1,0 +1,22 @@
+{
+  "command": [
+    "C:\\Users\\USER\\Desktop\\code\\MINTS\\.venv-cpu-check\\Scripts\\python.exe",
+    "tools/run_severity_matched.py",
+    "--run"
+  ],
+  "elapsed_seconds": 306.9890082000056,
+  "lock_wait_seconds": 0.0018361999973421916,
+  "model_revision": "7bce263b15377fc15361f52cfab88f8b586abda0",
+  "packages": {
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.5.3"
+  },
+  "peak_working_set_bytes": 1377804288,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "scorer_seed": 1729,
+  "seed": 20261223,
+  "torch_threads": 8
+}
