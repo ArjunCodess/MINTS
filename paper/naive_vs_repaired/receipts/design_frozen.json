@@ -1,0 +1,25 @@
+{
+  "code_sha256": {
+    "src/inference.py": "4cfe1942765ab7ac8c6eacb0e7a0f7608aef9a28b26ea2e9920e6e086fe2e655",
+    "src/naive_vs_repaired.py": "b36603aeb9f745f55d08cf063091e10b2b128e2710df5705c64b60b55ab598a6",
+    "src/round3_heads.py": "c6fbe7d59a9e0f4b4ffeeed143fe5bd7ea80bd932610d7e92b02ee117c3a867c",
+    "tools/run_naive_vs_repaired.py": "8d059c07b038ecfbb12328307fa3fc96a10f5118c14f96158ab9e4cf4992542a"
+  },
+  "design_sha256": "29c2beb2da7b2adfecc065d14a7e5bcc14a331975dd84b4122358accfbafe9d6",
+  "frozen_utc": "2026-12-26T10:31:54.373098+00:00",
+  "inputs_sha256": {
+    "paper/planted/calibration.csv": "559f81b3ba843609b0cd6f2b9ea0a30bb79ed19c22404947f45df05ba791ed9c",
+    "paper/planted/design.json": "ea01256d3f5a4ae96162b50a81deee041f391666d5999627751209ff3bda77e9",
+    "paper/planted/head_effects.csv": "fd1c834d629d9588171c606dceb91c31142d36dcf100ab400da1962e84217a0f",
+    "paper/planted/per_seed.csv": "a78894d6583d5aba4cdc63118f9bd6d171d408a21e43ef957307797d0e728aad",
+    "paper/round2/support.json": "f826d07eb0bac51f3678fe08372b5e29e1d740998582602c5bdb38a0722dce8a",
+    "paper/round3/heads/results.json": "f80b2f270a286273615095d6be15f1103dcab9386e2b8566eba843a9c8b04a3f",
+    "paper/round3/heads/sequence_values.csv": "7fa2bbabfef4a7e4c4335dc232ccf9083ca504d3c522bda06b0fdb239dfda4ed",
+    "paper/round3/native/case_scores.csv": "309d947ba0c2bb55aa58bd7182a229b46061febce9ccc19f6489f9558c20be7b",
+    "paper/round3/transfer/tokenizer_pairs.csv": "5d8c59bb76ecbb8299f8b38149a4c3c819c3e30ceea7e826b9d4dfd393932cac",
+    "results/mapped_variant/case_scores.csv": "56313e68490c7ef9b5f13b3d52bb7a25c76b1ef74c9a5c123f78803406676f90",
+    "results/mapped_variant/cluster_scores.csv": "c4aff10e62faca31c7a2c0e1bf3cfd1c1b4bd2d9a8ebee176708c243ddfa3b42",
+    "results/mapped_variant/eligibility.csv": "09920fdf790af3179ee6e06b7d72db7bc80afccbf261c89313668136dcca908b"
+  },
+  "normalization": "CRLF normalized to LF"
+}

@@ -1,0 +1,2 @@
+eligible,matched,observed_sum,support_matched,support_eligible,support_ess,support_standardized_mean,support_same_cases_mean,width_matched,full_boundary_stable,variant_token_count_changed,sham_token_count_changed
+433,61,-0.9710530046117942,60,313,50.05372359808608,-0.019560755193863414,-0.016529146228806982,11,15,16,20

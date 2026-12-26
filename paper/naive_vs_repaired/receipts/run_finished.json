@@ -1,0 +1,17 @@
+{
+  "artifacts_sha256": {
+    "correspondence.csv": "96a3c60fd327a5e2609b44547f22cc3d6ff38029e3c0d287301b94939da177e3",
+    "head_family.csv": "b5633443439abedc724e958e48640d97528824889128b362fb23e86f3c2cb3cb",
+    "heads.csv": "211d5c36d0f77c72f2b0a71f9f68092ae670b51289b1e9b880e84ae7164e6ff8",
+    "layouts.csv": "92ac24c7d6516ef1a57d47a20501f17b5181d17db9552cbffcb04e8c26e4eb0f",
+    "mapped.csv": "fcf06dfdd616c1b3a44df7fafe0b1d86a44e9fa12d574779638903d7db9421d7",
+    "planted_calibration.csv": "7f72ec65f9082de8438059e526336d682765f424f97c1bb51c594cd9df0dec0e",
+    "planted_models.csv": "f4d5689f735843bd10fb92aff1ce8027de7417c5814bed2c7d003fb2e1051826",
+    "report.md": "f8316a6f32e66128430e430a9c1dec88de7901dd110a0a89c2639d0c49730fd2",
+    "run_metadata.json": "5201c43562c44cc7d6fd125623237675616177d0539e7e3b0cc13c11db6d6a45",
+    "selection.csv": "100de1544c0c43dbdd99dead759335654414bed382c676826068e52624e570c7",
+    "simulation.csv": "cd57b6c1fa173b2f9223035b5994645337014cb652fa17d6352ec173e7b498fd",
+    "summary.json": "f3f7d8e877082c6f0ef4f401dc5455ce6624d2c07be8b8fa7b6f5310f483e924"
+  },
+  "finished_utc": "2026-12-26T10:34:06.481583+00:00"
+}

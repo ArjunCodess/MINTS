@@ -1,0 +1,30 @@
+{
+  "base_revision": "6b75d412e30778772cdad1e450f5df5c732962d5",
+  "command": [
+    ".venv-cpu-check\\Scripts\\python.exe",
+    "tools/run_naive_vs_repaired.py",
+    "run"
+  ],
+  "design_sha256": "29c2beb2da7b2adfecc065d14a7e5bcc14a331975dd84b4122358accfbafe9d6",
+  "elapsed_seconds": 123.29578919999767,
+  "finished_utc": "2026-12-26T10:34:06.481583+00:00",
+  "numpy": "2.4.4",
+  "observed_bootstrap_draws": 10000,
+  "observed_signflip_draws": 9999,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "scipy": "1.17.1",
+  "seed": 2026122601,
+  "simulation_replicates": 12000,
+  "simulation_resamples": 499,
+  "started_utc": "2026-12-26T10:32:03.185829+00:00",
+  "streams": {
+    "bootstrap": 0,
+    "gaussian": 2,
+    "heads_layout": 1,
+    "mapped_layout": 0,
+    "observed_arm": 1,
+    "signflip": 1,
+    "simulation_arm": 2
+  }
+}

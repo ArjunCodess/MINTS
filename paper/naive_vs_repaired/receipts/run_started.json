@@ -1,0 +1,10 @@
+{
+  "command": [
+    ".venv-cpu-check\\Scripts\\python.exe",
+    "tools/run_naive_vs_repaired.py",
+    "run"
+  ],
+  "design_sha256": "29c2beb2da7b2adfecc065d14a7e5bcc14a331975dd84b4122358accfbafe9d6",
+  "seed": 2026122601,
+  "started_utc": "2026-12-26T10:32:03.185829+00:00"
+}

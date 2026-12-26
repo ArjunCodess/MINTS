@@ -1,0 +1,4 @@
+population,strict_correspondence,equal_count_with_interval_mismatch,unequal_token_count,unavailable
+promoter_tata_all_pairs,74,253,0,0
+promoter_tata_heldout_pairs,4,6,0,0
+splice_donor_all_pairs,9790,3513,0,0
