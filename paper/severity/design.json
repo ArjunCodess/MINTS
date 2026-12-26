@@ -1,0 +1,40 @@
+{
+  "package": "X2",
+  "schema_version": 1,
+  "base_commit": "6b75d41",
+  "evidence": "Retrospective severity and overlap audit of the archived CTCF DNABERT-2 confirmation cohort. The score is a trained peak-overlap readout.",
+  "inputs": {
+    "membership": "Round 3 confirmation pairs in sequence ID and numeric candidate order, with 135 edits, 64 sequences and 45 frozen genomic blocks.",
+    "controls": "Existing sham plus all qualifying windows in the same clean sequence. Use the original controlled_edits sham recipe once per window: assign the sorted motif transition multiset to the leftmost available source bases in order. Require the same nucleotide span width, exact transition multiset and composition, no overlap with any threshold-passing clean JASPAR MA0139.1 hit, and an unchanged set of threshold-passing hit locations. Require exact clean/corrupt offsets at all tokens, the same number of touched tokens as the motif, and the same width of the touched-token envelope. Deduplicate identical (start, corrupted input) candidates. Distinct spans can be separate interventions even with identical corrupted input.",
+    "readout": "Frozen residual classifier reconstructed as in Round 3, seed 1729 and classifier digest verified. Use archived Round 3 CPU grid scores for motif and original shams. Score only additional eligible shams with the frozen prefix path; reuse the archived patched scores for retained original shams, patch only selected additional shams, and use the frozen 144-head layer-batched path.",
+    "model_revision": "7bce263b15377fc15361f52cfab88f8b586abda0",
+    "torch_version": "2.11.0+cpu",
+    "cpu_threads": 8,
+    "score_replay": "Require all live clean and original motif/sham unpatched scores to agree with their archived Round 3 CPU counterparts within 0.0002 absolute. Check additionally that live batched selected-head patch effects on both original roles of the first sorted edit agree within 0.0002. Complete replay and freeze all matches before computing effects for new shams."
+  },
+  "matching": {
+    "severity": "Absolute clean-minus-corrupted decision score. Choose within edit with replacement across edits. Minimize absolute severity distance; exact ties favor the existing sham, then smaller positional distance from the motif, lower start, and lexicographically smaller corrupted sequence.",
+    "caliper": 0.05,
+    "adequacy_fraction": 0.7,
+    "adequacy_min_blocks": 20,
+    "diagnostics": "Report edit, sequence and block coverage, candidate counts, original and matched signed and absolute gaps, within-edit absolute severity distances, signed-gap direction discordance and pooled-SD standardized mean difference. Show original balance on the full cohort and on the matched subset. No alternate caliper or pooling after the run."
+  },
+  "estimands": {
+    "effect": "Signed patched-minus-corrupted decision score. Primary matched contrast is motif minus selected sham, averaged across matched edits within sequence, then equally over retained sequences. Also compute original motif-minus-sham contrasts on the full archive and the matched subset.",
+    "retention": "Matched contrast divided by original full-cohort Round 3 contrast. Also give matched contrast divided by the original contrast on the matched subset. A zero denominator makes the corresponding ratio undefined.",
+    "regression": "Separately fit the original and matched stacks for every head: effect = sham intercept at severity zero + common slope times absolute severity + motif coefficient times motif indicator. Each role row gets weight 1/(2 times number of included edits in its sequence), giving every sequence equal total weight. Report coefficient estimates and percentile intervals after refitting by genomic-block resampling. Mark rank-deficient draws invalid and report their count. If the point fit is rank deficient or fewer than 95% of draws are valid, report the affected regression inference as unavailable.",
+    "ranks": "Rank signed effects and motif coefficients descending, with best and worst ranks on ties, over all 144 heads.",
+    "multiplicity": "For matched and both original contrasts, apply Round 3 CR0 and max-|t| sign flips directly to the block sums. For each regression's motif coefficient, residualize motif and outcome on intercept and severity with the frozen WLS weights (restricted null), form per-sequence sums of weighted residual products and scale them so that their mean equals the motif coefficient. Apply the same Round 3 CR0 and max-|t| machinery to those scores. This is a fixed-nuisance score sign flip, conditional on block score symmetry. The five max-|t| families are separate."
+  },
+  "inference": {
+    "seed": 20261223,
+    "package_id": 5,
+    "rng": "PCG64 with SeedSequence(entropy=seed, spawn_key=(package_id, stream_id)). Original full uses stream 0 for bootstrap and 1 for flips. The three matched-subset contrasts/regressions reuse stream 2 for bootstrap and 3 for flips. The original full regression reuses full-cohort arrays.",
+    "bootstrap_draws": 10000,
+    "sign_flip_draws": 9999,
+    "interval": "Two-sided 95% percentile interval, linear quantiles, sampling whole frozen blocks with replacement within each support.",
+    "retention_threshold": 0.5,
+    "interpretation": "If fewer than 70% of edits match or fewer than 20 blocks remain, report inadequate severity overlap as the primary finding, with any estimable matched results descriptive. With adequate overlap, the original positive contrast survives matching only if the matched 95% interval has positive lower endpoint and at least 50% of the positive full-cohort original contrast remains. If these conditions fail, the survival criterion is unmet. For severity adjustment, report whether the motif coefficient's interval is entirely positive in each stack and the separate 144-head adjusted p-values. These are statistical checks of the trained readout on already inspected sequences; residual contextual differences, gap direction, overlap selection and the common linear slope limit interpretation."
+  },
+  "run_policy": "One run after a design-only commit. Cached models only, CPU float32 inference, eight torch threads, BLAS one thread during readout/statistics, exclusive X2 and shared inference locks, and persistent started and terminal receipts. Check mode verifies provenance and retained file digests without inference."
+}
